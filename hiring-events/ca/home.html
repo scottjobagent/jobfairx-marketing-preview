@@ -1141,6 +1141,23 @@ body .logos-still { display:none }
  html body .mock .hero .flow.flow .fl-arrow.back::after{background:#16A34A;box-shadow:0 0 0 2px #fff,0 0 12px rgba(74,222,128,.7)}
 }
 </style>
+<style>/* 6 Dec 2026, home "Trusted by top organizations": no lines; on computers it fills the screen under the menu, bigger numbers and logos (build/trust_screen_dec6.py) */
+@media (min-width:761px){
+ html body .mock section.trust .trust-in{border-top:0;border-bottom:0}
+}
+@media (min-width:901px){
+ html body .mock section.trust{min-height:min(calc(100vh - 73px),760px);display:flex;align-items:center;padding-block:0}
+ html body .mock section.trust>.wrap{width:100%}
+ html body .mock section.trust .trust-in{padding-block:0}
+ html body .mock section.trust h2{margin-bottom:56px}
+ html body .mock section.trust .stats dt{font-size:clamp(40px,3.7vw,56px);line-height:1.1}
+ html body .mock section.trust .stats dd{font-size:17px;margin-top:6px}
+ html body .mock section.trust .logos-still{margin-top:72px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:24px;row-gap:40px}
+ html body .mock section.trust .logos-still li{justify-content:flex-start}
+ html body .mock section.trust .logos-still img{height:48px;max-width:min(170px,100%)}
+ html body .mock section.trust .logos-still .lgc{width:min(170px,100%);height:48px}
+}
+</style>
 </head>
 <body id="top">
 
