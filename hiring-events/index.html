@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hiring Events Home Design</title>
+<style>
+/* The design fills the window inside one frame; two buttons on the left edge switch between computer width and phone width.
+   One light look on purpose (it frames a light web page design). */
+:root{--ground:#E9EDF3;--ink:#1F2633;--line:#C9D0DB;--blue:#0044B3;--on:#FFFFFF;--off:#FFFFFF;--off-ink:#1F2633;color-scheme:light}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#stage{position:fixed;inset:0;display:flex;justify-content:center;background:var(--ground)}
+#site{width:100%;height:100%;border:0;display:block;background:#FFFFFF}
+body.phone #site{width:390px;max-width:100%;border-inline:1px solid var(--line)}
+#views{position:fixed;left:env(safe-area-inset-left,0px);top:40%;z-index:5;display:flex;flex-direction:column;border-radius:0 10px 10px 0;overflow:hidden;
+  box-shadow:0 4px 16px rgba(16,30,60,.22)}
+#views button{writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 9px;border:0;background:var(--off);color:var(--off-ink);font:600 13px/1 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer}
+#views button[aria-pressed="true"]{background:var(--blue);color:var(--on)}
+#views button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="site" src="home.html" title="JobFairX employer home page, hiring events design" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+<div id="views" role="group" aria-label="View">
+  <button type="button" id="v-phone" aria-pressed="false">Phone</button>
+  <button type="button" id="v-computer" aria-pressed="true">Computer</button>
+</div>
+<script>
+(function(){
+  var pc = document.getElementById('v-computer'), ph = document.getElementById('v-phone');
+  function show(phone){
+    document.body.classList.toggle('phone', phone);
+    pc.setAttribute('aria-pressed', phone ? 'false' : 'true');
+    ph.setAttribute('aria-pressed', phone ? 'true' : 'false');
+    try { localStorage.setItem('jfx-view-he', phone ? 'phone' : 'computer'); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('jfx-view-he'); } catch (e) {}
+  if (saved === 'phone') show(true);
+  /* The plain link opens the homepage (home.html: since 28 Nov 2026 the Indeed-style home; #home-new, its old address, still opens it).
+     #events, #pricing and #contact (28 Nov 2026), #about (29 Nov 2026), #technology, #healthcare, #entry-level, #diversity and #veteran open those pages, and each of the 12 feature pages opens at
+     #<its address>, e.g. #schedule-interviews; the link follows whichever page is showing */
+  var PAGES = {'events': 'hiring-event-calendar.html', 'pricing': 'hiring-event-pricing.html', 'contact': 'contact.html', 'about': 'about-us.html', 'help': 'help-center.html', 'faq': 'hiring-event-faq.html', 'technology': 'technology-hiring.html', 'healthcare': 'healthcare-hiring.html',
+               'entry-level': 'entry-level-hiring.html', 'diversity': 'diversity-hiring.html', 'veteran': 'veteran-hiring.html'};
+  var ALIAS = {'home-new': 'home.html'};
+  ['ai-candidate-matching', 'screening-questions', 'schedule-interviews', 'interview-scheduling', 'candidate-messaging', 'automated-messages',
+   'interview-formats', 'interview-lobby', 'interviewers-and-panel-interviews', 'ai-note-taker', 'event-performance-summary', 'analytics']
+    .forEach(function (k) { PAGES[k] = k + '.html'; });
+  var site = document.getElementById('site');
+  /* 28 Nov 2026: each event page opens at #<its file name>, e.g. #event-technology-fresno-ca-2026-12-03 */
+  var HELP = /^help-[a-z0-9-]+$/;   /* 28 Nov 2026: the Help Center articles open at #help-<article> */
+  var EVENT = /^event-(technology|healthcare|entry-level|diversity|veteran)-[a-z0-9-]+-\d{4}-\d{2}-\d{2}$/;
+  function open(){ var h = location.hash.slice(1), pre = ''; if (/^ca-/.test(h)) { pre = 'ca/'; h = h.slice(3); }   /* 2 Dec 2026: #ca-<page> opens the Canada page */
+    var want = pre + (PAGES[h] || ALIAS[h] || ((EVENT.test(h) || HELP.test(h)) ? h + '.html' : 'home.html')); if (site.getAttribute('src') !== want) site.setAttribute('src', want); }
+  open();
+  window.addEventListener('hashchange', open);
+  site.addEventListener('load', function(){
+    try {
+      var file = site.contentWindow.location.pathname.split('/').pop(), name = '';
+      for (var k in PAGES) { if (PAGES[k] === file) name = k; }
+      if (!name && (EVENT.test(file.replace(/\.html$/, '')) || HELP.test(file.replace(/\.html$/, '')))) name = file.replace(/\.html$/, '');
+      if (/\/ca\/[^\/]*$/.test(site.contentWindow.location.pathname)) name = 'ca-' + (name || 'home');   /* 2 Dec 2026: a Canada page */
+      if (name && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+      if (!name && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+  });
+  pc.addEventListener('click', function(){ show(false); });
+  ph.addEventListener('click', function(){ show(true); });
+})();
+</script>
+</body>
+</html>

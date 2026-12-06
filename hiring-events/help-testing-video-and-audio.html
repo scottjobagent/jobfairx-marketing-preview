@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Testing video and audio | JobFairX Help Center</title>
+<meta name="description" content="How to test your microphone, speaker and camera in the lobby before a JobFairX event, and what to send IT if a restricted network blocks access.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a white page on a 1314px column; our own round photo picture at the top (blue ring, two small photos, In-Person / Video / Phone tag);
+   rounded cards with a picture on top in rows of five and three; How It Works keeps its four square-cornered cards with product screens on blue;
+   bold Inter headlines (Outfit until 29 Nov 2026, his pick "Inter" = the live site's font) with the blue gradient on four phrases; pill buttons; a grey help band and the site map close the page.
+   One light look on purpose (it is a design of a public web page), so every colour is set here and nowhere else. */
+:root{
+  --bg:#FFFFFF; --ink:#162033; --ink-2:#55647A; --line:#BCC3CF; --line-soft:#E4EAF2; --band:#F3F5F8;
+  --blue:#0044B3; --blue-press:#00378F; --bright:#2563EB; --navy:#00245B; --on-blue:#FFFFFF;
+  --shadow-chip:0 16px 48px -12px rgba(30,58,95,.2); --round:24px;
+  --grad:linear-gradient(90deg,#2B7FFF 0%,#0044B3 58%,#00245B 100%);
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --col:1314px; --gut:max(24px, env(safe-area-inset-left, 0px)); --gut-r:max(24px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.grad{display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(var(--col) + 48px);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+.ico{width:20px;height:20px;flex:none}
+section[id]{scroll-margin-top:84px}
+
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:999px;border:2px solid transparent;
+  background:var(--blue);color:var(--on-blue);font:500 16px/1.25 var(--f);text-decoration:none;cursor:pointer;text-align:center;box-shadow:0 12px 24px -12px rgba(0,68,179,.7)}
+.btn:hover{background:var(--blue-press)}
+.btn-line{background:var(--bg);color:var(--blue);border-color:rgba(0,68,179,.28);box-shadow:none}
+.btn-line:hover{background:#F3F7FF;border-color:var(--blue)}
+.btn-white{background:var(--bg);color:var(--navy);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.btn-white:hover{background:#E8EEF9}
+.go{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:700;text-decoration:none;line-height:1.3}
+.go:hover{text-decoration:underline;text-underline-offset:4px}
+.go .ico{transition:transform .15s}
+.go:hover .ico{transform:translateX(3px)}
+
+/* type */
+.kicker{font-size:20px;line-height:1.25;font-weight:600;margin-bottom:10px}
+.h-big{font-size:36px;line-height:1.12;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+.h-group{font-size:22px;line-height:1.25;font-weight:700;margin-bottom:24px;text-wrap:balance}
+.lead{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:62ch}
+.sec{padding-block:64px 0}
+.sec-head{margin-bottom:32px;max-width:860px}
+.sec-head .lead{margin-top:12px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line-soft)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:41;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:30px;width:auto}
+.nav{display:flex;align-items:center;gap:4px;flex:1}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 16px/1 var(--f);cursor:pointer;text-decoration:none}
+.nav-btn:hover,.nav-btn[aria-expanded="true"]{background:var(--band)}
+.nav-btn .ico{width:18px;height:18px;transition:transform .15s}
+.nav-btn[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.bar-right{display:flex;align-items:center;gap:16px;flex:none}
+.bar-right .btn{min-height:44px;padding:8px 22px}
+.seek{padding-left:20px;border-left:1px solid var(--line-soft);color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+.seek:hover{text-decoration:underline;text-underline-offset:4px}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.burger .ico{width:26px;height:26px}
+
+/* menus that open under the bar */
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--line-soft);box-shadow:0 18px 40px rgba(16,30,60,.14)}
+.menu-in{display:grid;gap:40px;padding-block:36px 40px}
+.menu h6{font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.m-item{display:block;padding:10px 12px;margin:0 -12px;border-radius:8px;text-decoration:none}
+.m-item:hover{background:var(--band)}
+.m-item b{display:block;font-weight:600;line-height:1.35}
+.m-item span{display:block;color:var(--ink-2);font-size:15px;line-height:1.45;margin-top:2px}
+.m-lead{display:block;text-decoration:none}
+.m-lead b{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--blue)}
+.m-lead span{display:block;color:var(--ink-2);margin-top:8px}
+.menu-events .menu-in{grid-template-columns:1fr 2fr}
+.menu-events .m-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.menu-features .menu-in{grid-template-columns:2fr 1fr}
+.menu-features .m-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.m-video{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.m-video img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.m-video div{padding:18px 20px 20px}
+.m-video b{display:block;font-size:18px;line-height:1.3}
+.m-video span{display:block;color:var(--ink-2);margin:4px 0 12px}
+.m-video span.go{display:inline-flex;color:var(--blue);margin:0}
+.menu-resources .menu-in{grid-template-columns:2fr 1fr;gap:48px;padding-block:32px 28px}
+.menu-resources .m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+
+/* phone menu */
+.pmenu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) + 73px);bottom:0;z-index:39;background:var(--bg);overflow:auto;
+  padding:8px var(--gut-r) calc(32px + env(safe-area-inset-bottom, 0px)) var(--gut)}
+.pm-sec{border-bottom:1px solid var(--line-soft)}
+.pm-sec>button,.pm-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;border:0;background:none;padding:0;
+  font:700 18px/1.3 var(--f);color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+.pm-sec>button[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.pm-list{padding-bottom:16px}
+.pm-list a{display:block;padding:10px 0;color:var(--ink);text-decoration:none}
+.pm-list h6{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:12px 0 4px}
+.pm-cta{display:grid;gap:12px;margin-top:24px}
+.pm-cta .btn{width:100%}
+
+/* hero */
+.hero{padding-block:72px 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:24px;line-height:1.25;font-weight:600}
+.hero .display{font-size:56px;line-height:1.07;font-weight:700;letter-spacing:-.018em;margin-top:20px;text-wrap:balance}
+.hero .lead{margin-top:24px;max-width:34em;font-size:20px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:40px}
+.hero-btns .btn{min-height:52px;padding:10px 28px}
+.watch{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--ink);font-weight:700;text-decoration:none}
+.watch i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--blue)}
+.watch i .ico{width:16px;height:16px;margin-left:2px}
+.watch:hover span{text-decoration:underline;text-underline-offset:4px}
+.art{position:relative;width:100%;max-width:520px;aspect-ratio:500/480;justify-self:end;margin-right:3%}
+.art img{position:absolute;border-radius:50%;object-fit:cover;max-width:none}
+.art .big{right:3%;top:6%;width:80%;height:auto;aspect-ratio:1}
+.art .ring{position:absolute;right:-.5%;top:2.3%;width:87%;aspect-ratio:1;border-radius:50%;border:10px solid var(--navy);
+  -webkit-mask:conic-gradient(from 205deg,#000 0 72%,transparent 72% 100%);mask:conic-gradient(from 205deg,#000 0 72%,transparent 72% 100%)}
+.art .halo{position:absolute;right:-9%;top:-5%;width:104%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.13) 0%,rgba(37,99,235,.05) 48%,transparent 70%)}
+.art .sm{width:27%;height:auto;aspect-ratio:1;border:6px solid #fff;box-shadow:var(--shadow-chip)}
+.art .s1{left:0;top:4%}
+.art .s2{right:-1%;bottom:4%;width:23%}
+.fmt{position:absolute;left:-9%;bottom:3%;display:flex;gap:4px;padding:6px;border-radius:999px;background:#fff;border:2px solid rgba(37,99,235,.18);
+  box-shadow:var(--shadow-chip);transform:rotate(-5deg);font-size:15px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.fmt span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px}
+.fmt span.on{background:var(--blue);color:#fff}
+.fmt svg.i{width:16px;height:16px}
+.art .spk{position:absolute;display:block;line-height:0;color:var(--bright)}
+.art .k1{right:1%;top:0}
+.art .k1 .spark{width:26px;height:26px}
+.art .k2{left:-7%;top:44%;opacity:.55}
+.art .k2 .spark{width:16px;height:16px}
+.phone-art{display:none}
+
+/* numbers + logos */
+.trust{padding-block:56px 0}
+.trust-in{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding-block:32px}
+.trust h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.018em;color:var(--ink);margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats dt{font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;order:1}
+.stats dd{color:var(--ink-2);order:2}
+/* the company logos move slowly in one line, like the shared link (the same 44 logos, grey, faded at both edges) */
+.marquee{margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.track{display:flex;align-items:center;width:max-content;animation:slide 90s linear infinite}
+.track .rep{display:contents}
+.marquee img{flex:none;height:40px;width:auto;max-width:150px;margin-right:64px;object-fit:contain;filter:grayscale(1);opacity:.62;mix-blend-mode:multiply}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* cards with a picture on top */
+.cards{display:grid;gap:24px}
+.cards-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--round);overflow:hidden;min-width:0}
+.card>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.card-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:22px}
+.card h3{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.card-body>p:not([class]){color:var(--ink-2);font-size:15px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:10px}
+.cards-5 .card h3{font-size:21px}
+.cards-5 .go{font-size:15px}
+
+/* sliders: on narrow screens a row of cards scrolls sideways, with arrows and a count under it */
+.slide-ctl{display:none;align-items:center;gap:14px;margin-top:24px}
+.slide-ctl button{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:0;background:var(--blue);color:var(--on-blue);cursor:pointer}
+.slide-ctl button:disabled{background:#B5BBC6;cursor:default}
+.slide-ctl .ico{width:22px;height:22px}
+.slide-ctl span{margin-left:8px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* the difference */
+.diff-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.diff .lead{margin-top:14px}
+.points{display:grid;gap:18px;margin-top:28px}
+.points li{border-top:1px solid var(--line-soft);padding-top:16px}
+.points h4{font-size:18px;line-height:1.35;font-weight:600}
+.points p{color:var(--ink-2);margin-top:4px;font-size:15px}
+.compare{border:1px solid var(--line);border-radius:var(--round);overflow:hidden}
+.compare table{width:100%;border-collapse:collapse;table-layout:fixed}
+.compare th{padding:18px 24px;text-align:left;font-size:18px;line-height:1.3;font-weight:600}
+.compare th:first-child{color:var(--ink-2);background:var(--band)}
+.compare th:last-child{background:var(--blue);color:var(--on-blue)}
+.compare td{padding:15px 24px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.45;font-size:15px}
+.compare td:first-child{color:var(--ink-2);background:#FAFBFC;border-right:1px solid var(--line-soft)}
+.compare td:last-child{font-weight:500}
+.cell{display:flex;gap:12px;align-items:flex-start}
+.mark{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;margin-top:1px}
+.mark .ico{width:14px;height:14px}
+.mark-x{background:#E6E9EE;color:#6B7383}
+.mark-y{background:var(--blue);color:var(--on-blue)}
+
+/* how it works */
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.steps .card{border-radius:8px}
+.shot{position:relative;height:240px;overflow:hidden;background:
+  radial-gradient(circle at 92% 118%, rgba(255,255,255,.13) 0 34%, transparent 34.3%),
+  radial-gradient(circle at 108% 8%, rgba(255,255,255,.09) 0 24%, transparent 24.3%), var(--blue)}
+.shot img{position:absolute;left:32px;right:32px;top:30px;width:calc(100% - 64px);border-radius:8px 8px 0 0;box-shadow:0 12px 34px rgba(0,16,48,.38);background:#fff}
+.step-label{font-size:15px;line-height:1.3;font-weight:600;color:var(--blue)}
+.steps .card-body{padding:24px 28px}
+.steps .card-body>p:not([class]){font-size:16px}
+.steps .card p{max-width:60ch}
+.feats{display:grid;gap:2px;margin-top:auto;padding-top:8px}
+.feats .go{padding:5px 0}
+
+/* reschedule */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.vid{position:relative;display:block;border-radius:var(--round);overflow:hidden;border:1px solid var(--line)}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid i{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;
+  background:var(--bg);color:var(--blue);box-shadow:0 8px 24px rgba(0,16,48,.3);transition:transform .15s}
+.vid:hover i{transform:translate(-50%,-50%) scale(1.06)}
+.vid i .ico{width:28px;height:28px;margin-left:4px}
+.ticks{display:grid;gap:18px;margin-top:26px}
+.ticks li{display:flex;gap:14px;align-items:flex-start}
+.ticks b{display:block;font-size:17px;line-height:1.35}
+.ticks span{display:block;color:var(--ink-2);margin-top:2px}
+
+/* results */
+.results{grid-template-columns:repeat(3,minmax(0,1fr))}
+.res .card-body{gap:16px;padding:26px}
+.res-type{font-weight:600;color:var(--ink)}
+.res-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.res-nums b{display:block;font-size:36px;line-height:1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res-nums span{display:block;color:var(--ink-2);font-size:14px;margin-top:6px}
+.res blockquote{margin:0;font-size:16px;line-height:1.55}
+.res-who{margin-top:auto;line-height:1.4;color:var(--ink)}
+.res-who b{display:block}
+.res-who span{color:var(--ink-2)}
+.after{margin-top:24px}
+
+/* packages */
+.packs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.pack{position:relative}
+.pack .card-body{padding:26px;gap:0}
+.pack.pop{border:2px solid var(--blue)}
+.tag{position:absolute;top:24px;right:24px;background:var(--blue);color:var(--on-blue);font-size:14px;font-weight:600;line-height:1;padding:8px 14px;border-radius:999px}
+.pack h3{font-size:21px;font-weight:700}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-bottom:18px;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+/* 1 Dec 2026, version 82, Scott: "make the name of the package bold and not the price": the price regular weight and smaller (was 44 px, 600) */
+.price b{font-size:28px;line-height:1;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price span{color:var(--ink-2)}
+.checks{display:grid;gap:11px;margin:18px 0 24px}
+.checks li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;font-size:15px}
+.checks .ico{color:var(--blue);width:20px;height:20px;margin-top:2px}
+.pack .btn{margin-top:auto;width:100%}
+.more{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--ink-2)}
+.incl{margin-top:36px;background:var(--band);border-radius:var(--round);padding:32px}
+.incl h3{font-size:21px;line-height:1.25;font-weight:700;margin-bottom:18px}
+.incl .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 36px;margin:0}
+
+/* closing */
+.closing{margin-top:72px}
+.close-in{position:relative;overflow:hidden;background:var(--blue);color:var(--on-blue);border-radius:var(--round);padding:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.close-in::before{content:"";position:absolute;right:-90px;top:-160px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.09)}
+.close-in::after{content:"";position:absolute;right:170px;bottom:-230px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07)}
+.close-in h2{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+.close-in p{font-size:18px;line-height:1.5;margin-top:14px;color:#DCE6F8;max-width:40em}
+.close-in .btn{position:relative;z-index:1}
+
+/* help band + site map */
+.help{margin-top:72px;background:var(--band)}
+.help-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-block:56px}
+.help h2{font-size:22px;line-height:1.25;font-weight:700}
+.help-txt{color:var(--ink-2);margin-top:12px;font-size:16px}
+.help-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.help-btns .btn{min-height:48px;padding:8px 22px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.map h3{font-size:18px;line-height:1.3;font-weight:600;margin-bottom:18px}
+.map h3+ul{margin-bottom:28px}
+.map li+li{margin-top:12px}
+.map a{font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9AA2B0}
+.map a:hover{text-decoration-color:var(--ink)}
+.legal{background:var(--bg);border-top:1px solid var(--line-soft)}
+.legal-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:24px calc(24px + env(safe-area-inset-bottom, 0px));font-size:14px;color:var(--ink-2)}
+.legal-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.legal-links a{color:var(--ink);text-underline-offset:3px}
+.social{display:flex;gap:16px}
+.social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--ink-2)}
+.social a:hover{color:var(--blue);background:var(--band)}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:1240px){
+  .seek{display:none}
+  .hero .display{font-size:50px}
+}
+@media (max-width:1180px){
+  /* the five event types become a sliding row */
+  .cards-5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(300px, 78%);overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut);padding-right:var(--gut-r);scroll-padding-left:var(--gut);scrollbar-width:none}
+  .cards-5::-webkit-scrollbar{display:none}
+  .cards-5>.card{scroll-snap-align:start}
+  .cards-5 + .slide-ctl{display:flex}
+}
+@media (max-width:1100px){
+  .nav,.bar-right .btn-reg{display:none}
+  .burger{display:inline-flex}
+  .bar{justify-content:space-between}
+  .hero-grid{gap:32px}
+  .hero .display{font-size:44px}
+  .diff-grid{grid-template-columns:1fr;gap:48px}
+  .split{gap:40px}
+  .help-in{grid-template-columns:1fr}
+  .incl .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .results{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(340px, 84%);overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut);padding-right:var(--gut-r);scroll-padding-left:var(--gut);scrollbar-width:none}
+  .results::-webkit-scrollbar{display:none}
+  .results>.card{scroll-snap-align:start}
+  .results + .slide-ctl{display:flex}
+  .packs{grid-template-columns:1fr;max-width:560px}
+  .steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .close-in{grid-template-columns:1fr;padding:56px 40px}
+}
+@media (max-width:640px){
+  .fmt{font-size:13px;left:-2%;bottom:4%}.fmt span{padding:7px 10px;gap:5px}.art .s2{bottom:17%;right:-3%}
+}
+@media (max-width:760px){
+  :root{--gut:max(24px, env(safe-area-inset-left, 0px));--gut-r:max(24px, env(safe-area-inset-right, 0px))}
+  .bar{min-height:72px;gap:12px}
+  .logo img{height:26px}
+  .bar-right{gap:4px}
+  .bar-right .btn-in{min-height:40px;padding:0 14px;border:0;color:var(--blue)}
+  .hero{padding-block:44px 8px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-grid>.art{display:none}
+  .hero .phone-art{display:block;margin:18px auto 22px;max-width:300px;justify-self:auto}
+  .hero .display{font-size:36px;line-height:1.1;margin-top:16px}
+  .hero .lead{font-size:18px;margin-top:20px}
+  .hero-btns{flex-direction:column;margin-top:32px}
+  .hero-btns .btn{width:100%}
+  .sec{padding-block:56px 0}
+  .trust{padding-block:44px 0}
+  .stats{grid-template-columns:1fr 1fr;row-gap:28px}
+  .stats dt{font-size:34px}
+  .marquee img{height:30px;max-width:110px;margin-right:40px}
+  .kicker{font-size:18px}
+  .h-big,.close-in h2{font-size:28px;line-height:1.15}
+  .trust h2{font-size:24px}
+  body{font-size:16px}
+  .lead{font-size:17px}
+  .h-group{font-size:20px;margin-bottom:20px}
+  .sec-head{margin-bottom:32px}
+  .card h3,.cards-5 .card h3{font-size:22px}
+  .compare th,.compare td{padding:16px 14px}
+  .compare th{font-size:17px}
+  .compare td{font-size:15px}
+  .cell{gap:8px}
+  .mark{width:20px;height:20px}
+  .mark .ico{width:12px;height:12px}
+  .shot{height:200px}
+  .shot img{left:20px;right:20px;top:24px;width:calc(100% - 40px)}
+  .steps .card-body,.res .card-body,.pack .card-body{padding:24px 22px}
+  .price b{font-size:26px}
+  .incl{padding:28px 24px;margin-top:40px}
+  .incl .checks{grid-template-columns:1fr}
+  .closing{margin-top:72px}
+  .close-in{padding:44px 24px}
+  .close-in p{font-size:18px}
+  .close-in .btn{width:100%}
+  .help{margin-top:72px}
+  .help-in{padding-block:48px}
+  .map{grid-template-columns:1fr 1fr;gap:8px 24px}
+  .legal-in{flex-direction:column;align-items:flex-start}
+}
+
+/* 29 Nov 2026 menus (build/menus_nov29.py): a grey bar along the bottom of a menu; events types across; Features in three goals */
+.m-bar{background:var(--band);border-top:1px solid var(--line-soft)}
+.m-bar-in{display:flex;align-items:center;gap:20px;padding-block:18px}
+.m-bar-in .btn{min-height:46px;padding:8px 24px}
+.m-bar-in>span{color:var(--ink-2)}
+.m-bar-in>b{font-weight:600}
+.m-bar-in .go{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;text-decoration:none}
+.m-bar-in .go .ico{width:18px;height:18px}
+.menu-features .menu-in.f3{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding-block:32px 28px}
+.f3 .g-h{font-size:18px;font-weight:700;color:var(--ink)}
+.f3 .g-l{font-size:14px;color:var(--ink-2);margin-top:4px;padding-bottom:14px;border-bottom:1px solid var(--line-soft);margin-bottom:8px}
+.f3 .m-item{padding:9px 12px}
+.f3 .m-item b{font-weight:400}
+.pm-list a.btn{display:flex;justify-content:center;align-items:center;color:var(--on-blue);margin:6px 0 14px;min-height:52px}
+
+/* 29 Nov 2026, his pick (build/events_menu_top_nov29.py): "View all upcoming hiring events" moves from the grey bottom bar to the top
+   left of the Upcoming Hiring Events menu, a blue button under its line; the event types stay on the right (.menu-events .menu-in 1fr 2fr) */
+.ev-lead p{color:var(--ink-2);margin:0 0 18px;max-width:30em;font-size:17px;line-height:1.5}
+.ev-lead .btn{min-height:48px;padding:8px 24px}
+
+/* 29 Nov 2026, his pick "Build Option 1" (build/resources_menu_nov29.py): the Resources menu Indeed's way, like the Features menu:
+   bold headings with a line under them, names not bold; two Help Center guides replace the empty "Resources" link */
+.menu-resources .r-h{font-size:18px;line-height:1.3;font-weight:700;color:var(--ink);margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.menu-resources .m-item b{font-weight:400}
+
+/* footer, his Loom "Updating a Job Footer for Better UX": Juicebox's way (faint lines, a support band with a little background, a big outlined
+   name whose bright outline draws in and out), shorter columns (Features in two), links underlined only on hover; theme: dark */
+.jfx-foot{margin-top:72px;background:linear-gradient(180deg,#00245B 0%,#00173D 100%);color:#FFFFFF;position:relative}
+.jfx-foot .jf-frame{border-inline:1px solid rgba(255,255,255,.09)}
+.jf-help{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 1px,transparent 1px 26px),rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.09)}
+.jf-help-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:40px}
+.jf-help h2{font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF}
+.jf-help-txt{margin-top:8px;font-size:16px;color:rgba(255,255,255,.66)}
+.jf-btns{display:flex;flex-wrap:wrap;gap:12px}
+.jf-btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.jf-btn:hover{background:rgba(255,255,255,.09)}
+.jf-map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,.7fr);gap:32px;padding-block:48px 40px}
+.jf-map h3{font-size:14px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.66);margin:0 0 16px}
+.jf-map ul{list-style:none;margin:0;padding:0}
+.jf-map li{margin:0 0 11px}
+.jf-feat ul{columns:2;column-gap:32px}
+.jf-feat li{break-inside:avoid}
+.jf-map a{font-size:15px;line-height:1.4;color:rgba(255,255,255,.88);text-decoration:none}
+.jf-map a:hover,.jf-map a:focus-visible{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.jf-mark{border-top:1px solid rgba(255,255,255,.09);padding:24px 0 10px}
+.jf-mark svg{display:block;width:100%;height:auto;overflow:visible}
+.jf-mark path{fill:none;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.jf-dim path{stroke:rgba(140,182,255,.52)}   /* 30 Nov, his second Loom: the name always shows, like Juicebox's lines */
+.jf-glow path{stroke:rgba(170,206,255,.95);stroke-dasharray:1 1;animation:jf-draw 7s linear infinite}
+@keyframes jf-draw{from{stroke-dashoffset:0}to{stroke-dashoffset:-2}}
+@media (prefers-reduced-motion:reduce){.jf-glow path{animation:none;stroke-dasharray:none;opacity:.35}}
+.jf-legal{border-top:1px solid rgba(255,255,255,.09)}
+.jf-legal-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:14px;color:rgba(255,255,255,.66)}
+.jf-legal-in .legal-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.jf-legal-in a{color:rgba(255,255,255,.66);text-decoration:none}
+.jf-legal-in a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+.jf-legal-in .social{display:flex;gap:12px}
+.jf-legal-in .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:rgba(255,255,255,.66)}
+.jf-legal-in .social a:hover{color:#FFFFFF;background:rgba(255,255,255,.09);text-decoration:none}
+.jf-groups{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}   /* A: Employers, the three feature groups, Job Seekers + JobFairX */
+.jf-h-next{margin-top:28px !important}
+.jf-span h3{padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}   /* B: a thin line under every heading; Features' line runs over both columns */
+@media (max-width:900px){.jf-map{grid-template-columns:1fr 1fr;gap:28px 24px}.jf-feat{grid-column:1 / -1}}
+@media (max-width:600px){.jfx-foot .jf-frame{border-inline:0}.jf-help-in{flex-direction:column;align-items:flex-start;padding-block:32px}.jf-feat ul{column-gap:20px}.jf-legal-in{flex-direction:column;align-items:flex-start}}
+
+/* 1 Dec 2026, version 96: smooth page changes like Juicebox (build/smooth_nav.py): no blank screen between pages, the content fades, the top
+   menu and the blue bar on the example event pages keep still; nothing moves for people who ask for less motion */
+@view-transition{navigation:auto}
+header.top{view-transition-name:jfx-top}
+.ebar{view-transition-name:jfx-bar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* 1 Dec 2026, version 100 (build/consistency.py): one blue, always solid, and one pattern for titles on every page.
+   Color: JobFairX blue #0044B3 with no fades: the home top (it faded to navy), the blue words in titles (some faded), the light blue behind
+   the feature pages' app pictures. The footer keeps its navy and faint lines (his November 30 pick).
+   Titles: page titles 52 px, medium weight (500), the blue words solid; 36 px on phones. Section titles 40 px, medium weight, one color, the
+   blue bands' white titles too; 30 px on phones. Small titles (cards, package names, the footer's Find support, the Help Center articles'
+   subheadings) keep their own look. */
+.mock .hero{background:#0044B3!important}
+.grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0044B3!important;-webkit-text-fill-color:#0044B3!important}
+.mock .hero .grad{color:#9EC1FF!important;-webkit-text-fill-color:#9EC1FF!important}
+.f-shot{background:#E8F0FE!important}
+h1:not(.mock .hero h1){font-size:52px!important;font-weight:500!important;letter-spacing:-.02em!important}
+h1:not(.mock .hero h1) *{font-weight:inherit!important}
+h2:not(footer h2):not(.a-prose h2){font-size:40px!important;line-height:1.15!important;font-weight:500!important;letter-spacing:-.02em!important}
+h2:not(footer h2):not(.a-prose h2) span{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+@media (max-width:760px){h1:not(.mock .hero h1){font-size:36px!important}h2:not(footer h2):not(.a-prose h2){font-size:30px!important}}
+
+/* 2 Dec 2026, version 104 (build/crumbs_space.py): one space under the breadcrumbs on every page, 40 px on computers and 32 on phones.
+   It sets the gap above whatever block comes right after the breadcrumbs (it was 22 to 30 px, more on some pages). Heroes keep their own
+   alignment: the feature pages and About still center their words next to the picture, so their titles can sit lower, never closer. */
+nav.crumbs + *{margin-top:40px!important;padding-top:0!important}
+@media (max-width:760px){nav.crumbs + *{margin-top:32px!important}}
+
+/* 2 Dec 2026, version 105 (build/footer_light.py): the footer clean and light, his "option 1" (it was dark navy with faint lines, a striped
+   support band and the big outlined name, version 68) */
+.jfx-foot{background:#F7F8FA!important;color:#1F2633!important;border-top:1px solid #E3E7EE}
+.jfx-foot .jf-frame{border-inline:0!important}
+.jf-help{background:none!important;border-bottom:1px solid #E3E7EE!important}
+.jf-help h2{color:#1F2633!important}
+.jf-help-txt{color:#55647A!important}
+.jf-btn{border-color:#C9D3E3!important;color:#0044B3!important;background:#FFFFFF!important}
+.jf-btn:hover{background:#EEF3FC!important}
+.jf-map h3{color:#55647A!important}
+.jf-map a{color:#1F2633!important}
+.jf-map a:hover,.jf-map a:focus-visible{color:#0044B3!important}
+.jf-mark{display:none!important}
+.jf-legal{border-top:1px solid #E3E7EE!important}
+.jf-legal-in,.jf-legal-in a,.jf-legal-in .social a{color:#55647A!important}
+.jf-legal-in a:hover{color:#0044B3!important}
+.jf-legal-in .social a:hover{background:#EEF3FC!important;color:#0044B3!important}
+
+/* 2 Dec 2026, version 106 (build/top_menu_dec2.py): a calmer top bar, his "Yes, build it" on Option 3 with a smaller logo */
+.logo img{height:24px!important}
+@media (min-width:761px){
+  header.top .bar-right .btn-in{border:0!important;background:none!important;box-shadow:none!important;padding:8px 8px!important;color:var(--blue)!important}
+  header.top .bar-right .btn-in:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+/* 2 Dec 2026: the US / Canada switch in the footer, like the live site's (build/country_switch.py) */
+.jf-country{display:flex;gap:6px;margin:14px 0 0 -12px;flex-wrap:wrap}
+.jf-country a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid transparent;border-radius:8px;font:500 14px/1.2 var(--f);color:#55647A!important;text-decoration:none!important}
+.jf-country a:hover{color:#0044B3!important}
+.jf-country a.on{background:#FFFFFF;border-color:#C9D3E3;color:#1F2633!important}
+.jf-country .flag{flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+
+/* ---------- 28 Nov 2026: Help Center, articles and FAQ (help_pages.py) ---------- */
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--ink-2)}
+.crumbs li+li::before{content:"\203A";margin-right:8px;color:var(--ink-2)}
+.crumbs a{color:var(--blue);font-weight:500;text-decoration:none}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.hpage [hidden]{display:none!important}
+.h-top{padding-block:24px 0}
+.h-head{margin:22px 0 30px;max-width:860px}
+.h-head .kicker{margin-bottom:8px;font-size:20px;line-height:1.2;font-weight:400;color:var(--blue)}
+.h-head h1{font-size:52px;line-height:1.07;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+.h-head .lead{margin-top:16px;font-size:20px;max-width:40em}
+.h-sec{padding-top:88px}
+.h-sec .h-big{margin-bottom:24px}
+.hpage>.h-sec:nth-last-of-type(2){padding-bottom:112px}
+.hc-search{display:flex;align-items:center;gap:12px;max-width:760px;min-height:60px;margin-bottom:22px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 18px 40px -30px rgba(0,36,91,.5)}
+.hc-search svg{width:22px;height:22px;color:var(--ink-2);flex:none}
+.hc-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 18px/1.4 var(--f);color:var(--ink)}
+.hc-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,68,179,.15)}
+.hc-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.hc-chips a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}
+.hc-chips a:hover{border-color:var(--blue)}
+.hc-chips i{font-style:normal;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(0,68,179,.08);color:var(--blue)}
+.hc-none p{font-size:18px;color:var(--ink-2)}
+.hc-rows{display:grid;gap:20px;list-style:none;margin:0;padding:0}
+.hc-row{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+.hc-pic{display:block;aspect-ratio:16/9;border-radius:14px;background:#EEF3FB;overflow:hidden}
+.hc-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hc-tx{display:flex;flex-direction:column;gap:8px}
+.hc-tx b{font-size:19px;line-height:1.3;font-weight:600}
+.hc-tx b a{color:var(--ink);text-decoration:none}
+.hc-tx b a:hover{color:var(--blue)}
+.hc-tx>span{font-size:16px;line-height:1.5;color:var(--ink-2)}
+.hc-tx .go,.a-prose .go{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;text-decoration:none}
+.qa-center{max-width:860px;margin:0 auto;padding-bottom:112px}
+.qa-center .h-head{text-align:center;margin-inline:auto}
+.qa-center .h-head .lead{margin-inline:auto}
+.qa{display:grid;gap:12px}
+.qa details{border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.qa details[open]{border-color:rgba(0,68,179,.35);box-shadow:0 18px 40px -32px rgba(0,36,91,.5)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;font-size:18px;font-weight:600;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa-chev{flex:none;width:22px;height:22px;color:var(--blue);transition:transform .2s}
+.qa details[open] .qa-chev{transform:rotate(45deg)}
+.qa-a{padding:0 22px 22px;font-size:17px;line-height:1.6;color:var(--ink-2)}
+.qa-a a{color:var(--blue);font-weight:600}
+.a-head{max-width:820px}
+.a-meta{margin-top:14px;font-size:15px;color:var(--ink-2)}
+.a-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start;padding-bottom:112px}
+.a-grid>*{min-width:0}
+.a-toc{position:sticky;top:96px;padding:20px;border:1px solid var(--line);border-radius:18px}
+.a-toc p{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.a-toc ol{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.a-toc a{color:var(--ink);font-size:15px;text-decoration:none}
+.a-toc a:hover{color:var(--blue)}
+.a-prose{max-width:760px;font-size:17px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
+.a-prose video,.a-prose iframe{display:block;width:100%;max-width:100%;height:auto;margin:18px 0 8px;border-radius:16px;background:#0B1220}
+.a-prose h2{margin:44px 0 12px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em;scroll-margin-top:96px}
+.a-prose h2:first-child{margin-top:0}
+.a-prose h3{margin:28px 0 8px;font-size:20px;font-weight:600}
+.a-prose p{margin:0 0 14px}
+.a-prose ul,.a-prose ol{margin:0 0 16px;padding-left:22px}
+.a-prose ul:not(.hx-next){list-style:disc}.a-prose ol{list-style:decimal}
+.a-prose li{margin:6px 0}
+.a-prose img{display:block;width:100%;height:auto;margin:18px 0 8px;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -36px rgba(0,36,91,.45)}
+.a-prose figure{margin:18px 0}
+.a-prose figcaption,.a-prose .hx-cap{font-size:15px;color:var(--ink-2)}
+.a-prose a{color:var(--blue);font-weight:600}
+.a-prose .hx-uiq{font-style:italic}
+.a-prose svg{width:1em;height:1em}
+.a-prose table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:16px}
+.a-prose th,.a-prose td{padding:10px 12px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+.a-prose .hx-next{list-style:none;padding:0;display:grid;gap:10px}
+.a-prose .hx-next li{display:grid;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:14px}
+.a-prose .hx-d{color:var(--ink-2);font-size:16px}
+@media (max-width:1020px){.a-grid{grid-template-columns:minmax(0,1fr);gap:28px}.a-toc{position:static}}
+@media (max-width:760px){
+  .h-top{padding-block:16px 0}
+  .h-head h1{font-size:36px;line-height:1.1}
+  .h-head .lead{font-size:17px}
+  .h-sec{padding-top:64px}
+  .hpage>.h-sec:nth-last-of-type(2){padding-bottom:72px}
+  .hc-row{grid-template-columns:1fr;gap:14px}
+  .qa-center{padding-bottom:72px}
+  .qa summary{font-size:17px;padding:18px}
+  .qa-a{padding:0 18px 18px;font-size:16px}
+  .a-grid{padding-bottom:72px}
+  .a-prose{font-size:16px}
+  .a-prose h2{font-size:24px}
+  .a-prose .hx-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;border:1px solid var(--line);border-radius:14px}
+  .a-prose .hx-table-scroll table{margin:0}
+  .a-prose .hx-table-scroll tr:last-child>td{border-bottom:0}
+}
+</style>
+<script>/* 1 Dec 2026, version 96 (build/smooth_nav.py): a page of this site starts loading when the mouse rests on its link, so it is ready by the click */
+(function(){var seen={};function ready(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.target==='_blank')return;var h=a.getAttribute('href')||'';if(/^(#|[a-z][a-z0-9+.-]*:)/i.test(h))return;var u=h.split('#')[0];if(!/\.html$/.test(u)||seen[u])return;seen[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
+document.addEventListener('pointerover',ready,{passive:true});document.addEventListener('touchstart',ready,{passive:true});document.addEventListener('focusin',ready);})();</script>
+<style>/* 2 Dec 2026, version 114: the event box beside an article opened from an event page (build/article_event_box_dec2.py) */
+.a-grid.has-ev{grid-template-columns:220px minmax(0,1fr) 288px;gap:48px}
+.ev-side{position:sticky;top:96px;align-self:start}
+.ev-card{padding:24px 24px 22px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 30px 60px -40px rgba(0,36,91,.5)}
+.ev-card .ev-k{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ev-card .ev-t{margin:0 0 16px;font-size:22px;line-height:1.2;font-weight:700;color:var(--ink)}
+.ev-card .ev-t span{display:block;color:var(--blue)}
+.ev-card dl{display:grid;gap:10px;margin:0 0 16px}
+.ev-card dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.ev-card dd{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.35}
+.ev-card .live{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:#E7F6EE;color:#0B7A4B;font-size:14px;font-weight:600}
+.ev-card .live i{width:7px;height:7px;border-radius:50%;background:#12A15F}
+.ev-card .save{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:#FFF1DC;color:#8A4B00;font-size:14px;font-weight:600}
+.ev-card .ev-price{margin:0 0 14px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:15px;color:var(--ink-2)}
+.ev-card .ev-price b{font-size:24px;font-weight:700;color:var(--ink)}
+.ev-card .ev-price s{font-size:16px;font-weight:600;color:var(--ink-2);margin-right:4px}
+.ev-card .ev-price .e-off{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#0B7A4B}
+.ev-card .ev-price b .usd{margin-left:4px;font-size:14px;font-weight:500;letter-spacing:.01em;color:var(--ink-2)}
+.ev-card .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ev-card .btn{width:100%;justify-content:center}
+.ev-card .ev-back{display:block;margin-top:12px;text-align:center;font-size:15px;font-weight:600;color:var(--blue);text-decoration:none}
+.ev-bar{display:none}
+@media (max-width:1100px){.a-grid.has-ev{grid-template-columns:minmax(0,1fr) 280px}.a-grid.has-ev .a-toc{display:none}}
+@media (max-width:760px){.a-grid.has-ev{grid-template-columns:minmax(0,1fr)}.a-grid.has-ev .a-toc{display:block}.ev-side{display:none}
+  .ev-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(0,36,91,.45)}
+  .ev-bar b{display:block;font-size:15px;line-height:1.25}.ev-bar span{display:block;font-size:13px;color:var(--ink-2)}.ev-bar .btn{flex:none;min-height:44px;padding:0 16px}
+  body.has-ev-bar{padding-bottom:84px}}
+</style>
+<style>/* 2 Dec 2026, visual audit step 1: text sizes and weights, desktop only (build/text_scale_dec2.py) */
+@media (min-width:761px){
+  /* 1. card titles: 20 px semi-bold */
+  body .rcard h3, body .pack h3, body .incl h3, body .cards-5 .card h3, body .steps-3 .card h3, body .a-val h3, body .a-founder h3 { font-size:20px; line-height:1.3; font-weight:600; letter-spacing:-.01em }
+  body .hw-t { font-weight:600 }
+  /* large card titles: 24 px semi-bold, their text 18 px */
+  body .f-row h3, body .reach-cols h3, body .wcard h3 { font-size:24px; line-height:1.25; font-weight:600; letter-spacing:-.01em }
+  body .reach-cols p { font-size:18px; line-height:1.55 }
+  /* 3. card text: 16 px */
+  body .rcard .card-body>p, body .hw-body p, body .cards-5 .card-body>p, body .steps-3 .card-body>p:not([class]) { font-size:16px; line-height:1.55 }
+  /* top-of-page intro: 20 px everywhere */
+  body .f-hero .lead { font-size:20px; line-height:1.5 }
+  body .a-hero .lead { line-height:1.5 }
+  /* 8. prices: regular weight everywhere, as the package prices are today (his call, 2 Dec: "I don't want the price bold ... let's make
+     that the update in the hero section, and then they'll be consistent"): the event box at the top of event pages and the event box on a
+     Help article opened from an event page follow the packages */
+  body .e-price b, body .ev-card .ev-price b { font-weight:400 }
+  /* 10. numbers inside a card: 30 px */
+  body .res-nums b { font-size:30px }
+  /* 12. arrow links: 16 px semi-bold */
+  body .go, body .cards-5 .go { font-size:16px; font-weight:600 }
+  /* 13. questions 17 px, answers 16 px (the FAQ page joins the FAQ sections) */
+  body .qa summary { font-size:17px }
+  body .qa-a, body .qa-a a { font-size:16px; line-height:1.55 }
+  /* no half-pixel sizes; step labels 14 px */
+  body .live, body .save { font-size:14px }
+  body .ev-btn { font-size:15px }
+  body .tseek .jtog, body .tseek .jtog span { font-size:15px }
+  body .qcard blockquote { font-size:16px }
+  body .steps-3 .step-label { font-size:14px }
+  /* page titles: one line spacing */
+  body .ehero h1.e-h1, body .f-hero h1 { line-height:1.07 }
+  /* 4. video chapter times: our font, small blue links (they were the browser's grey buttons) */
+  body .hx-ch-time, body .hx-tx-time { font:600 15px/1.4 var(--f); color:var(--blue); background:none; border:0; padding:0; cursor:pointer }
+  body .hx-ch-time:hover, body .hx-tx-time:hover { text-decoration:underline; text-underline-offset:3px }
+}
+</style>
+<style>/* 2 Dec 2026, visual audit step 2: spacing, desktop only (build/spacing_dec2.py) */
+@media (min-width:761px){
+  /* 32 px under a section heading: event pages' help cards and day of event tips, Home, feature pages (how it works, related features),
+     type pages (who you'll meet, the trusted-by band, included with every package), Help Center groups, About Us founders */
+  body .sec-h { margin-bottom:32px }
+  body .tseek .sec-head { margin-bottom:32px }
+  body .reach .sec-head { margin-bottom:32px }
+  body .trust h2, body .tproof h2 { margin-bottom:32px }
+  body .h-sec .h-big { margin-bottom:32px }
+  body .a-founders, body .a-values { margin-top:32px }
+  body .h-group { margin-bottom:32px }
+  /* 112 px between sections: after the top section of type and event pages (was 120), between Help Center groups (was 88) */
+  body .thero { padding-bottom:0 }
+  body .h-sec { padding-top:112px }
+  /* the breadcrumb 24 px under the top bar on feature pages too (was 28) */
+  body .f-top { padding-top:24px }
+  /* the small blue label above the title: 12 px under it on the Help Center too (was 8), as on the feature pages */
+  body .h-head .kicker { margin-bottom:12px }
+}
+@media (min-width:1021px){
+  /* round 3: the words at the top of feature pages and About Us start 40 px under the breadcrumb, like every other page (they were centred
+     against the picture beside them, so the title sat 76 to 187 px down, different on each page) */
+  body .f-hero, body .a-hero { align-items:stretch }
+  body .f-hero > :first-child, body .a-hero > :first-child { align-self:start }
+  /* feature pages: the blue picture panel is exactly as tall as the words (it no longer sets the height of the top section). The screenshot
+     inside is centred when it fits; a little too tall (up to a fifth) and the script below makes it that much smaller; much taller and it
+     keeps its full width, starts at the top of the panel and runs off the panel's bottom edge */
+  body .f-hero .f-shot { contain:size; overflow:hidden }
+  body .f-hero .f-shot img { margin-block:auto }
+  /* About Us: the photo is as tall as the words, but never thinner than 2 to 1, so no one's face is cut */
+  body .a-hero .a-photo { aspect-ratio:2/1; width:100%; align-self:stretch }
+}
+</style>
+<style>/* 2 Dec 2026, visual audit step 3: shapes and colours, desktop only (build/shapes_dec2.py) */
+@media (min-width:761px){
+  /* corners, 24 px: big cards, panels, photos and picture frames */
+  body .steps .card { border-radius:24px }            /* Home: the three step cards (were 8) */
+  body .f-shot { border-radius:24px }                 /* feature pages: the blue picture frames (were 28) */
+  body .a-founder .pic { border-radius:24px }         /* About Us: the founders' pictures (were 20) */
+  body .ev-card { border-radius:24px }                /* help articles: the event box (was 22) */
+  /* corners, 16 px: rows and medium boxes */
+  body .hc-row { border-radius:16px }                 /* Help Center rows (were 22) */
+  body .hw-step { border-radius:16px }                /* type pages: the step boxes (were 18) */
+  body .qa details { border-radius:16px }             /* FAQ page: the question boxes (were 18) */
+  body .a-toc { border-radius:16px }                  /* help articles: the contents box (was 18) */
+  body .a-prose .hx-next li { border-radius:16px }    /* help articles: the next-article boxes (were 14) */
+  body .plogos li { border-radius:16px }              /* company logo tiles (were 18) */
+  body .ev-row, body .ev-row.tv-row { border-radius:16px }   /* event rows: calendar, type and event pages (were 12) */
+  body .tseek .jg { border-radius:16px }              /* type pages: the job title boxes (were 12) */
+  /* corners, 12 px: small things */
+  body .f-shot img { border-radius:12px }             /* app screens in the feature frames (were 14) */
+  body .shot img, body .rcard .shot img { border-radius:12px 12px 0 0 }   /* app screens in Home's step cards and the type pages' step picture (were 8) */
+  body .hc-pic { border-radius:12px }                 /* Help Center row pictures (were 14) */
+  body .bundle .tile { border-radius:12px }           /* icon tiles (were 14) */
+  body .ct-ico { border-radius:12px }                 /* Contact page icons (were 14) */
+  body .jf-country a { border-radius:12px }           /* footer: the US / Canada switch (was 8) */
+
+  /* buttons: every button 48 px tall with 26 px at the sides (the top buttons on Home and the type pages, and the Contact form's Submit,
+     were 52 px) */
+  body .hero-btns .btn, body .thero .hero-btns .btn { min-height:48px; padding:10px 26px }
+  body .fld .btn { min-height:48px }
+  /* 3 Dec, audit follow-up item 4 (his "40 px", seen in Chrome): the top bar's Register button is 40 px tall, smaller than the page buttons;
+     its words stay 16 px like every other top bar item (his rule: "The font for all of the nav should be the same") */
+  body header.top .bar-right .btn-reg { min-height:40px; padding:6px 18px }
+  /* shadows, two kinds. Big and soft for things that float (the event box's shadow): the Contact form, the open step on type pages, the About
+     photo, the help article event box, app screens and help article pictures */
+  body .ct-card, body .hw-step.on, body .a-photo, body .ev-card, body .a-prose img, body .shot img, body .rcard .shot img { box-shadow:0 34px 70px -44px rgba(0,36,91,.5) }
+  body .f-shot img { box-shadow:0 34px 70px -44px rgba(0,36,91,.5), 0 0 0 1px rgba(0,36,91,.08) }   /* plus its thin outline, as today */
+  /* small, for raised items (the blue buttons' shadow shape; blue buttons keep their blue tint): the white button on the closing band, the
+     Help Center search box, an open question on the FAQ page */
+  body .btn-white { box-shadow:0 12px 24px -12px rgba(0,0,0,.5) }
+  body .hc-search { box-shadow:0 12px 24px -12px rgba(0,36,91,.5) }
+  body .qa details[open] { box-shadow:0 12px 24px -12px rgba(0,36,91,.5) }
+  /* 3 Dec, audit follow-up item 5 (pictures preview/menu-shadows-dec3/; his Loom "Improve Indeed-Style Layout and Readability": "I agree with
+     the line"): the top bar's three menus (Hiring events, Features, Resources) get a thin line along their lower edge, the same as the line at
+     their top, and a clearer shadow in our navy, so over a white page the menu clearly ends. The pop-ups keep theirs (the dark screen does it) */
+  body header.top .menu { border-bottom:1px solid var(--line-soft); box-shadow:0 16px 40px -12px rgba(0,36,91,.22), 0 2px 6px rgba(0,36,91,.06) }
+  /* 3 Dec, audit leftover 1 (pictures preview/hover-dec3/, his "Option 1"): the related-feature cards on the feature pages light up like the
+     event rows (blue edge + faint tint, no shadow) instead of lifting with their own in-between shadow, so every clickable box hovers the same */
+  body .f-rel a:hover { border-color:rgba(0,68,179,.4); box-shadow:none; background:#FBFCFF }
+
+  /* colours, one per job, from the site's own colour list (:root): dark text --ink #162033, lines --line #BCC3CF and --line-soft #E4EAF2,
+     pale grey --band #F3F5F8; the Live and Save labels as in the event lists */
+  body .jfx-foot, body .jf-help h2, body .jf-map a, body .jf-country a.on { color:#162033!important }   /* footer text (was #1F2633) */
+  body .jfx-foot { background:#F3F5F8!important; border-top-color:#E4EAF2!important }   /* footer background (was #F7F8FA) and line (#E3E7EE) */
+  body .jf-help { border-bottom-color:#E4EAF2!important }
+  body .jf-legal { border-top-color:#E4EAF2!important }
+  body .jf-btn { border-color:#BCC3CF!important }               /* footer buttons' outline (was #C9D3E3) */
+  body .jf-country a.on { border-color:#BCC3CF }
+  body .ev-row, body .ev-row.tv-row, body .tseek .jg { border-color:#E4EAF2 }   /* event rows, job title boxes (were #E3E8EF) */
+  body .tseek .jtog { border-top-color:#E4EAF2 }                 /* (was #EEF1F5) */
+  body .e-card .live, body .ev-card .live { color:#146C43; background:#E7F5EC }   /* Live in the event boxes (was #0B7A4B on #E7F6EE) */
+  body .e-card .live i, body .ev-card .live i { background:#146C43 }              /* its dot (was #12A15F) */
+  body .e-card .save, body .ev-card .save { color:#8A5C14; background:#FDF3E3 }   /* Save in the event boxes (was #8A4B00 on #FFF1DC) */
+  body .e-price .e-off, body .ev-card .ev-price .e-off, body .psave, body .ep-facts .ico, body .ct-ok, body .sm .ct-ok, body .ep-badge { color:#146C43 }   /* other greens (#0B7A4B, #0B6B42) */
+  body .ct-ok, body .sm .ct-ok, body .ep-badge { background:#E7F5EC }            /* (were #E7F6EE, #E6F4EC) */
+  /* 3 Dec, his "Option 1" (pictures preview/pale-blue-dec3/): one light blue, the feature frames' #E8F0FE, for every pale blue background:
+     icon tiles (#E5ECFD), Contact icons (#E9EFFD), Help Center topic counts (#EBF0F9), stat pills such as "Updated daily" (#EDF2FA), and the
+     backgrounds under pictures (#EEF3FB, #EEF2F8) */
+  body .bundle .tile, body .ct-ico, body .hc-chips i, body .tstats i, body .hc-pic, body .vthumb, body .wcard .wpic, body .a-photo { background:#E8F0FE }
+  body .mock .hero .lead { color:#DCE6F8 }   /* light words on blue: Home's intro the same as the closing band's (was #DCE7FF) */
+}
+</style>
+<style>/* 3 Dec 2026, one set of top menu styles + Resources icons and photos (build/menus_dec3.py) */
+@media (min-width:761px){
+  body header.top .menu .g-h, body header.top .menu .r-h, body header.top .menu h6 { font-size:20px; font-weight:600; line-height:1.3; color:var(--ink) }
+  body header.top .menu h6 { text-transform:none; letter-spacing:0; padding-bottom:12px; margin-bottom:10px; border-bottom:1px solid var(--line-soft) }
+  body header.top .menu .g-l { font-size:15px; margin-bottom:20px }
+  body header.top .menu .m-item b { font-weight:500 }
+  body .menu-features .m-item { padding-block:11px }
+  body .menu-resources .m-item.m-ico { position:relative; padding-left:48px }
+  body .menu-resources .m-item.m-ico > svg { position:absolute; left:12px; top:10px; color:var(--blue) }
+  body .menu-resources .m-item .m-pic { display:block; width:240px; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; margin-top:14px }
+  body header.top .menu-events .ev-lead p { font-size:15px; line-height:1.45; margin:0 0 18px; color:var(--ink-2) }
+}
+body header.top .menu .m-ico > svg { width:24px; height:24px }
+body header.top .menu .m-pic { max-width:100% }
+</style>
+<style>/* 4 Dec 2026, lighter navigation names, more room, an underline under the mouse (build/nav_dec4.py) */
+@media (min-width:761px){
+  body header.top .nav .nav-btn { font-weight:400; color:#2E3646 }
+  body header.top .bar-right .seek { font-weight:400; color:#2E3646 }
+  body header.top .menu .m-item b { font-weight:400; color:#2E3646 }
+  body header.top .menu .m-item:hover { background:none }
+  body header.top .menu .m-item:hover b, body header.top .menu .m-item:focus-visible b { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
+  body .menu-features .m-item { padding-block:13px }
+  body header.top .menu-events .m-item, body .menu-resources .m-item { padding-block:12px }
+  body .menu-resources .m-item.m-ico > svg { top:12px }
+  body header.top .menu .m-item span { margin-top:4px }
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="148" height="30"></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="m-events">Hiring events <svg class="ico"><use href="#i-down"/></svg></button>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="m-features">Features <svg class="ico"><use href="#i-down"/></svg></button>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="m-resources">Resources <svg class="ico"><use href="#i-down"/></svg></button>
+      <a class="nav-btn" href="hiring-event-pricing.html">Pricing</a>
+    </nav>
+    <div class="bar-right">
+      <a class="btn btn-line btn-in" href="https://virtual.jobfairx.com/login/#/" target="_blank" rel="noopener">Sign in</a>
+      <a class="btn btn-reg" href="hiring-event-calendar.html">Register for an event</a>
+      <a class="seek" href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">For job seekers</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="pmenu" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+
+  <div class="menu menu-events" id="m-events" hidden>
+    <div class="wrap menu-in">
+      <div class="ev-lead"><h6>Browse all upcoming hiring events</h6><p>See every upcoming event and search by city or type.</p><a class="btn" href="hiring-event-calendar.html">View all upcoming hiring events</a></div>
+      <div>
+        <h6>Browse by event type</h6>
+        <div class="m-grid">
+          <a class="m-item" href="technology-hiring.html"><b>Technology hiring events</b><span>Hire for any tech role, at any level</span></a>
+          <a class="m-item" href="healthcare-hiring.html"><b>Healthcare hiring events</b><span>Hire for any healthcare role, at any level</span></a>
+          <a class="m-item" href="entry-level-hiring.html"><b>Entry-Level hiring events</b><span>Hire for any entry-level role, in any industry</span></a>
+          <a class="m-item" href="diversity-hiring.html"><b>Diversity hiring events</b><span>Hire diverse candidates for any role</span></a>
+          <a class="m-item" href="veteran-hiring.html"><b>Veteran hiring events</b><span>Hire veterans and military spouses for any role</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu menu-features" id="m-features" hidden>
+    <div class="wrap menu-in f3">
+      <div><p class="g-h">Fill your interview schedule</p><p class="g-l">Get matched candidates booked before the event</p><a class="m-item" href="ai-candidate-matching.html"><b>Match candidates to your jobs</b></a><a class="m-item" href="screening-questions.html"><b>Screen with must-have questions</b></a><a class="m-item" href="schedule-interviews.html"><b>Schedule interviews with applicants</b></a><a class="m-item" href="interview-scheduling.html"><b>Confirm interview requests</b></a></div>
+      <div><p class="g-h">Run your event day</p><p class="g-l">Check candidates in and interview your way</p><a class="m-item" href="help-in-person-check-in.html"><b>Check in candidates at your door</b></a><a class="m-item" href="interview-formats.html"><b>Interview in person, by video, or by phone</b></a><a class="m-item" href="interview-lobby.html"><b>Run interviews from one lobby</b></a><a class="m-item" href="interviewers-and-panel-interviews.html"><b>Interview as a team</b></a><a class="m-item" href="ai-note-taker.html"><b>Take notes with AI</b></a></div>
+      <div><p class="g-h">Follow up and measure</p><p class="g-l">Keep hiring after the event</p><a class="m-item" href="candidate-messaging.html"><b>Message candidates</b></a><a class="m-item" href="automated-messages.html"><b>Send follow-up emails automatically</b></a><a class="m-item" href="event-performance-summary.html"><b>See your event results</b></a><a class="m-item" href="analytics.html"><b>Track hiring over time</b></a></div>
+    </div>
+    <div class="m-bar"><div class="wrap m-bar-in"><b>See how JobFairX works</b><a class="go" href="https://www.youtube.com/watch?v=jE3IjF5q4Pg" target="_blank" rel="noopener">Watch the walkthrough <svg class="ico"><use href="#i-right"/></svg></a></div></div>
+  </div>
+
+  <div class="menu menu-resources" id="m-resources" hidden>
+    <div class="wrap menu-in">
+      <div>
+        <p class="r-h">Find resources</p>
+        <div class="m-grid">
+          <a class="m-item" href="help-hiring-event-best-practices.html"><b>Hiring event best practices</b><span>Setting up, the run-up, the day itself and afterwards, with a pre-event checklist</span><img class="m-pic" src="img/stand-in/best-practices.jpg" alt="" width="1200" height="675" loading="lazy"></a>
+          <a class="m-item" href="help-running-your-event-day.html"><b>Running your event day</b><span>Before the event, when it goes live, running an interview, and what happens when it ends</span><img class="m-pic" src="img/stand-in/interviewers.jpg" alt="" width="1200" height="675" loading="lazy"></a>
+        </div>
+      </div>
+      <div>
+        <p class="r-h">Find support</p>
+        <a class="m-item m-ico" href="help-center.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-5.5A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Help Center</b><span>Step-by-step guides for running your hiring events</span></a>
+        <a class="m-item m-ico" href="hiring-event-faq.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4.3a8 8 0 1 1 15.1-4.2z"/><path d="M10 9.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2"/><path d="M12.2 16.3h.01"/></svg><b>Hiring event FAQ</b><span>Answers to the questions employers ask first</span></a>
+        <a class="m-item m-ico" href="contact.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><b>Contact us</b><span>We reply within one business day</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="pmenu" id="pmenu" hidden>
+  <div class="pm-sec">
+    <button type="button" aria-expanded="false">Hiring events <svg class="ico"><use href="#i-down"/></svg></button>
+    <div class="pm-list" hidden>
+      <a class="btn" href="hiring-event-calendar.html">View all upcoming hiring events</a>
+      <h6>Browse by event type</h6>
+      <a href="technology-hiring.html">Technology hiring events</a>
+      <a href="healthcare-hiring.html">Healthcare hiring events</a>
+      <a href="entry-level-hiring.html">Entry-Level hiring events</a>
+      <a href="diversity-hiring.html">Diversity hiring events</a>
+      <a href="veteran-hiring.html">Veteran hiring events</a>
+    </div>
+  </div>
+  <div class="pm-sec">
+    <button type="button" aria-expanded="false">Features <svg class="ico"><use href="#i-down"/></svg></button>
+    <div class="pm-list" hidden>
+      <h6>Fill your interview schedule</h6>
+      <a href="ai-candidate-matching.html">Match candidates to your jobs</a>
+      <a href="screening-questions.html">Screen with must-have questions</a>
+      <a href="schedule-interviews.html">Schedule interviews with applicants</a>
+      <a href="interview-scheduling.html">Confirm interview requests</a>
+      <h6>Run your event day</h6>
+      <a href="help-in-person-check-in.html">Check in candidates at your door</a>
+      <a href="interview-formats.html">Interview in person, by video, or by phone</a>
+      <a href="interview-lobby.html">Run interviews from one lobby</a>
+      <a href="interviewers-and-panel-interviews.html">Interview as a team</a>
+      <a href="ai-note-taker.html">Take notes with AI</a>
+      <h6>Follow up and measure</h6>
+      <a href="candidate-messaging.html">Message candidates</a>
+      <a href="automated-messages.html">Send follow-up emails automatically</a>
+      <a href="event-performance-summary.html">See your event results</a>
+      <a href="analytics.html">Track hiring over time</a>
+    </div>
+  </div>
+  <div class="pm-sec">
+    <button type="button" aria-expanded="false">Resources <svg class="ico"><use href="#i-down"/></svg></button>
+    <div class="pm-list" hidden>
+      <h6>Find resources</h6>
+      <a href="help-hiring-event-best-practices.html">Hiring event best practices</a>
+      <a href="help-running-your-event-day.html">Running your event day</a>
+      <h6>Find support</h6>
+      <a href="help-center.html">Help Center</a>
+      <a href="hiring-event-faq.html">Hiring event FAQ</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </div>
+  <div class="pm-sec"><a class="pm-link" href="hiring-event-pricing.html" data-close>Pricing</a></div>
+  <div class="pm-cta">
+    <a class="btn" href="hiring-event-calendar.html" data-close>Register for an event</a>
+    <a class="btn btn-line" href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">For job seekers</a>
+  </div>
+</div>
+
+<main class="hpage">
+<section class="h-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="help-center.html">Help Center</a></li><li><a href="help-center.html#getting-started">Getting started</a></li><li aria-current="page">Testing video and audio</li></ol></nav><div class="h-head a-head"><h1>Testing video and audio</h1><p class="lead">Check your microphone, speaker and camera before candidates arrive. The test lives inside the event lobby, and it takes about a minute.</p><p class="a-meta">Getting started</p></div><div class="a-grid"><nav class="a-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#where">Where the test lives</a></li><li><a href="#allow">Allowing the browser first</a></li><li><a href="#what">What the test checks</a></li><li><a href="#network">When a restricted network blocks it</a></li><li><a href="#fixes">Fixing a specific problem</a></li><li><a href="#next">What to do next</a></li></ol></nav><div class="a-prose">
+   
+
+<h2 id="where">Where the test lives</h2>
+<p>The test is attached to a specific event, so you reach it from that event's lobby
+rather than from a settings page.</p>
+<ol>
+  <li>Open the event from your dashboard to reach its <span class="hx-ui">Lobby</span>.</li>
+  <li>Select the <span class="hx-ui">&hellip;</span> button at the top right, beside the event title.</li>
+  <li>Choose <span class="hx-ui">Test video and audio</span>. It opens in a new window.</li>
+</ol>
+<p>The same menu also holds <span class="hx-ui">Add interviewers</span> and
+<span class="hx-ui">Update display name</span>. There is a second route to the same place:
+the <span class="hx-ui">Test your audio and video before your event</span> link that sits
+across the top of the lobby.</p>
+
+<figure>
+    <a class="hx-shot" href="img/help/test-where-link.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/test-where-link.png" width="615" height="60" loading="lazy" decoding="async"
+         alt="The Test your audio and video before your event link across the top of the lobby, beside the more button."></a>
+    <figcaption>
+      The <span class="hx-ui">Test your audio and video before your event</span> link sits across the top of the lobby, beside the <span class="hx-ui">&hellip;</span> button.
+    </figcaption>
+  </figure>
+
+  <h2 id="allow">Allowing the browser first</h2>
+<p>The first thing the test window asks is
+<span class="hx-ui">To join the interview, allow microphone access</span>. Select
+<span class="hx-ui">Give access</span>, then accept your browser's own prompt. Nothing can be
+tested until the browser has permission, so this step is not optional &mdash; and it is worth
+doing well before the event rather than in the minute before your first interview.</p>
+
+<h2 id="what">What the test checks</h2>
+<p>Once permission is granted, the <span class="hx-ui">Test video and audio connection</span>
+window opens on its <span class="hx-ui">Settings</span> tab, with your own camera preview on the
+left and three panels on the right.</p>
+<figure>
+    <a class="hx-shot" href="img/help/test-av-window.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/test-av-window.png" width="884" height="773" loading="lazy" decoding="async"
+         alt="The Test video and audio connection window on its Settings tab: a camera preview of the interviewer on the left, and Microphone, Speaker and Camera settings on the right."></a>
+    <figcaption>
+      <b>The Test video and audio connection window.</b> Your camera preview is on the left; <span class="hx-ui">Microphone</span>, <span class="hx-ui">Speaker</span> and <span class="hx-ui">Camera</span> are on the right.
+    </figcaption>
+  </figure>
+
+  <ul class="hx-navgrid">
+  <li><span class="hx-n">Microphone</span><span class="hx-d">Pick your input and watch the
+    <span class="hx-ui">Microphone Input</span> meter move as you speak. There is a
+    <span class="hx-ui">Suppress background noise</span> option here.</span></li>
+  <li><span class="hx-n">Speaker</span><span class="hx-d">Pick your output and use
+    <span class="hx-ui">Test speaker</span> to confirm you can hear it.</span></li>
+  <li><span class="hx-n">Camera</span><span class="hx-d">Pick your camera and check the preview.
+    <span class="hx-ui">Mirror my video</span> flips the preview for you only &mdash; candidates
+    always see you the right way round.</span></li>
+</ul>
+<p>A second tab, <span class="hx-ui">Backgrounds</span>, lets you blur or replace what is behind
+you. That is a presentation choice rather than a connection check, but the same window is the
+place to set it before the day.</p>
+
+<h2 id="network">When a restricted network blocks it</h2>
+<p>Corporate networks are the most common cause of a failure that has nothing to do with your
+hardware. The test window carries a <span class="hx-ui">Network Access Reminder</span> for exactly
+this, with two links:</p>
+<ul class="hx-navgrid">
+  <li><span class="hx-n">Network test</span><span class="hx-d">Checks whether your connection
+    supports the video technology JobFairX uses.
+    <a aria-disabled="true" title="Not clickable in this comparison">Run the network test &rarr;</a></span></li>
+  <li><span class="hx-n">Instructions for IT</span><span class="hx-d">What your IT team needs to
+    allow through the firewall, including the published domain and port list.
+    <a aria-disabled="true" title="Not clickable in this comparison">Send this to IT &rarr;</a></span></li>
+</ul>
+<p>If the network test fails, that is the result to forward &mdash; it tells your IT team what
+to change, and the test can be downloaded and attached.</p>
+
+<h2 id="fixes">Fixing a specific problem</h2>
+<p>Our public troubleshooting guide covers the individual failures in detail: camera and
+microphone permissions browser by browser, which browsers and devices are supported, and the
+allowlist your network team needs.</p>
+<p><a aria-disabled="true" title="Not clickable in this comparison">Troubleshooting the interview
+platform &rarr;</a></p>
+<p>Two things worth knowing before you get there. JobFairX interviews need a modern browser
+&mdash; Chrome, Firefox, Edge or Safari on a computer, Safari on iPhone and iPad, Chrome or
+Firefox on Android. Internet&nbsp;Explorer and Chrome on iOS will not work. And on a phone or
+tablet, switching to another app during an interview can release the microphone; if the
+candidate stops hearing you, restart the device and rejoin.</p>
+
+<h2 id="next">What to do next</h2>
+<ul class="hx-next">
+  <li><a href="help-running-your-event-day.html">Running your event day</a></li>
+  <li><a href="help-adding-interviewers.html">Adding interviewers</a> &mdash; everyone
+      interviewing should run this test on their own machine.</li>
+  <li><a href="help-hiring-event-best-practices.html">Hiring event best practices</a></li>
+</ul>
+   </div></div></div></section>
+</main>
+
+<footer class="jfx-foot">
+  <div class="jf-help">
+    <div class="wrap jf-frame jf-help-in">
+      <div>
+        <h2>Find support</h2>
+        <p class="jf-help-txt">Step-by-step guides for running your hiring events</p>
+      </div>
+      <div class="jf-btns">
+        <a class="jf-btn" href="help-center.html">Help Center</a>
+        <a class="jf-btn" href="hiring-event-faq.html">Hiring event FAQ</a>
+        <a class="jf-btn" href="contact.html">Contact us</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap jf-frame jf-map jf-groups">
+    <div>
+      <h3>Employers</h3>
+      <ul>
+        <li><a href="home.html">Hiring event platform</a></li>
+        <li><a href="hiring-event-calendar.html">Hiring event calendar</a></li>
+        <li><a href="hiring-event-pricing.html">Hiring event pricing</a></li>
+        <li><a href="hiring-event-faq.html">Hiring event FAQs</a></li>
+        <li><a class="soon" href="#">Resources</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+      </ul>
+    </div>
+    <div><h3>Fill your interview schedule</h3><ul><li><a href="ai-candidate-matching.html">AI candidate matching</a></li><li><a href="screening-questions.html">Screening questions</a></li><li><a href="schedule-interviews.html">Schedule interviews</a></li><li><a href="interview-scheduling.html">Interview scheduling</a></li></ul></div><div><h3>Run your event day</h3><ul><li><a href="interview-formats.html">In-person, video, or phone interviews</a></li><li><a href="interview-lobby.html">Interview lobby</a></li><li><a href="interviewers-and-panel-interviews.html">Interviewers and panel interviews</a></li><li><a href="ai-note-taker.html">AI note taker</a></li></ul></div><div><h3>Follow up and measure</h3><ul><li><a href="candidate-messaging.html">Candidate messaging</a></li><li><a href="automated-messages.html">Automated messages</a></li><li><a href="event-performance-summary.html">Event performance summary</a></li><li><a href="analytics.html">Analytics</a></li></ul></div>
+    <div><h3>Job seekers</h3>
+      <ul>
+        <li><a href="https://jobfairx.com/job-fairs-near-me" target="_blank" rel="noopener">Job fairs near me</a></li>
+        <li><a href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">Job fair calendar</a></li>
+        <li><a href="https://jobfairx.com/jobs" target="_blank" rel="noopener">Search jobs</a></li>
+        <li><a href="https://jobfairx.com/job-seeker-faqs" target="_blank" rel="noopener">FAQs</a></li>
+      </ul><h3 class="jf-h-next">JobFairX</h3><ul><li><a href="about-us.html">About us</a></li></ul><div class="jf-country" role="group" aria-label="Country"><a class="on" href="home.html" aria-current="true" data-country="us"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#B22234"/><path d="M0,0h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.47h60V42H0z" fill="#fff"/><rect width="24" height="22.62" fill="#3C3B6E"/><g fill="#fff"><circle cx="4" cy="3.77" r="1.2"/><circle cx="8" cy="3.77" r="1.2"/><circle cx="12" cy="3.77" r="1.2"/><circle cx="16" cy="3.77" r="1.2"/><circle cx="20" cy="3.77" r="1.2"/><circle cx="6" cy="7.08" r="1.2"/><circle cx="10" cy="7.08" r="1.2"/><circle cx="14" cy="7.08" r="1.2"/><circle cx="18" cy="7.08" r="1.2"/><circle cx="4" cy="10.39" r="1.2"/><circle cx="8" cy="10.39" r="1.2"/><circle cx="12" cy="10.39" r="1.2"/><circle cx="16" cy="10.39" r="1.2"/><circle cx="20" cy="10.39" r="1.2"/><circle cx="6" cy="13.7" r="1.2"/><circle cx="10" cy="13.7" r="1.2"/><circle cx="14" cy="13.7" r="1.2"/><circle cx="18" cy="13.7" r="1.2"/><circle cx="4" cy="17.01" r="1.2"/><circle cx="8" cy="17.01" r="1.2"/><circle cx="12" cy="17.01" r="1.2"/><circle cx="16" cy="17.01" r="1.2"/><circle cx="20" cy="17.01" r="1.2"/></g></svg>US</a><a href="ca/home.html" data-country="ca"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#fff"/><rect width="15" height="42" fill="#FF0000"/><rect x="45" width="15" height="42" fill="#FF0000"/><path d="M30 8l-2 4-4.5-.5 3 3.5-1 4.5L30 17l4.5 2.5-1-4.5 3-3.5-4.5.5z" fill="#FF0000"/><path d="M30 8l1.5 3h-3z" fill="#FF0000"/></svg>Canada</a></div><script>/* 2 Dec 2026: Canada opens this page on the Canada site; an event page opens the Canada calendar (build/country_switch.py) */(function(){var c=document.querySelector('.jf-country a[data-country="ca"]'),u=document.querySelector('.jf-country a[data-country="us"]');if(!c||!u)return;var f=location.pathname.split('/').pop();if(!/\.html$/.test(f)||f==='index.html')f='home.html';u.href=f;c.href='ca/'+(/^event-(technology|healthcare|entry-level|diversity|veteran)-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.html$/.test(f)?'hiring-event-calendar.html':f);})();</script></div>
+  </div>
+  <div class="jf-legal">
+    <div class="wrap jf-frame jf-legal-in">
+      <span>Copyright 2026 JobFairX All Rights Reserved</span>
+      <span class="legal-links">
+        <a href="https://jobfairx.com/employer/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://jobfairx.com/employer/terms-and-conditions" target="_blank" rel="noopener">Terms and Conditions</a>
+        <a class="soon" href="#">Your Privacy Choices</a>
+      </span>
+      <span class="social">
+        <a href="https://www.linkedin.com/company/jobfairx.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-in"/></svg></a>
+        <a href="https://www.facebook.com/jobfairx" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* links to pages that are not part of this design stay put */
+  document.querySelectorAll('a.soon').forEach(function(a){
+    a.title = 'Not in this design yet';
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+
+  /* menus under the top bar: open on click, close on Escape, outside click, or a second click */
+  var navBtns = [].slice.call(document.querySelectorAll('.nav-btn[aria-controls]'));
+  function closeMenus(except){
+    navBtns.forEach(function(b){
+      if (b === except) return;
+      b.setAttribute('aria-expanded','false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+    });
+  }
+  navBtns.forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeMenus(b);
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.menu')) closeMenus(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ closeMenus(); setPhone(false); } });
+
+  /* phone menu */
+  var burger = document.querySelector('.burger'), pm = document.getElementById('pmenu');
+  function setPhone(on){
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+    burger.querySelector('use').setAttribute('href', on ? '#i-close' : '#i-menu');
+    pm.hidden = !on;
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setPhone(pm.hidden); });
+  pm.querySelectorAll('.pm-sec > button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var list = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true'); list.hidden = open;
+    });
+  });
+  pm.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click', function(){ setPhone(false); }); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1100 && !pm.hidden) setPhone(false); });
+
+  /* sliding rows: arrows and a count, shown only while the row is wider than the screen */
+  document.querySelectorAll('[data-slider]').forEach(function(row){
+    var ctl = row.nextElementSibling, prev = ctl.querySelector('[data-prev]'), next = ctl.querySelector('[data-next]'), count = ctl.querySelector('[data-count]');
+    var cards = row.children, n = cards.length;
+    function step(){ return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : row.clientWidth; }
+    function update(){
+      var i = Math.min(n, Math.round(row.scrollLeft / Math.max(1, step())) + 1);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) i = n;
+      count.textContent = i + '/' + n;
+      prev.disabled = row.scrollLeft <= 4;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    }
+    prev.addEventListener('click', function(){ row.scrollBy({left:-step(), behavior:'smooth'}); });
+    next.addEventListener('click', function(){ row.scrollBy({left:step(), behavior:'smooth'}); });
+    row.addEventListener('scroll', function(){ window.requestAnimationFrame(update); }, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+</script>
+<script>/* 2 Dec 2026, version 114: an article opened from an event page shows that event's box, phone bar and breadcrumb (build/article_event_box_dec2.py) */
+(function(){
+  var EV = {"event-diversity-arlington-tx-2026-12-02":{"city":"Arlington, TX","word":"Diversity","typeHref":"diversity-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-diversity-atlanta-ga-2026-12-17":{"city":"Atlanta, GA","word":"Diversity","typeHref":"diversity-hiring.html","date":"Thursday, December 17, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 17, 2026"},"event-diversity-bellevue-wa-2026-12-02":{"city":"Bellevue, WA","word":"Diversity","typeHref":"diversity-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-diversity-corona-ca-2026-12-02":{"city":"Corona, CA","word":"Diversity","typeHref":"diversity-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-diversity-dallas-tx-2026-12-17":{"city":"Dallas, TX","word":"Diversity","typeHref":"diversity-hiring.html","date":"Thursday, December 17, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 17, 2026"},"event-diversity-denver-co-2026-12-17":{"city":"Denver, CO","word":"Diversity","typeHref":"diversity-hiring.html","date":"Thursday, December 17, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 17, 2026"},"event-diversity-los-angeles-ca-2026-12-17":{"city":"Los Angeles, CA","word":"Diversity","typeHref":"diversity-hiring.html","date":"Thursday, December 17, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 17, 2026"},"event-diversity-miami-fl-2027-01-28":{"city":"Miami, FL","word":"Diversity","typeHref":"diversity-hiring.html","date":"Thursday, January 28, 2027","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 28, 2027"},"event-diversity-miami-gardens-fl-2026-12-17":{"city":"Miami Gardens, FL","word":"Diversity","typeHref":"diversity-hiring.html","date":"Thursday, December 17, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 17, 2026"},"event-diversity-nashville-tn-2026-12-02":{"city":"Nashville, TN","word":"Diversity","typeHref":"diversity-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-diversity-new-york-city-ny-2027-01-26":{"city":"New York City, NY","word":"Diversity","typeHref":"diversity-hiring.html","date":"Tuesday, January 26, 2027","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 26, 2027"},"event-diversity-phoenix-az-2026-12-15":{"city":"Phoenix, AZ","word":"Diversity","typeHref":"diversity-hiring.html","date":"Tuesday, December 15, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 15, 2026"},"event-diversity-west-valley-city-ut-2026-12-02":{"city":"West Valley City, UT","word":"Diversity","typeHref":"diversity-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-entry-level-alexandria-va-2026-12-04":{"city":"Alexandria, VA","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-entry-level-aurora-il-2026-12-04":{"city":"Aurora, IL","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-entry-level-eastern-region-us-2026-12-04":{"city":"Eastern Region, US","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-entry-level-fort-myers-fl-2026-12-04":{"city":"Fort Myers, FL","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-entry-level-houston-tx-2026-12-18":{"city":"Houston, TX","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 18, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 18, 2026"},"event-entry-level-lakeland-fl-2026-12-04":{"city":"Lakeland, FL","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-entry-level-surprise-az-2026-12-04":{"city":"Surprise, AZ","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-entry-level-west-palm-beach-fl-2026-12-04":{"city":"West Palm Beach, FL","word":"Entry-Level","typeHref":"entry-level-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-healthcare-atlanta-ga-2027-01-14":{"city":"Atlanta, GA","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Thursday, January 14, 2027","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 14, 2027"},"event-healthcare-chicago-il-2026-12-15":{"city":"Chicago, IL","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Tuesday, December 15, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 15, 2026"},"event-healthcare-chicago-il-2027-01-14":{"city":"Chicago, IL","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Thursday, January 14, 2027","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 14, 2027"},"event-healthcare-dallas-tx-2027-01-13":{"city":"Dallas, TX","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Wednesday, January 13, 2027","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 13, 2027"},"event-healthcare-louisville-ky-2026-12-02":{"city":"Louisville, KY","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-healthcare-miami-gardens-fl-2027-01-13":{"city":"Miami Gardens, FL","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Wednesday, January 13, 2027","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 13, 2027"},"event-healthcare-new-york-city-ny-2027-01-12":{"city":"New York City, NY","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Tuesday, January 12, 2027","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 12, 2027"},"event-healthcare-phoenix-az-2026-12-04":{"city":"Phoenix, AZ","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Friday, December 4, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 4, 2026"},"event-healthcare-phoenix-az-2027-01-12":{"city":"Phoenix, AZ","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Tuesday, January 12, 2027","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 12, 2027"},"event-healthcare-seattle-wa-2027-01-13":{"city":"Seattle, WA","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Wednesday, January 13, 2027","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"save\">Save $100<\/span>","price":"From <s><span class=\"vh\">Regular price <\/span>$495<\/s> <b>$395<\/b> per event<span class=\"e-off\">$100 off for early registration<\/span>","day":"January 13, 2027"},"event-healthcare-waterbury-ct-2026-12-02":{"city":"Waterbury, CT","word":"Healthcare","typeHref":"healthcare-hiring.html","date":"Wednesday, December 2, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 2, 2026"},"event-technology-antioch-ca-2026-12-03":{"city":"Antioch, CA","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-technology-fort-collins-co-2026-12-03":{"city":"Fort Collins, CO","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-technology-fresno-ca-2026-12-03":{"city":"Fresno, CA","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-technology-gainesville-fl-2026-12-03":{"city":"Gainesville, FL","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-technology-pittsburgh-pa-2026-12-03":{"city":"Pittsburgh, PA","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-technology-roseville-ca-2026-12-03":{"city":"Roseville, CA","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-technology-st-louis-mo-2026-12-03":{"city":"St. Louis, MO","word":"Technology","typeHref":"technology-hiring.html","date":"Thursday, December 3, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 3, 2026"},"event-veteran-abbeville-al-2026-12-01":{"city":"Abbeville, AL","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM PST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"},"event-veteran-chattanooga-tn-2026-12-01":{"city":"Chattanooga, TN","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"},"event-veteran-honolulu-hi-2026-12-01":{"city":"Honolulu, HI","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM HST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"},"event-veteran-miami-gardens-fl-2026-12-01":{"city":"Miami Gardens, FL","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"},"event-veteran-pueblo-co-2026-12-01":{"city":"Pueblo, CO","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM MST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"},"event-veteran-wichita-ks-2026-12-01":{"city":"Wichita, KS","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM CST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"},"event-veteran-yonkers-ny-2026-12-01":{"city":"Yonkers, NY","word":"Veteran","typeHref":"veteran-hiring.html","date":"Tuesday, December 1, 2026","time":"11:00 AM – 3:00 PM EST","pill":"<span class=\"live\"><i><\/i>Live<\/span>","price":"From <b>$495<\/b> per event","day":"December 1, 2026"}};
+  var m = /[?&]event=([a-z0-9-]+)/.exec(location.search); if (!m || !EV[m[1]]) return;
+  var id = m[1], e = EV[id], page = id + '.html';
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var ol = document.querySelector('.h-top nav.crumbs ol'), cur = ol && ol.querySelector('[aria-current]');
+  if (ol && cur) ol.innerHTML = '<li><a href="home.html">Home</a></li><li><a href="hiring-event-calendar.html">Upcoming Hiring Events</a></li>'
+    + '<li><a href="' + e.typeHref + '">' + esc(e.word) + ' Hiring Events</a></li><li><a href="' + page + '">' + esc(e.city) + '</a></li>' + cur.outerHTML;
+  var grid = document.querySelector('.a-grid');
+  if (grid) { grid.classList.add('has-ev'); grid.insertAdjacentHTML('beforeend', '<aside class="ev-side" aria-label="Your hiring event"><div class="ev-card">'
+    + '<p class="ev-k">Your hiring event</p><p class="ev-t">' + esc(e.city) + '<span>' + esc(e.word) + ' Hiring Event</span></p>'
+    + '<dl><div><dt>Date</dt><dd>' + esc(e.date) + '</dd></div><div><dt>Time</dt><dd>' + esc(e.time) + '</dd></div><div><dt>Candidate matching</dt><dd>' + e.pill + '</dd></div></dl>'
+    + '<p class="ev-price">' + e.price + '</p><a class="btn" href="' + page + '#pricing">Reserve My Spot <svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-right\"/></svg></a>'
+    + '<a class="ev-back" href="' + page + '">Back to the event page</a></div></aside>'); }
+  document.body.classList.add('has-ev-bar');
+  document.body.insertAdjacentHTML('beforeend', '<div class="ev-bar" role="region" aria-label="Your hiring event"><div><b>' + esc(e.city) + '</b><span>' + esc(e.day) + '</span></div>'
+    + '<a class="btn" href="' + page + '#pricing">Reserve My Spot</a></div>');
+  [].forEach.call(document.querySelectorAll('a[href^="help-"]'), function(a){ var h = a.getAttribute('href'); if (/^help-[a-z0-9-]+\.html(#.*)?$/.test(h) && h !== 'help-center.html' && h.indexOf('help-center.html#') !== 0) a.setAttribute('href', h.replace(/\.html/, '.html?event=' + id)); });
+})();
+</script>
+</body>
+</html>
