@@ -1049,6 +1049,47 @@ body .ev-head.tv-head,body .ev-row.tv-row{grid-template-columns:150px 300px 150p
 <style>/* 5 Dec 2026, event pages: the text under the title in two short paragraphs, a line under Live (build/event_lead_dec5.py) */
 html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:400}
 </style>
+<style id="sbar-css">/* 7 Dec 2026, version 197, his "green light": the bar at the bottom of the screen (build/event_bottom_bar_dec7.py).
+   His words: "We only want the sticky nav on the bottom", so the menu and the blue top line scroll away with the page */
+.top{position:relative;top:0}
+.ebar{position:relative;top:0}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:38;background:var(--bg);border-top:1px solid var(--line-soft);box-shadow:0 -12px 32px -22px rgba(22,32,51,.35);
+  padding:12px var(--gut-r) calc(12px + env(safe-area-inset-bottom, 0px)) var(--gut);
+  transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s}
+.sbar.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.sb-in{display:flex;align-items:center;justify-content:center;gap:28px;max-width:var(--col);margin:0 auto}
+.sb-msg{min-width:0}
+.sb-t,.sb-s,.sb-price{margin:0}
+.sb-t{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.35;font-weight:500;color:var(--ink);letter-spacing:-.005em}
+.sb-dot{width:8px;height:8px;border-radius:50%;background:#12A150;box-shadow:0 0 0 4px rgba(18,161,80,.14);flex:none}
+.sb-s{margin-top:3px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.sb-save{color:#0B7A4B;font-weight:500}
+.sb-div{flex:none;width:1px;height:40px;background:var(--line-soft)}
+.sb-price{flex:none;font-size:15px;line-height:1.35;color:var(--ink-2);white-space:nowrap}
+.sb-price s{margin-right:2px;text-decoration-thickness:1px}
+.sb-now{color:var(--ink)}
+.sbar .btn{flex:none;width:auto;min-height:46px;padding:10px 22px;white-space:nowrap;box-shadow:0 10px 20px -14px rgba(0,68,179,.6)}
+@media (max-width:1180px){.sb-in{gap:22px}.sb-s{max-width:430px}}
+@media (max-width:900px){
+  .sb-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 20px}
+  .sb-msg{grid-column:1/-1}
+  .sb-s{max-width:none}
+  .sb-t{font-size:16px}
+  .sb-div{display:none}
+  .sb-price{grid-column:1;grid-row:2}
+  .sbar .btn{grid-column:3;grid-row:2}
+}
+@media (max-width:600px){
+  .sbar{padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px))}
+  .sb-in{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .sb-t{font-size:15px;gap:7px}
+  .sb-s{margin-top:2px;font-size:13px}
+  .sb-price{grid-column:1;grid-row:2;font-size:14px;white-space:normal}
+  .sbar .btn{grid-column:2;grid-row:2;min-height:46px;padding:9px 16px;font-size:15px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.sbar,.sbar.on{transition:none}}
+@media print{.sbar{display:none}}
+</style>
 </head>
 <body id="top">
 
@@ -1255,6 +1296,7 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
   <section class="closing" aria-labelledby="t-close"><div class="wrap"><div class="close-in"><div><p class="cpill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>December 15, 2026 · Dartmouth, NS</p><h2 id="t-close">Secure your spot for the Dartmouth Healthcare hiring event</h2></div><a class="btn btn-white" href="#pricing">Reserve my spot <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
 </main>
 
+<div class="sbar" id="sbar" role="region" aria-label="Reserve your spot" aria-hidden="true" inert><div class="sb-in"><div class="sb-msg"><p class="sb-t"><span class="sb-dot" aria-hidden="true"></span>Candidate matching is live</p><p class="sb-s">Candidates are actively requesting interviews.</p></div><span class="sb-div" aria-hidden="true"></span><p class="sb-price">From <span class="sb-now">$495 USD</span></p><a class="btn" href="#pricing">Reserve my spot <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
 <footer class="jfx-foot">
   <div class="jf-help">
     <div class="wrap jf-frame jf-help-in">
@@ -1509,5 +1551,17 @@ if(!b||!pm||!hd||!eb)return;b.addEventListener('click',function(){if(!pm.hidden)
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
 })();
 </script>
+<script id="sbar-js">/* 7 Dec 2026, version 197 (build/event_bottom_bar_dec7.py): the bottom bar shows once the event box button is above the screen and
+   steps aside while the package cards or the footer are on the screen. The phone menu opens right under the menu bar wherever it is now */
+(function(){var bar=document.getElementById('sbar'),cta=document.querySelector('.e-card .btn'),packs=document.getElementById('pricing'),foot=document.querySelector('.jfx-foot');
+if(!bar||!cta)return;var raf=0;
+function upd(){raf=0;var h=innerHeight,past=cta.getBoundingClientRect().bottom<0,p=packs&&packs.getBoundingClientRect(),inP=!!p&&p.top<h&&p.bottom>0,
+ f=!!foot&&foot.getBoundingClientRect().top<h,on=past&&!inP&&!f;
+ if(on!==bar.classList.contains('on')){bar.classList.toggle('on',on);bar.inert=!on;bar.setAttribute('aria-hidden',on?'false':'true');}}
+function req(){if(!raf)raf=requestAnimationFrame(upd);}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+var bg=document.querySelector('.burger'),pm=document.getElementById('pmenu'),hd=document.querySelector('header.top');
+if(bg&&pm&&hd&&!document.querySelector('.ebar'))bg.addEventListener('click',function(){if(!pm.hidden)pm.style.top=Math.max(hd.getBoundingClientRect().bottom,0)+'px';});
+})();</script>
 </body>
 </html>
