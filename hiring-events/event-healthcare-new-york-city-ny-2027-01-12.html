@@ -835,18 +835,6 @@ nav.crumbs + *{margin-top:40px!important;padding-top:0!important}
 .e-nums b{font-size:30px}.e-nums span{font-size:14px;line-height:1.35}.e-nums i{font-size:12px;padding:2px 10px;margin-top:4px}
 .e-nums-2{grid-template-columns:repeat(2,max-content)!important;column-gap:56px;width:fit-content;max-width:100%}
 @media (max-width:760px){.e-nums{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}.e-nums li{display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:left;padding:0!important;border:0!important}.e-nums b{font-size:24px}.e-nums-2{column-gap:32px}}
-
-/* 30 Nov 2026: the event page top bar, on the four example pages only (build/event_bar_examples.py) */
-.ebar{background:#0044B3;color:#fff;font-size:15px;line-height:1.45;font-weight:500;text-align:center;padding:11px 20px}
-.ebar b{color:#FBBF24;font-weight:700}
-.ebar a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;margin-left:14px;white-space:nowrap}
-@media (max-width:760px){.ebar{font-size:14px;padding:10px 16px;text-wrap:balance}.ebar a{margin-left:6px;white-space:normal}.ebar b{white-space:nowrap}}
-/* 1 Dec 2026, version 99, his "Green light": on phones the words and the link wrap like a normal sentence onto even lines and the yellow
-   time words stay together; the long link ("Reserve your spot to meet interview-ready candidates") no longer runs past the edge */
-/* 30 Nov 2026, his Loom "Sticky Early Registration While Scrolling" + "Green light": like the live site, the bar stays pinned at the top
-   while the menu bar scrolls away with the page (these four pages only; every other page keeps its menu bar pinned) */
-.ebar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:42}
-.top{position:relative;top:0}
 </style>
 <script>/* 1 Dec 2026, version 96 (build/smooth_nav.py): a page of this site starts loading when the mouse rests on its link, so it is ready by the click */
 (function(){var seen={};function ready(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.target==='_blank')return;var h=a.getAttribute('href')||'';if(/^(#|[a-z][a-z0-9+.-]*:)/i.test(h))return;var u=h.split('#')[0];if(!/\.html$/.test(u)||seen[u])return;seen[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
@@ -1089,6 +1077,18 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
 .jfx-foot::after{content:"";display:block;height:var(--sbar-h,0px)}
 @media print{.sbar{display:none}.jfx-foot::after{display:none}}
 </style>
+<style>/* 8 Dec 2026, version 201: event pages (build/event_page_dec8.py) */
+/* "Companies that hire at ...": the same space around it as every section; taller inside on computers with 8 logos a row */
+@media (min-width:1181px){
+  html body section.sec[aria-labelledby="t-past"] .sec-head{margin-bottom:64px}
+  html body section.sec[aria-labelledby="t-past"] .plogos{gap:24px}
+  html body section.sec[aria-labelledby="t-past"] .plogos li{height:120px;padding:22px 16px}
+  html body section.sec[aria-labelledby="t-past"] .plogos img{max-height:56px}
+  /* the Canada pages lay the logos out in a wrapping row (a short last row sits in the middle) with each box sized for the 14 px gap:
+     size it for the 24 px gap so 8 still fit a row */
+  html body section.sec[aria-labelledby="t-past"] .plogos li{flex-basis:calc((100% - 7*24px)/8)}
+}
+</style>
 </head>
 <body id="top">
 
@@ -1105,7 +1105,7 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/></symbol>
 </svg>
 
-<div class="ebar" role="note">Early registration is open. Save $100, <b>ending soon</b>, and get priority when candidate matching goes live.<a href="#pricing">Register now &rarr;</a></div><header class="top">
+<header class="top">
   <div class="wrap bar">
     <a class="logo" href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="148" height="30"></a>
     <nav class="nav" aria-label="Main">
@@ -1278,9 +1278,9 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
 
   <section class="sec" aria-labelledby="t-more">
     <div class="wrap">
-      <div class="sec-head"><h2 class="h-big" id="t-more">More hiring events in New York City</h2></div>
+      <div class="sec-head"><h2 class="h-big" id="t-more">More hiring events near New York City</h2></div>
       <div class="ev-head tv-head" aria-hidden="true"><span>Date</span><span>City</span><span>Type</span><span>Candidate matching</span><span>Action</span></div>
-      <ol class="ev-rows"><li><a class="ev-row tv-row" href="event-diversity-new-york-city-ny-2027-01-26.html" data-type="diversity" data-city="new york city, ny"><span class="ev-d"><span class="dk"><b>January 26</b></span><span class="ph">January 26</span></span><span class="ev-n">New York City, NY hiring event</span><span class="ev-t">Diversity</span><span class="ev-s"><span class="save">Save $100</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li></ol>
+      <ol class="ev-rows"><li><a class="ev-row tv-row" href="event-veteran-yonkers-ny-2026-12-01.html" data-type="veteran" data-city="yonkers, ny"><span class="ev-d"><span class="dk"><b>December 1</b></span><span class="ph">December 1</span></span><span class="ev-n">Yonkers, NY hiring event</span><span class="ev-t">Veteran</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-healthcare-waterbury-ct-2026-12-02.html" data-type="healthcare" data-city="waterbury, ct"><span class="ev-d"><span class="dk"><b>December 2</b></span><span class="ph">December 2</span></span><span class="ev-n">Waterbury, CT hiring event</span><span class="ev-t">Healthcare</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-technology-pittsburgh-pa-2026-12-03.html" data-type="technology" data-city="pittsburgh, pa"><span class="ev-d"><span class="dk"><b>December 3</b></span><span class="ph">December 3</span></span><span class="ev-n">Pittsburgh, PA hiring event</span><span class="ev-t">Technology</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-entry-level-alexandria-va-2026-12-04.html" data-type="entry-level" data-city="alexandria, va"><span class="ev-d"><span class="dk"><b>December 4</b></span><span class="ph">December 4</span></span><span class="ev-n">Alexandria, VA hiring event</span><span class="ev-t">Entry-Level</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-diversity-new-york-city-ny-2027-01-26.html" data-type="diversity" data-city="new york city, ny"><span class="ev-d"><span class="dk"><b>January 26</b></span><span class="ph">January 26</span></span><span class="ev-n">New York City, NY hiring event</span><span class="ev-t">Diversity</span><span class="ev-s"><span class="save">Save $100</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li></ol>
       <p class="tv-more"><a class="btn btn-line" href="hiring-event-calendar.html">See all upcoming hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a class="btn btn-line" href="healthcare-hiring.html#upcoming">See all upcoming healthcare hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></p>
     </div>
   </section>
@@ -1518,8 +1518,6 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
   });
 })();
 </script>
-<script>(function(){var b=document.querySelector('.burger'),pm=document.getElementById('pmenu'),hd=document.querySelector('header.top'),eb=document.querySelector('.ebar');
-if(!b||!pm||!hd||!eb)return;b.addEventListener('click',function(){if(!pm.hidden)pm.style.top=Math.max(hd.getBoundingClientRect().bottom,eb.getBoundingClientRect().bottom)+'px';});})();</script>
 <div class="vpop" id="vpop" role="dialog" aria-modal="true" aria-label="Video: Navigating the JobFairX hiring platform" hidden><div class="vpop-box"><button type="button" class="vpop-x" aria-label="Close the video"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button><div class="vpop-frame"></div></div></div>
 <script>/* 2 Dec 2026: the video pop-up (build/video_popup_dec2.py) */
 (function(){
