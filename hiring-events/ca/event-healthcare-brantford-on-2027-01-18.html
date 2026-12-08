@@ -1080,6 +1080,18 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
 .jfx-foot::after{content:"";display:block;height:var(--sbar-h,0px)}
 @media print{.sbar{display:none}.jfx-foot::after{display:none}}
 </style>
+<style>/* 8 Dec 2026, version 201: event pages (build/event_page_dec8.py) */
+/* "Companies that hire at ...": the same space around it as every section; taller inside on computers with 8 logos a row */
+@media (min-width:1181px){
+  html body section.sec[aria-labelledby="t-past"] .sec-head{margin-bottom:64px}
+  html body section.sec[aria-labelledby="t-past"] .plogos{gap:24px}
+  html body section.sec[aria-labelledby="t-past"] .plogos li{height:120px;padding:22px 16px}
+  html body section.sec[aria-labelledby="t-past"] .plogos img{max-height:56px}
+  /* the Canada pages lay the logos out in a wrapping row (a short last row sits in the middle) with each box sized for the 14 px gap:
+     size it for the 24 px gap so 8 still fit a row */
+  html body section.sec[aria-labelledby="t-past"] .plogos li{flex-basis:calc((100% - 7*24px)/8)}
+}
+</style>
 </head>
 <body id="top">
 
@@ -1269,9 +1281,9 @@ html body .e-card .e-live-note{display:block;margin-top:8px;font-size:14.5px;lin
 
   <section class="sec" aria-labelledby="t-more">
     <div class="wrap">
-      <div class="sec-head"><h2 class="h-big" id="t-more">More hiring events in Brantford</h2></div>
+      <div class="sec-head"><h2 class="h-big" id="t-more">More hiring events near Brantford</h2></div>
       <div class="ev-head tv-head" aria-hidden="true"><span>Date</span><span>City</span><span>Type</span><span>Candidate matching</span><span>Action</span></div>
-      <ol class="ev-rows"><li><a class="ev-row tv-row" href="event-diversity-brantford-on-2026-12-17.html" data-type="diversity" data-city="brantford, on"><span class="ev-d"><span class="dk"><b>December 17</b></span><span class="ph">December 17</span></span><span class="ev-n">Brantford, ON hiring event</span><span class="ev-t">Diversity</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li></ol>
+      <ol class="ev-rows"><li><a class="ev-row tv-row" href="event-healthcare-cambridge-on-2026-12-02.html" data-type="healthcare" data-city="cambridge, on"><span class="ev-d"><span class="dk"><b>December 2</b></span><span class="ph">December 2</span></span><span class="ev-n">Cambridge, ON hiring event</span><span class="ev-t">Healthcare</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-technology-oakville-on-2026-12-03.html" data-type="technology" data-city="oakville, on"><span class="ev-d"><span class="dk"><b>December 3</b></span><span class="ph">December 3</span></span><span class="ev-n">Oakville, ON hiring event</span><span class="ev-t">Technology</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-entry-level-toronto-on-2026-12-04.html" data-type="entry-level" data-city="toronto, on"><span class="ev-d"><span class="dk"><b>December 4</b></span><span class="ph">December 4</span></span><span class="ev-n">Toronto, ON hiring event</span><span class="ev-t">Entry-Level</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-veteran-toronto-on-2026-12-07.html" data-type="veteran" data-city="toronto, on"><span class="ev-d"><span class="dk"><b>December 7</b></span><span class="ph">December 7</span></span><span class="ev-n">Toronto, ON hiring event</span><span class="ev-t">Veteran</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-diversity-brantford-on-2026-12-17.html" data-type="diversity" data-city="brantford, on"><span class="ev-d"><span class="dk"><b>December 17</b></span><span class="ph">December 17</span></span><span class="ev-n">Brantford, ON hiring event</span><span class="ev-t">Diversity</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li></ol>
       <p class="tv-more"><a class="btn btn-line" href="hiring-event-calendar.html">See all upcoming hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a class="btn btn-line" href="healthcare-hiring.html#upcoming">See all upcoming healthcare hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></p>
     </div>
   </section>
