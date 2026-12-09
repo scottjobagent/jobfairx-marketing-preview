@@ -788,6 +788,18 @@ body header.top .menu .m-pic { max-width:100% }
   html body header.top .menu .m-head{border-radius:0;box-shadow:none;border-top:3px solid var(--blue);padding-top:12px}
 }
 </style>
+<style>/* 9 Dec 2026, version 211: each menu section in its own colour like VidCruiter's (1st blue, 2nd green, 3rd purple), the title bands touching with no gap (build/menu_colours_dec9.py) */
+@media (min-width:761px){
+  html body header.top .menu .menu-in{--mg:40px}
+  html body header.top .menu.menu-features .menu-in,html body header.top .menu.menu-resources .menu-in{--mg:48px}
+  html body header.top .menu .menu-in>div{--mc:#0044B3;--mt:#EAF1FD;--mh:#00245B}
+  html body header.top .menu .menu-in>div:nth-child(2){--mc:#15803D;--mt:#E6F4EA;--mh:#14532D}
+  html body header.top .menu .menu-in>div:nth-child(3){--mc:#6D28D9;--mt:#F0EBFC;--mh:#4C1D95}
+  html body header.top .menu .menu-in>div>.m-head{background:var(--mt);border-top-color:var(--mc);color:var(--mh)}
+  html body header.top .menu .menu-in .m-tile{background:var(--mc)}
+  html body header.top .menu .menu-in>div:not(:last-child)>.m-head{margin-right:calc(-1 * var(--mg))}
+}
+</style>
 </head>
 <body id="top">
 
