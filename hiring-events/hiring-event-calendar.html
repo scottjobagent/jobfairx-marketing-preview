@@ -835,6 +835,17 @@ body header.top .menu .m-pic { max-width:100% }
  html body li > button.ev-exi svg{width:16px;height:16px}
 }
 </style>
+<style>/* 9 Dec 2026, menu titles on a light blue band with a thin blue line on top and a small blue icon (build/menu_titles_dec9.py) */
+@media (min-width:761px){
+  body header.top .menu .menu-in{grid-template-rows:auto 1fr;row-gap:0}
+  body header.top .menu .menu-in>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-content:start;min-width:0}
+  body header.top .menu .m-head{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:15px 16px 13px;border:0;border-radius:12px;
+    background:#EAF1FD;box-shadow:inset 0 3px 0 var(--blue);color:var(--navy);font-size:20px;font-weight:600;line-height:1.3;text-transform:none;letter-spacing:0}
+  body header.top .menu .m-tile{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--blue);color:#fff}
+  body header.top .menu .m-tile svg{width:20px;height:20px}
+  body header.top .menu .f3 .g-l{border-bottom:0;padding-bottom:0;margin:0 0 8px}
+}
+</style>
 </head>
 <body id="top">
 
@@ -870,9 +881,9 @@ body header.top .menu .m-pic { max-width:100% }
 
   <div class="menu menu-events" id="m-events" hidden>
     <div class="wrap menu-in">
-      <div class="ev-lead"><h6>Browse all upcoming hiring events</h6><p>See every upcoming event and search by city or type.</p><a class="btn" href="hiring-event-calendar.html">View all upcoming hiring events</a></div>
+      <div class="ev-lead"><h6 class="m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Browse all upcoming hiring events</h6><div class="m-body"><p>See every upcoming event and search by city or type.</p><a class="btn" href="hiring-event-calendar.html">View all upcoming hiring events</a></div></div>
       <div>
-        <h6>Browse by event type</h6>
+        <h6 class="m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>Browse by event type</h6>
         <div class="m-grid">
           <a class="m-item" href="technology-hiring.html"><b>Technology hiring events</b><span>Hire for any tech role, at any level</span></a>
           <a class="m-item" href="healthcare-hiring.html"><b>Healthcare hiring events</b><span>Hire for any healthcare role, at any level</span></a>
@@ -886,9 +897,9 @@ body header.top .menu .m-pic { max-width:100% }
 
   <div class="menu menu-features" id="m-features" hidden>
     <div class="wrap menu-in f3">
-      <div><p class="g-h">Fill your interview schedule</p><p class="g-l">Get candidates matched, screened, and booked</p><a class="m-item" href="ai-candidate-matching.html"><b>AI candidate matching</b></a><a class="m-item" href="job-distribution.html"><b>Job distribution</b></a><a class="m-item" href="screening-questions.html"><b>Screening questions</b></a><a class="m-item" href="interview-scheduling.html"><b>Interview scheduling</b></a></div>
-      <div><p class="g-h">Run your event day</p><p class="g-l">Check candidates in and interview your way</p><a class="m-item" href="help-in-person-check-in.html"><b>Check-in tool</b></a><a class="m-item" href="interview-formats.html"><b>In-person, video, or phone interviews</b></a><a class="m-item" href="interview-lobby.html"><b>Interview lobby</b></a><a class="m-item" href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b></a><a class="m-item" href="ai-note-taker.html"><b>AI note taker</b></a></div>
-      <div><p class="g-h">Follow up and measure</p><p class="g-l">Keep hiring after the event</p><a class="m-item" href="candidate-messaging.html"><b>Candidate messaging</b></a><a class="m-item" href="automated-messages.html"><b>Automated messages</b></a><a class="m-item" href="event-performance-summary.html"><b>Event performance summary</b></a><a class="m-item" href="analytics.html"><b>Analytics</b></a></div>
+      <div><p class="g-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15.2 2 2 4-4"/></svg></span>Fill your interview schedule</p><div class="m-body"><p class="g-l">Get candidates matched, screened, and booked</p><a class="m-item" href="ai-candidate-matching.html"><b>AI candidate matching</b></a><a class="m-item" href="job-distribution.html"><b>Job distribution</b></a><a class="m-item" href="screening-questions.html"><b>Screening questions</b></a><a class="m-item" href="interview-scheduling.html"><b>Interview scheduling</b></a></div></div>
+      <div><p class="g-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="m15.5 11 2 2 4-4"/></svg></span>Run your event day</p><div class="m-body"><p class="g-l">Check candidates in and interview your way</p><a class="m-item" href="help-in-person-check-in.html"><b>Check-in tool</b></a><a class="m-item" href="interview-formats.html"><b>In-person, video, or phone interviews</b></a><a class="m-item" href="interview-lobby.html"><b>Interview lobby</b></a><a class="m-item" href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b></a><a class="m-item" href="ai-note-taker.html"><b>AI note taker</b></a></div></div>
+      <div><p class="g-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-5M12 20V10M18 20V4"/></svg></span>Follow up and measure</p><div class="m-body"><p class="g-l">Keep hiring after the event</p><a class="m-item" href="candidate-messaging.html"><b>Candidate messaging</b></a><a class="m-item" href="automated-messages.html"><b>Automated messages</b></a><a class="m-item" href="event-performance-summary.html"><b>Event performance summary</b></a><a class="m-item" href="analytics.html"><b>Analytics</b></a></div></div>
     </div>
     <div class="m-bar"><div class="wrap m-bar-in"><b>See how JobFairX works</b><a class="go" href="https://www.youtube.com/watch?v=jE3IjF5q4Pg" target="_blank" rel="noopener">Watch the walkthrough <svg class="ico"><use href="#i-right"/></svg></a></div></div>
   </div>
@@ -896,17 +907,17 @@ body header.top .menu .m-pic { max-width:100% }
   <div class="menu menu-resources" id="m-resources" hidden>
     <div class="wrap menu-in">
       <div>
-        <p class="r-h">Find resources</p>
+        <p class="r-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>Find resources</p>
         <div class="m-grid">
           <a class="m-item" href="help-hiring-event-best-practices.html"><b>Hiring event best practices</b><span>Setting up, the run-up, the day itself and afterwards, with a pre-event checklist</span><img class="m-pic" src="img/stand-in/best-practices.jpg" alt="" width="1200" height="675" loading="lazy"></a>
           <a class="m-item" href="help-running-your-event-day.html"><b>Running your event day</b><span>Before the event, when it goes live, running an interview, and what happens when it ends</span><img class="m-pic" src="img/stand-in/interviewers.jpg" alt="" width="1200" height="675" loading="lazy"></a>
         </div>
       </div>
       <div>
-        <p class="r-h">Find support</p>
+        <p class="r-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></svg></span>Find support</p><div class="m-body">
         <a class="m-item m-ico" href="help-center.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-5.5A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Help Center</b><span>Step-by-step guides for running your hiring events</span></a>
         <a class="m-item m-ico" href="hiring-event-faq.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4.3a8 8 0 1 1 15.1-4.2z"/><path d="M10 9.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2"/><path d="M12.2 16.3h.01"/></svg><b>Hiring event FAQ</b><span>Answers to the questions employers ask first</span></a>
-        <a class="m-item m-ico" href="contact.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><b>Contact us</b><span>We reply within one business day</span></a>
+        <a class="m-item m-ico" href="contact.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><b>Contact us</b><span>We reply within one business day</span></a></div>
       </div>
     </div>
   </div>
