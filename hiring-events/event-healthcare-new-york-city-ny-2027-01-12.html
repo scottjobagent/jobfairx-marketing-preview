@@ -1115,6 +1115,12 @@ body .e-price .e-soon{font-weight:400;color:var(--ink-2);white-space:nowrap}   /
   html body header.top .menu .m-head .g-l{display:block;margin:0;padding:0;border:0;font-size:15px;font-weight:400;line-height:1.4;color:var(--ink-2)}
 }
 </style>
+<style>/* 10 Dec 2026, version 219, phones only: the cards that slid sideways go straight down, one under another, with no arrows and no count (build/phone_sections_dec10.py) */
+@media (max-width:760px){
+ html body .cards.rcards{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0;gap:24px}
+ html body .cards.rcards+.slide-ctl{display:none}
+}
+</style>
 </head>
 <body id="top">
 
