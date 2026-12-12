@@ -1139,6 +1139,22 @@ body .e-price .e-soon{font-weight:400;color:var(--ink-2);white-space:nowrap}   /
 .pmenu .pm-bl{font-size:14px;font-weight:400;line-height:1.4;color:var(--ink-2);text-wrap:balance}
 .pmenu .pm-list .pm-lead{margin:2px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2);text-wrap:balance}
 </style>
+<style>/* 12 Dec 2026, version 221, the event cards on phones: no "Live", the type beside the date in grey, the city semi-bold, the heading "Upcoming" over "hiring events" (build/phone_cards_dec12.py) */
+@media (max-width:760px){
+  html body .ev-h1 .tblue{white-space:nowrap}
+  html body .ev-row,html body .ev-row.tv-row{grid-template-columns:auto auto minmax(0,1fr) 20px;grid-template-rows:auto auto auto;column-gap:5px;row-gap:3px}
+  html body .ev-row .ev-d{grid-column:1;grid-row:1;align-self:baseline}
+  html body .ev-row .ev-d .ph{font-size:14px;font-weight:400;line-height:1.35;color:var(--ink-2)}
+  html body .ev-row .ev-t{grid-column:2;grid-row:1;align-self:baseline;justify-self:start;gap:0;margin:0;padding:0;border-radius:0;background:none;color:var(--ink-2);font-size:14px;font-weight:400;line-height:1.35}
+  html body .ev-row .ev-t::before{content:"\00B7";margin-right:5px}
+  html body .ev-row .ev-t i{display:none}
+  html body .ev-row .ev-n{grid-column:1 / 4;grid-row:2;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink)}
+  html body .ev-row .ev-s{grid-column:1 / 4;grid-row:3;justify-self:start;align-self:start;margin-top:5px}
+  html body .ev-row .ev-s:not(:has(.save)){display:none}
+  html body .ev-row .ev-arrow{grid-column:4;grid-row:1 / span 3;align-self:center}
+  html body li > button.ev-exi{right:40px;top:50%;transform:translateY(-50%)}
+}
+</style>
 </head>
 <body id="top">
 
