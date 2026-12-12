@@ -1152,6 +1152,108 @@ body .e-price .e-soon{font-weight:400;color:var(--ink-2);white-space:nowrap}   /
   html body li > button.ev-exi{right:40px;top:50%;transform:translateY(-50%)}
 }
 </style>
+<style>
+/* 12 Dec 2026, version 222, the event page on phones: the box under the title, the pinned bar, the moving matching picture, the date once, the date capsule (build/phone_event_dec12.py) */
+@media (max-width:760px){
+ /* 1. the event box right under the title */
+ html body .ehero .e-grid{row-gap:0}
+ html body .ehero .e-grid>div:first-child{display:contents}
+ html body .ehero .e-grid .e-h1{order:1}
+ html body .ehero .e-grid>.e-card{order:2;margin-top:24px}
+ html body .ehero .e-grid>div:first-child>:not(.e-h1){order:3}
+ html body .ehero .e-grid>div:first-child>p.lead:first-of-type{margin-top:32px}
+ /* 2. the pinned bar, one slim line */
+ html body .tbar{display:block;position:fixed;left:0;right:0;top:0;z-index:38;background:var(--bg);border-bottom:1px solid var(--line-soft);
+   box-shadow:0 12px 32px -22px rgba(22,32,51,.35);padding:10px var(--gut-r) 10px var(--gut);transform:translateY(-105%);visibility:hidden;
+   transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s}
+ html body .tbar.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+ html body .tbar .tb-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ html body .tbar .tb-msg,html body .tbar .tb-div{display:none}
+ html body .tbar .tb-price{margin:0;font-size:15px;line-height:1.35;color:var(--ink-2);white-space:nowrap}
+ html body .tbar .tb-price s{margin-right:2px;text-decoration-thickness:1px}
+ html body .tbar .tb-now{color:var(--ink);font-weight:600}
+ html body .tbar .btn{flex:none;width:auto;min-height:44px;padding:10px 18px;white-space:nowrap}
+ /* 5. the date pill: the date only */
+ html body .cpill .cp-city{display:none}
+ /* 6. the date once: the title has it (Michael), so the box drops its Date line */
+ html body .ehero .e-card .e-date{display:none}
+ /* 3. the Reach picture, stacked */
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ev{display:flex;align-items:center;gap:12px;margin:-18px -18px 4px;padding:14px 18px;border-bottom:1px solid #E6EBF3}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-evdate{flex:none;display:grid;place-content:center;justify-items:center;width:auto;min-width:54px;height:50px;padding:0 9px;border-radius:10px;background:#EAF1FF;color:#0044B3;line-height:1.1}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-evdate small{font-size:11.5px;font-weight:600}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-evdate b{font-size:20px;font-weight:700}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-evtext{display:grid;gap:2px;line-height:1.25}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-evtext b{font-size:15.5px;font-weight:700;color:var(--ink)}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-evtext span{font-size:13.5px;color:var(--ink-2)}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-cot>span{display:none}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-mid{grid-auto-flow:column;justify-content:center;align-items:center;gap:64px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-arrow{display:flex;align-items:center;gap:12px;width:auto;background:none}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-arrow.back{flex-direction:row-reverse}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-arrow .fl-sq{display:none}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-arrow .fl-lab,html body .hwa .hwb.rt-grid .flow.flow .fl-arrow.back .fl-lab{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:#DCE7FF}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-line{display:block;flex:none;width:64px;height:12.2px;margin:26px -26px;overflow:visible;transform:rotate(90deg)}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-out{grid-template-columns:1fr;border:0;padding:0;gap:12px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-tile{padding:18px;border-radius:14px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img{width:36px;height:36px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-tile.fl-cands>span:first-child{margin-bottom:9px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-cands .fl-reg{font-size:14px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-cands b{font-size:16.5px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-tile.fl-jb{gap:9px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-tile.fl-jb>.fl-two{display:none}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-icons{display:flex;align-items:center;margin:0 0 1px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic{position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DCE3EE,0 2px 6px rgba(0,36,91,.12)}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic+.fl-ic{margin-left:-5px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic img{display:block;width:19px;height:19px;object-fit:contain}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-tile.fl-jb>.fl-jbline{font-size:14.5px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-100{color:#0044B3;font-weight:700}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+ @keyframes fl9-face{0%,21.25%{transform:translateY(0)}25%{transform:translateY(-6px)}28.75%,100%{transform:translateY(0)}}
+ @keyframes fl9-drop{0%,35%{transform:translateY(0);opacity:1}36%{transform:translateY(-12px);opacity:.35}40%{transform:translateY(0);opacity:1}41.5%{transform:translateY(-3px)}43%,100%{transform:translateY(0);opacity:1}}
+ @keyframes fl9-pop{0%,50%{transform:scale(1);background-color:rgba(0,68,179,0)}53.75%{transform:scale(1.3);background-color:rgba(0,68,179,.14)}58%{transform:scale(1);background-color:rgba(0,68,179,.14)}65%,100%{transform:scale(1);background-color:rgba(0,68,179,0)}}
+ @keyframes fl9-btn{0%,73.75%{background-color:#0044B3;box-shadow:inset 0 0 0 1.5px #0044B3}75%,98.75%{background-color:#fff;box-shadow:inset 0 0 0 1.5px #0044B3}100%{background-color:#0044B3;box-shadow:inset 0 0 0 1.5px #0044B3}}
+ @keyframes fl9-b1{0%,73.75%{opacity:1}75%,98.75%{opacity:0}100%{opacity:1}}
+ @keyframes fl9-b2{0%,73.75%{opacity:0}75%,98.75%{opacity:1}100%{opacity:0}}
+ @keyframes fl10-pop{0%,74.5%{scale:1}77%{scale:1.13}81%,100%{scale:1}}
+ @keyframes fl10-ring{0%,74.9%{outline-color:rgba(22,163,74,0);outline-offset:0}75.2%{outline-color:rgba(22,163,74,.75);outline-offset:0}86%,100%{outline-color:rgba(22,163,74,0);outline-offset:11px}}
+ @keyframes fl10-c1{0%,18.75%{opacity:0;transform:scale(.3)}20.5%{opacity:1;transform:scale(1.2)}22.5%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+ @keyframes fl10-c2{0%,43.75%{opacity:0;transform:scale(.3)}45.5%{opacity:1;transform:scale(1.2)}47.5%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+ @keyframes fl10-c3{0%,68.75%{opacity:0;transform:scale(.3)}70.5%{opacity:1;transform:scale(1.2)}72.5%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+ @keyframes fl10-c4{0%,93.75%{opacity:0;transform:scale(.3)}95.5%{opacity:1;transform:scale(1.2)}97%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+ @keyframes flp-go{0%{transform:translateX(-30px);opacity:0}1.5%,19%{opacity:1}21.25%{transform:translateX(40px);opacity:0}100%{transform:translateX(40px);opacity:0}}
+ @keyframes flp-back{0%,52.5%{transform:translateX(26px);opacity:0}54%,72%{opacity:1}73.75%{transform:translateX(-40px);opacity:0}100%{transform:translateX(-40px);opacity:0}}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img{animation:fl9-face 4s ease-in-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img:nth-child(2){animation-delay:.07s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img:nth-child(3){animation-delay:.14s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img:nth-child(4){animation-delay:.21s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img:nth-child(5){animation-delay:.28s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-faces img:nth-child(6){animation-delay:.35s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic{animation:fl9-drop 4s ease-in-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(1){animation-delay:.42s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(2){animation-delay:.35s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(3){animation-delay:.28s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(4){animation-delay:.21s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(5){animation-delay:.14s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(6){animation-delay:.07s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-ic:nth-child(7){animation-delay:0s}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-100{display:inline-block;padding:0 3px;margin:0 -3px;border-radius:5px;animation:fl9-pop 4s ease-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-btn{display:grid;text-align:center;animation:fl9-btn 4s step-end infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-btn>span{grid-area:1/1}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-btn>.fl-b1{color:#fff;animation:fl9-b1 4s step-end infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-btn>.fl-b2{display:block;color:#0044B3;opacity:0;animation:fl9-b2 4s step-end infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-act{display:flex;align-items:center;gap:10px;justify-self:start;margin-top:4px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-act>.fl-btn{flex:none;margin-top:0;outline:3px solid transparent;animation:fl9-btn 4s step-end infinite,fl10-pop 4s ease-out infinite,fl10-ring 4s ease-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched{display:flex;align-items:center}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched>img{flex:none;display:block;width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,36,91,.18);opacity:0}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched>img+img{margin-left:-7px}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched>img:nth-child(1){animation:fl10-c1 16s ease-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched>img:nth-child(2){animation:fl10-c2 16s ease-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched>img:nth-child(3){animation:fl10-c3 16s ease-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-sched>img:nth-child(4){animation:fl10-c4 16s ease-out infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-line .fl-dot{display:block;animation:flp-go 4s linear infinite}
+ html body .hwa .hwb.rt-grid .flow.flow .fl-arrow.back .fl-line .fl-dot{animation-name:flp-back}
+}
+</style>
 </head>
 <body id="top">
 
@@ -1296,7 +1398,7 @@ body .e-price .e-soon{font-weight:400;color:var(--ink-2);white-space:nowrap}   /
         </div>
         <aside class="e-card" aria-label="Event details">
           <dl>
-            <div><dt>Date</dt><dd>Tuesday, January 12, 2027</dd></div>
+            <div class="e-date"><dt>Date</dt><dd>Tuesday, January 12, 2027</dd></div>
             <div><dt>Time</dt><dd>11:00 AM – 3:00 PM EST</dd></div>
             <div><dt>Interviews</dt><dd>In-person, video, or phone</dd></div>
             <div><dt>Candidate matching</dt><dd><span class="save">Save $100</span></dd></div>
@@ -1345,7 +1447,7 @@ body .e-price .e-soon{font-weight:400;color:var(--ink-2);white-space:nowrap}   /
       <div class="sec-head"><h2 class="h-big" id="t-more">More hiring events near New York City</h2></div>
       <div class="ev-head tv-head" aria-hidden="true"><span>Date</span><span>City</span><span>Type</span><span>Candidate matching</span><span>Action</span></div>
       <ol class="ev-rows"><li><a class="ev-row tv-row" href="event-veteran-abbeville-al-2026-12-01.html" data-type="veteran" data-city="yonkers, ny"><span class="ev-d"><span class="dk"><b>December 1</b></span><span class="ph">December 1</span></span><span class="ev-n">Yonkers, NY hiring event</span><span class="ev-t">Veteran</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-healthcare-chicago-il-2026-12-15.html" data-type="healthcare" data-city="waterbury, ct"><span class="ev-d"><span class="dk"><b>December 2</b></span><span class="ph">December 2</span></span><span class="ev-n">Waterbury, CT hiring event</span><span class="ev-t">Healthcare</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-technology-antioch-ca-2026-12-03.html" data-type="technology" data-city="pittsburgh, pa"><span class="ev-d"><span class="dk"><b>December 3</b></span><span class="ph">December 3</span></span><span class="ev-n">Pittsburgh, PA hiring event</span><span class="ev-t">Technology</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-entry-level-alexandria-va-2026-12-04.html" data-type="entry-level" data-city="alexandria, va"><span class="ev-d"><span class="dk"><b>December 4</b></span><span class="ph">December 4</span></span><span class="ev-n">Alexandria, VA hiring event</span><span class="ev-t">Entry-Level</span><span class="ev-s"><span class="live"><i></i>Live</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a class="ev-row tv-row" href="event-diversity-arlington-tx-2026-12-02.html" data-type="diversity" data-city="new york city, ny"><span class="ev-d"><span class="dk"><b>January 26</b></span><span class="ph">January 26</span></span><span class="ev-n">New York City, NY hiring event</span><span class="ev-t">Diversity</span><span class="ev-s"><span class="save">Save $100</span></span><span class="ev-btn">View details</span><svg class="ico ev-arrow" aria-hidden="true"><use href="#i-right"/></svg></a></li></ol>
-      <p class="tv-more"><a class="btn btn-line" href="hiring-event-calendar.html">See all upcoming hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a class="btn btn-line" href="healthcare-hiring.html#upcoming">See all upcoming healthcare hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></p>
+      <p class="tv-more"><a class="btn btn-line" href="hiring-event-calendar.html">See all hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a class="btn btn-line" href="healthcare-hiring.html#upcoming">See all Healthcare hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></p>
     </div>
   </section>
 
@@ -1356,7 +1458,7 @@ body .e-price .e-soon{font-weight:400;color:var(--ink-2);white-space:nowrap}   /
     </div>
   </section>
 
-  <section class="closing" aria-labelledby="t-close"><div class="wrap"><div class="close-in"><div><p class="cpill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>January 12, 2027 · New York City, NY</p><h2 id="t-close">Secure your spot for the New York City Healthcare hiring event</h2></div><a class="btn btn-white" href="#pricing">Reserve my spot <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
+  <section class="closing" aria-labelledby="t-close"><div class="wrap"><div class="close-in"><div><p class="cpill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>January 12, 2027<span class="cp-city"> · New York City, NY</span></span></p><h2 id="t-close">Secure your spot for the New York City Healthcare hiring event</h2></div><a class="btn btn-white" href="#pricing">Reserve my spot <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
 </main>
 
 <footer class="jfx-foot">
