@@ -1,1 +1,2 @@
 JobFairX hiring events design: version 232 (December 13, 2026), shorter help article breadcrumbs on phones.
+Published again at 21:03 UTC because the public copy was serving some files empty.
