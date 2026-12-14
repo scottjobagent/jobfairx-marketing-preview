@@ -1218,6 +1218,12 @@ body .logos-still { display:none }
 .pmenu .pm-bl{font-size:14px;font-weight:400;line-height:1.4;color:var(--ink-2);text-wrap:balance}
 .pmenu .pm-list .pm-lead{margin:2px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2);text-wrap:balance}
 </style>
+<style id="events-menu-six">
+/* 14 Dec 2026, version 255 (build/events_menu_six_dec14.py): the Hiring events menu is one group of six choices, "All upcoming hiring events" first, no button inside */
+html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
+html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
+</style>
 </head>
 <body id="top">
 
@@ -1251,12 +1257,12 @@ body .logos-still { display:none }
     </div>
   </div>
 
-  <div class="menu menu-events" id="m-events" hidden>
+  <div class="menu menu-events ev6" id="m-events" hidden>
     <div class="wrap menu-in">
-      <div class="ev-lead"><h6 class="m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Browse all upcoming hiring events</h6><div class="m-body"><p>See every upcoming event and search by city or type.</p><a class="btn" href="hiring-event-calendar.html">View all upcoming hiring events</a></div></div>
       <div>
-        <h6 class="m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>Browse by event type</h6>
+        <h6 class="m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Find the right hiring event</h6>
         <div class="m-grid">
+          <a class="m-item ev-all" href="hiring-event-calendar.html"><b>All upcoming hiring events</b><span>See every upcoming event and search by city or type</span></a>
           <a class="m-item" href="technology-hiring.html"><b>Technology hiring events</b><span>Hire for any tech role, at any level</span></a>
           <a class="m-item" href="healthcare-hiring.html"><b>Healthcare hiring events</b><span>Hire for any healthcare role, at any level</span></a>
           <a class="m-item" href="entry-level-hiring.html"><b>Entry-Level hiring events</b><span>Hire for any entry-level role, in any industry</span></a>
@@ -1299,8 +1305,7 @@ body .logos-still { display:none }
   <div class="pm-sec">
     <button type="button" aria-expanded="false">Hiring events <svg class="ico"><use href="#i-down"/></svg></button>
     <div class="pm-list" hidden>
-      <h6 class="pm-band pm-c1"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="pm-bt"><span class="pm-tt">Browse all upcoming hiring events</span></span></h6><p class="pm-lead">See every upcoming event and search by city or type.</p><a class="pm-all" href="hiring-event-calendar.html">View all upcoming hiring events</a>
-      <h6 class="pm-band pm-c2"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="pm-bt"><span class="pm-tt">Browse by event type</span></span></h6>
+      <h6 class="pm-band pm-c1"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="pm-bt"><span class="pm-tt">Find the right hiring event</span></span></h6><a class="pm-all" href="hiring-event-calendar.html">All upcoming hiring events</a>
       <a href="technology-hiring.html">Technology hiring events</a>
       <a href="healthcare-hiring.html">Healthcare hiring events</a>
       <a href="entry-level-hiring.html">Entry-Level hiring events</a>
