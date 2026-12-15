@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Interview scheduling | JobFairX</title>
-<meta name="description" content="Accept interview requests from matched candidates, or turn on auto-accept. Schedule interviews from your Applied tab with candidates who can’t make…">
+<meta name="description" content="Accept interview requests or turn on auto-accept, schedule candidates who applied, and reschedule or set up follow-up interviews at any time.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -767,7 +767,11 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="scheduling-dec14">
+/* 15 Dec 2026, version 262: the Interview scheduling page after the feature pages review (build/scheduling_page_dec14.py) */
+/* each app picture opens full size */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+</style></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -906,16 +910,16 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
       <p class="lead">Accept interview requests from matched candidates, or turn on auto-accept. Schedule interviews from your Applied tab with candidates who can’t make your interview hours.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
-    <div class="f-shot"><img src="img/app/iv-pending.jpg" alt="Interviews, Pending: candidates awaiting your response, each with Accept, Decline and Reschedule" width="800" height="556" loading="lazy"></div>
+    <div class="f-shot"><a class="f-zoom" href="img/app/match2-iv-pending.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/match2-iv-pending.jpg" alt="The Interviews page in JobFairX: interview requests to accept, decline or reschedule" width="800" height="573" loading="lazy"></a></div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">How interview scheduling works</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Set your time slots</h3><p>Pick a 15 or 30 minute slot length for the event, then choose how many interviews your team runs in each time slot.</p></div><div class="f-shot"><img src="img/app/edit-interview-details.jpg" alt="Set your time slots" width="760" height="500" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Auto-accept or review each one</h3><p>Auto-accept interview requests or review each one individually. Auto-accept pauses when all interview slots are full.</p></div><div class="f-shot tall"><img src="img/app/interview-settings.jpg" alt="Auto-accept or review each one" width="640" height="760" loading="lazy"></div></div><div class="f-row" id="applicants"><div class="f-text"><h3>Schedule interviews with candidates who applied</h3><p>Candidates who can’t make your interview hours apply instead and show in your Applied tab. Click Schedule interview, pick video, phone or in person, and propose a few dates and times. We send the invite.</p></div><div class="f-shot"><img src="img/app/match-applied.jpg" alt="The Applied tab in JobFairX: candidates to schedule, each with a Schedule interview button" width="800" height="544" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Reschedule interviews and schedule follow-ups anytime</h3><p>Suggest multiple interview times, reschedule interviews with one click, and schedule follow-up interviews after the event.</p></div><div class="f-shot"><img src="img/app/reschedule.jpg" alt="Reschedule interviews and schedule follow-ups anytime" width="800" height="617" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Set your time slots</h3><p>Pick a 15 or 30 minute interview length for the event, then choose how many interviews your team runs in each time slot.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/is2-time-slots.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/is2-time-slots.jpg" alt="Interview details in the event settings: the interview length and how many interviews run in each time slot" width="800" height="782" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Auto-accept or review each one</h3><p>Auto-accept interview requests or review each one individually. Auto-accept pauses when all interview slots are full.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/is2-auto-accept.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/is2-auto-accept.jpg" alt="The auto-accept setting for interview requests" width="800" height="230" loading="lazy"></a></div></div><div class="f-row" id="applicants"><div class="f-text"><h3>Schedule interviews with candidates who applied</h3><p>Candidates who can’t make your interview hours apply instead and show in your Applied tab. Click Schedule interview, pick video, in person or phone, and propose a few dates and times. We send the invite.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/match2-applied.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/match2-applied.jpg" alt="The Applied tab in JobFairX: candidates to schedule, each with a Schedule interview button" width="800" height="634" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Reschedule interviews and schedule follow-ups anytime</h3><p>Propose new times to reschedule an interview, suggest several times at once, and schedule follow-up interviews after the event.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/is2-reschedule.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/is2-reschedule.jpg" alt="The Interviews page in JobFairX: an upcoming interview with its menu open, showing Reschedule" width="800" height="401" loading="lazy"></a></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>
-  <div class="f-rel"><a href="ai-candidate-matching.html"><b>AI candidate matching</b><span>Your roles matched to registered candidates within hours</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="candidate-messaging.html"><b>Candidate messaging</b><span>Reach out before the event and answer candidate questions</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose the format, with 15 or 30 minute slots</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
+  <div class="f-rel"><a href="ai-candidate-matching.html"><b>AI candidate matching</b><span>Your roles matched to registered candidates within hours</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="screening-questions.html"><b>Screening questions</b><span>Ask your must-have questions before anyone books a time</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose the format, with 15 or 30 minute slots</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
 </div></section>
 <section class="closing" aria-labelledby="t-close">
     <div class="wrap">
