@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>In-person check-in | JobFairX</title>
-<meta name="description" content="Candidates scan your check-in QR code at the door, and each one appears in your lobby, ready for you to start the interview.">
+<meta name="description" content="Candidates check in with one scan at the door. Your hiring team sees who has arrived, how long each one has waited, and who to interview next.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -775,7 +775,12 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="checkin-dec15">
+/* 15 Dec 2026, version 263: the In-person check-in page after the feature pages review (build/checkin_page_dec15.py) */
+/* each app picture opens full size; the link under a part's words */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+</style><!-- 15 Dec 2026, version 263: recruiting words (build/feature_words_dec15.py) --></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -910,21 +915,21 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
   <div class="f-hero">
     <div>
       <span class="label">In-person check-in</span>
-      <h1>Know the moment <span class="grad">each candidate arrives</span></h1>
-      <p class="lead">Candidates scan your check-in QR code at the door, and each one appears in your lobby, ready for you to start the interview.</p>
+      <h1>See who has arrived <span class="grad">and start interviewing</span></h1>
+      <p class="lead">Candidates check in with one scan at the door. Your hiring team sees who has arrived, how long each one has waited, and who to interview next.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
-    <div class="f-shot"><img src="img/app/checkin-hero.jpg" alt="A check-in sign with the employer&#8217;s QR code, beside a phone showing You&#8217;re checked in" width="800" height="380" loading="lazy"></div>
+    <div class="f-shot"><img src="img/app/ci2-hero.jpg" alt="A check-in sign with the employer&#8217;s QR code, beside a phone showing You&#8217;re checked in" width="800" height="380" loading="lazy"></div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">How in-person check-in works</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Put your QR code at the door</h3><p>Each in-person event has one check-in sign with your QR code. Print it, or send its link to whoever runs your front desk.</p></div><div class="f-shot"><img src="img/help/checkin-sign.png" alt="The check-in sign with your QR code, and Print, Download and Copy link" width="1892" height="1150" style="aspect-ratio:1892/1150;object-fit:cover;object-position:top" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Candidates check in with one scan</h3><p>Each candidate scans the code and enters a mobile number. The phone confirms the check-in and shows the job, the interview time, and your arrival instructions.</p></div><div class="f-shot"><img src="img/help/checkin-phone-screens.png" alt="A candidate&#8217;s phone: Check in for your interview with a mobile number, then You&#8217;re checked in with the job, the time and what to do now" width="1688" height="1150" style="aspect-ratio:1688/1150;object-fit:cover;object-position:left top" loading="lazy"></div></div><div class="f-row"><div class="f-text"><h3>Start interviews from your lobby</h3><p>Each candidate shows as Checked in under Waiting to interview, with the longest wait at the top. Select Start interview when your team is ready.</p></div><div class="f-shot"><img src="img/help/checkin-lobby-waiting.png" alt="The event lobby: candidates Checked in, how long each has waited, and Start interview" width="1472" height="1000" style="aspect-ratio:1472/1000;object-fit:cover;object-position:top" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Welcome candidates without a sign-in sheet</h3><p>Each in-person event comes with a check-in sign and QR code. Put it at your door or send it to your front desk, and candidates check themselves in.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/ci2-sign.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/ci2-sign.jpg" alt="The check-in sign with your QR code, and Print, Download and Copy link" width="1600" height="972" style="aspect-ratio:1600/972;object-fit:cover;object-position:top" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Candidates check in with one scan</h3><p>Their phone confirms the check-in and shows the job, the interview time, and where to go, so your hiring team can focus on interviewing.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/ci2-phones.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/ci2-phones.jpg" alt="A candidate&#8217;s phone: Check in for your interview with a mobile number, then You&#8217;re checked in with the job, the time and what to do now" width="1688" height="1150" loading="lazy"></a></div></div><div class="f-row"><div class="f-text"><h3>Keep interviews moving</h3><p>Recruiters and hiring managers see each arrival in the lobby and how long the candidate has been waiting, so they know who to interview next.</p><a class="f-more" href="interview-lobby.html">Learn about the interview lobby</a></div><div class="f-shot"><a class="f-zoom" href="img/app/ci2-lobby.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/ci2-lobby.jpg" alt="The event lobby: candidates Checked in, how long each has waited, and Start interview" width="1600" height="762" loading="lazy"></a></div></div></div>
   <p class="ci-guide"><span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span>Setting up check-in for your event? <a href="help-in-person-check-in.html">Read the step-by-step guide</a>.</span></p>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>
-  <div class="f-rel"><a href="interview-lobby.html"><b>Interview lobby</b><span>Interview rooms, candidate check-in, and Start interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose the format, with 15 or 30 minute slots</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-scheduling.html"><b>Interview scheduling</b><span>Accept each request or turn on auto-accept</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
+  <div class="f-rel"><a href="interview-lobby.html"><b>Interview lobby</b><span>See who’s waiting and start each interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose where your interviews happen</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b><span>Add your team and interview together</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
 </div></section>
 <section class="closing" aria-labelledby="t-close">
     <div class="wrap">
