@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Event performance summary | JobFairX</title>
-<meta name="description" content="See who interviewed each candidate, the yes, no and maybe results, and any candidates who couldn’t make their interview.">
+<meta name="description" content="See your hiring team’s feedback on every candidate in one place, so you can decide who moves forward while the interviews are still fresh.">
 <link rel="icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -768,7 +768,16 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="followup-dec16">
+/* 16 Dec 2026, version 264: the page after the feature pages review (build/follow_up_pages_dec16.py) */
+/* each app picture opens full size; the link under a part's words */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+.f-shot.tall .f-zoom{width:100%;max-width:420px}
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* no single word left alone on a line */
+.f-row h3,.f-rel span:not(.go){text-wrap:balance}
+.f-text p{text-wrap:pretty}
+</style></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -904,19 +913,19 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
     <div>
       <span class="label">Event performance summary</span>
       <h1>Know how <span class="grad">every candidate did at your event</span></h1>
-      <p class="lead">See who interviewed each candidate, the yes, no and maybe results, and any candidates who couldn’t make their interview. Then message candidates or schedule the next round of interviews on your dashboard.</p>
+      <p class="lead">See your hiring team’s feedback on every candidate in one place, so you can decide who moves forward while the interviews are still fresh.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
-    <div class="f-shot"><img src="../img/ca/app/event-performance.jpg" alt="Event performance: every candidate with feedback, interviewer and notes, and Export Signups" width="800" height="570" loading="lazy"></div>
+    <div class="f-shot"><img src="../img/ca/app/ep2-all.jpg" alt="Event performance: each candidate with their job, interview time, interviewers, feedback and notes" width="1600" height="930" loading="lazy"></div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">What’s in your event performance summary</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Open it from Past events</h3><p>Every past event shows how many candidates you interviewed and links to its summary.</p></div><div class="f-shot"><img src="../img/ca/app/past-events.jpg" alt="Open it from Past events" width="800" height="137" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Notes, records and résumés</h3><p>You receive an event performance summary with recruiter notes, interview records, and résumés.</p></div><div class="f-shot"><img src="../img/ca/app/cand-profile.jpg" alt="Notes, records and résumés" width="800" height="555" loading="lazy"></div></div><div class="f-row"><div class="f-text"><h3>Keep working the candidates</h3><p>Your access doesn&#x27;t expire, you can continue scheduling follow-up interviews and communicating with candidates through the platform for as long as you need.</p></div><div class="f-shot"><img src="../img/ca/app/reschedule.jpg" alt="Keep working the candidates" width="800" height="617" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Focus on your strongest candidates</h3><p>See every candidate your team marked yes, with their resume, interviewers and notes, so hiring managers can agree on who to move forward.</p></div><div class="f-shot"><a class="f-zoom" href="../img/ca/app/ep2-yes.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="../img/ca/app/ep2-yes.jpg" alt="The candidates marked yes at one event" width="1600" height="829" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Make a decision on every candidate</h3><p>See which candidates still need feedback and which ones couldn’t make their interview, so you don’t overlook anyone qualified.</p></div><div class="f-shot"><a class="f-zoom" href="../img/ca/app/ep2-review.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="../img/ca/app/ep2-review.jpg" alt="Three candidates who still need feedback from their interviewer" width="1600" height="629" loading="lazy"></a></div></div><div class="f-row"><div class="f-text"><h3>Move candidates to the next step</h3><p>Schedule a follow-up interview or send a message. You can also download resumes and interview notes for hiring managers who weren’t at the event.</p><a class="f-more" href="ai-note-taker.html">Learn about the AI note taker</a></div><div class="f-shot"><a class="f-zoom" href="../img/ca/app/ep2-next.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="../img/ca/app/ep2-next.jpg" alt="The choices for one candidate: view details, schedule a follow-up interview, view notes or send a message" width="1600" height="829" loading="lazy"></a></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>
-  <div class="f-rel"><a href="analytics.html"><b>Analytics</b><span>Interviews scheduled, attendance, missed, marked yes, over time</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="ai-note-taker.html"><b>AI note taker</b><span>AI takes the notes in every JobFairX video interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b><span>Add your team and interview together</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
+  <div class="f-rel"><a href="analytics.html"><b>Analytics</b><span>Compare interviews and attendance across your events</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="ai-note-taker.html"><b>AI note taker</b><span>AI takes the notes in every JobFairX video interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b><span>Add your team and interview together</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
 </div></section>
 <section class="closing" aria-labelledby="t-close">
     <div class="wrap">
