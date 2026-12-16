@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Candidate messaging | JobFairX</title>
-<meta name="description" content="Reach any candidate from one inbox or from their candidate profile, so you can keep hiring from your event long after it ends.">
+<meta name="description" content="Keep candidates engaged from the interview request to your hiring decision. Answer questions, confirm times, and follow up after the event in one inbox.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -767,7 +767,16 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="followup-dec16">
+/* 16 Dec 2026, version 264: the page after the feature pages review (build/follow_up_pages_dec16.py) */
+/* each app picture opens full size; the link under a part's words */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+.f-shot.tall .f-zoom{width:100%;max-width:420px}
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* no single word left alone on a line */
+.f-row h3,.f-rel span:not(.go){text-wrap:balance}
+.f-text p{text-wrap:pretty}
+</style></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -903,15 +912,15 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
     <div>
       <span class="label">Candidate messaging</span>
       <h1>Message candidates before, during, and <span class="grad">after the event</span></h1>
-      <p class="lead">Reach any candidate from one inbox or from their candidate profile, so you can keep hiring from your event long after it ends.</p>
+      <p class="lead">Keep candidates engaged from the interview request to your hiring decision. Answer questions, confirm times, and follow up after the event in one inbox.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
-    <div class="f-shot"><img src="img/app/msg-thread.jpg" alt="Messages: a conversation with a candidate, with the interview time the employer proposed" width="800" height="543" loading="lazy"></div>
+    <div class="f-shot"><img src="img/app/cm2-inbox.jpg" alt="The Messages inbox, with a conversation between a recruiter and a Registered Nurse candidate before the interview" width="1600" height="1006" loading="lazy"></div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">How candidate messaging works</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Every conversation in one inbox</h3><p>Filter conversations by event and job, and archive the ones you’re done with.</p></div><div class="f-shot tall"><img src="img/app/msg-inbox.jpg" alt="Every conversation in one inbox" width="420" height="508" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Message from the candidate profile</h3><p>Message or call a candidate from their candidate profile, next to their resume and interview request.</p></div><div class="f-shot"><img src="img/app/cand-profile-top.jpg" alt="Message from the candidate profile" width="800" height="471" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Answer candidates before the interview</h3><p>Recruiters reply to questions about the job, the time or the location, so candidates come to the interview prepared.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/cm2-before.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/cm2-before.jpg" alt="A candidate asks about weekend shifts and the recruiter replies before the interview" width="1480" height="1052" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Keep up with every role you’re hiring for</h3><p>Each conversation shows the candidate and the job. Recruiters can filter by event or job, so it’s easy to stay on top of several openings.</p></div><div class="f-shot tall"><a class="f-zoom" href="img/app/cm2-jobs.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/cm2-jobs.jpg" alt="The Messages inbox filtered to the Registered Nurse job" width="840" height="1263" loading="lazy"></a></div></div><div class="f-row"><div class="f-text"><h3>Follow up after the event</h3><p>Stay in touch with the candidates you want to move forward. Request a resume, schedule a follow-up interview, or send a thank you from the same conversation.</p><a class="f-more" href="automated-messages.html">Learn about automated messages</a></div><div class="f-shot"><a class="f-zoom" href="img/app/cm2-after.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/cm2-after.jpg" alt="The day after the event, a recruiter sets up a follow-up interview with a candidate" width="1480" height="1052" loading="lazy"></a></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>

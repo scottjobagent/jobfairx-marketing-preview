@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Automated messages | JobFairX</title>
-<meta name="description" content="Turn on messages that send as candidates move through your hiring process. Set them once for every event, or job by job.">
+<meta name="description" content="Keep candidates informed from the interview request to the follow-up. Messages send on their own, so your recruiters can focus on interviewing.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -767,7 +767,16 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="followup-dec16">
+/* 16 Dec 2026, version 264: the page after the feature pages review (build/follow_up_pages_dec16.py) */
+/* each app picture opens full size; the link under a part's words */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+.f-shot.tall .f-zoom{width:100%;max-width:420px}
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* no single word left alone on a line */
+.f-row h3,.f-rel span:not(.go){text-wrap:balance}
+.f-text p{text-wrap:pretty}
+</style></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -903,15 +912,15 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
     <div>
       <span class="label">Automated messages</span>
       <h1>Follow up with every candidate, <span class="grad">automatically</span></h1>
-      <p class="lead">Turn on messages that send as candidates move through your hiring process. Set them once for every event, or job by job.</p>
+      <p class="lead">Keep candidates informed from the interview request to the follow-up. Messages send on their own, so your recruiters can focus on interviewing.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
-    <div class="f-shot"><img src="img/app/autos-list.jpg" alt="My automations: each automated message with its jobs, its hiring event and On or Off" width="800" height="556" loading="lazy"></div>
+    <div class="f-shot"><img src="img/app/am2-list.jpg" alt="Automations: five messages to candidates, each one On for all jobs and all events" width="1600" height="764" loading="lazy"></div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">How automated messages work</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Turn a message on</h3><p>Each message is On or Off: message new candidates, message scheduled candidates, missed interview follow-up, email declined candidates, and post-interview follow-up.</p></div><div class="f-shot"><img src="img/app/auto-setup.jpg" alt="Turn a message on" width="800" height="658" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Ask for a new automation</h3><p>Tell us which steps you’d like to automate with Request an automation.</p></div><div class="f-shot"><img src="img/app/auto-request.jpg" alt="Ask for a new automation" width="604" height="304" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Reply to every interview request</h3><p>Candidates hear from your team when they request an interview, so they stay interested while you review their resume.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/am2-request.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/am2-request.jpg" alt="The message that sends when a candidate requests an interview" width="1600" height="1100" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Confirm every scheduled interview</h3><p>Candidates get their interview time and know how to reach your team if something comes up, so you can spend less time on reminders.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/am2-scheduled.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/am2-scheduled.jpg" alt="An automated message confirms a candidate’s interview time, and the candidate replies" width="1480" height="1128" loading="lazy"></a></div></div><div class="f-row"><div class="f-text"><h3>Follow up after every interview</h3><p>Thank the candidates you interviewed, reconnect with anyone who couldn’t make it, and let candidates know when you’ve declined their request.</p><a class="f-more" href="candidate-messaging.html">Learn about candidate messaging</a></div><div class="f-shot tall"><a class="f-zoom" href="img/app/am2-follow.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/am2-follow.jpg" alt="The Messages inbox after the event, with a follow-up message to each candidate" width="840" height="1263" loading="lazy"></a></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>

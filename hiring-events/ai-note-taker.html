@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI note taker | JobFairX</title>
-<meta name="description" content="The AI note taker listens to your JobFairX video interviews and writes the notes, so you can keep your attention on the candidate. It is included with…">
+<meta name="description" content="The AI note taker writes notes during your video interviews, so your interviewers can focus on the candidate. It’s included with every event.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -767,7 +767,12 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="notes-dec15">
+/* 15 Dec 2026, version 264: the AI note taker page after the feature pages review (build/notes_page_dec15.py) */
+/* each app picture opens full size; the link under a part's words */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+</style></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -903,7 +908,7 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
     <div>
       <span class="label">AI note taker</span>
       <h1>Focus on the candidate, <span class="grad">not your notes</span></h1>
-      <p class="lead">The AI note taker listens to your JobFairX video interviews and writes the notes, so you can keep your attention on the candidate. It is included with every event.</p>
+      <p class="lead">The AI note taker writes notes during your video interviews, so your interviewers can focus on the candidate. It’s included with every event.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
     <div class="f-shot"><img src="img/app/room-notes.jpg" alt="A JobFairX video interview with AI taking the notes" width="800" height="500" loading="lazy"></div>
@@ -911,11 +916,11 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">How the AI note taker works</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Your team’s notes in one place</h3><p>Everyone on your team can add notes to a candidate. Candidates never see them.</p></div><div class="f-shot"><img src="img/app/cand-notes.jpg" alt="Your team’s notes in one place" width="650" height="360" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Ready after the interview</h3><p>After the interview, the AI notes appear in the event lobby and in the event performance summary.</p></div><div class="f-shot"><img src="img/app/event-performance.jpg" alt="Ready after the interview" width="800" height="570" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Get a summary of every video interview</h3><p>When the interview ends, your hiring team gets a short summary of the candidate and the next step, so no one has to write it up.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/nt2-summary.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/nt2-summary.jpg" alt="AI notes for one candidate: a short summary and the next step" width="1280" height="756" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Compare candidates on the same key facts</h3><p>Every candidate for a job gets the same list of facts, like experience, certifications and shift, so your hiring team can evaluate them side by side.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/nt2-compare.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/nt2-compare.jpg" alt="The key facts from two candidates’ AI notes, side by side" width="1600" height="668" loading="lazy"></a></div></div><div class="f-row"><div class="f-text"><h3>Decide the next step as a team</h3><p>AI notes and your team’s own notes are together for each candidate, so a hiring manager who missed the interview can still weigh in.</p><a class="f-more" href="interviewers-and-panel-interviews.html">Learn about interviewers and panel interviews</a></div><div class="f-shot"><a class="f-zoom" href="img/app/nt2-team.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/nt2-team.jpg" alt="One candidate’s AI notes beside the hiring team’s own notes" width="1600" height="832" loading="lazy"></a></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>
-  <div class="f-rel"><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose where your interviews happen</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-lobby.html"><b>Interview lobby</b><span>See who’s waiting and start each interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="event-performance-summary.html"><b>Event performance summary</b><span>Interview stats, candidate dispositions, and downloadable data</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
+  <div class="f-rel"><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose where your interviews happen</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-lobby.html"><b>Interview lobby</b><span>See who’s waiting and start each interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b><span>Add your team and interview together</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
 </div></section>
 <section class="closing" aria-labelledby="t-close">
     <div class="wrap">

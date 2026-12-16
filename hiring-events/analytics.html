@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Analytics | JobFairX</title>
-<meta name="description" content="Analytics shows interviews scheduled, attendance rate, missed interviews and how many candidates you marked yes, for any date range.">
+<meta name="description" content="See how many interviews you scheduled, how many candidates attended, and how many your team marked yes, so you can plan your next hiring event.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -767,7 +767,16 @@ html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
 html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
 </style>
-</head>
+<style id="followup-dec16">
+/* 16 Dec 2026, version 264: the page after the feature pages review (build/follow_up_pages_dec16.py) */
+/* each app picture opens full size; the link under a part's words */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+.f-shot.tall .f-zoom{width:100%;max-width:420px}
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* no single word left alone on a line */
+.f-row h3,.f-rel span:not(.go){text-wrap:balance}
+.f-text p{text-wrap:pretty}
+</style></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -903,19 +912,19 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:60
     <div>
       <span class="label">Analytics</span>
       <h1>Track interviews and attendance <span class="grad">across all your events</span></h1>
-      <p class="lead">Analytics shows interviews scheduled, attendance rate, missed interviews and how many candidates you marked yes, for any date range.</p>
+      <p class="lead">See how many interviews you scheduled, how many candidates attended, and how many your team marked yes, so you can plan your next hiring event.</p>
       <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div>
     </div>
-    <div class="f-shot"><img src="img/app/analytics.jpg" alt="Analytics: interviews scheduled, attendance rate, missed interviews and marked yes, with interviews over time" width="800" height="563" loading="lazy"></div>
+    <div class="f-shot"><img src="img/app/an2-top.jpg" alt="Analytics: interviews scheduled, attendance rate, candidates who couldn’t make it and candidates marked yes, with interviews over time" width="1600" height="977" loading="lazy"></div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">What Analytics shows</h2>
-  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Four numbers for any date range</h3><p>Interviews scheduled, attendance rate, missed interviews and marked yes.</p></div><div class="f-shot"><img src="img/app/analytics-kpis.jpg" alt="Four numbers for any date range" width="800" height="206" loading="lazy"></div></div><div class="f-row flip"><div class="f-text"><h3>Interviews over time</h3><p>By event day, day, week or month: scheduled against completed.</p></div><div class="f-shot"><img src="img/app/analytics-chart.jpg" alt="Interviews over time" width="800" height="334" loading="lazy"></div></div><div class="f-row"><div class="f-text"><h3>Events side by side</h3><p>Requests, scheduled, rescheduled, completed, missed and marked yes, per event.</p></div><div class="f-shot"><img src="img/app/analytics-events.jpg" alt="Events side by side" width="800" height="229" loading="lazy"></div></div></div>
+  <div class="f-rows"><div class="f-row"><div class="f-text"><h3>Report your hiring event results</h3><p>Show leadership how many interviews your team scheduled, the attendance rate, and how many candidates were marked yes, for any date range.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/an2-numbers.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/an2-numbers.jpg" alt="Four numbers for the dates chosen: interviews scheduled, attendance rate, couldn’t make it and marked yes" width="1600" height="377" loading="lazy"></a></div></div><div class="f-row flip"><div class="f-text"><h3>Track attendance from event to event</h3><p>Compare the interviews you scheduled with the interviews you completed, and see whether attendance is improving.</p></div><div class="f-shot"><a class="f-zoom" href="img/app/an2-chart.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/an2-chart.jpg" alt="A chart of interviews scheduled and interviews completed at three events" width="1600" height="654" loading="lazy"></a></div></div><div class="f-row"><div class="f-text"><h3>Choose your next event with confidence</h3><p>Compare interview requests, completed interviews and candidates marked yes for each event, so you know which events bring you qualified candidates.</p><a class="f-more" href="event-performance-summary.html">Learn about the event performance summary</a></div><div class="f-shot"><a class="f-zoom" href="img/app/an2-events.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/an2-events.jpg" alt="Three events compared: requests, interviews scheduled and completed, and candidates marked yes" width="1600" height="511" loading="lazy"></a></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2 class="h-big sec-h">Related features</h2>
-  <div class="f-rel"><a href="event-performance-summary.html"><b>Event performance summary</b><span>Interview stats, candidate dispositions, and downloadable data</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-scheduling.html"><b>Interview scheduling</b><span>Accept each request or turn on auto-accept</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="ai-candidate-matching.html"><b>AI candidate matching</b><span>Your roles matched to registered candidates within hours</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
+  <div class="f-rel"><a href="event-performance-summary.html"><b>Event performance summary</b><span>See your team’s feedback on every candidate</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-scheduling.html"><b>Interview scheduling</b><span>Accept each request or turn on auto-accept</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="ai-candidate-matching.html"><b>AI candidate matching</b><span>Your roles matched to registered candidates within hours</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
 </div></section>
 <section class="closing" aria-labelledby="t-close">
     <div class="wrap">
