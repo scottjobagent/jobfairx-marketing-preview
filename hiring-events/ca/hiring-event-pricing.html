@@ -1048,6 +1048,7 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 .incl .incl-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}.incl .incl-h{font-size:15px;line-height:1.3;font-weight:600;color:var(--blue);margin:0 0 14px}.incl .incl-groups .checks{grid-template-columns:1fr;gap:14px;margin:0}@media (max-width:1100px){.incl .incl-groups{grid-template-columns:1fr}.incl .incl-groups .checks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.incl .incl-groups .checks{grid-template-columns:1fr}}
 </style>
 <style id="price-bold-dec18">/* 18 Dec 2026, version 279, his green light: package cards show the price bold; on Pricing the crossed-out regular price sits before the price and the saving is regular weight (build/price_bold_dec18.py) */body .price b{font-weight:700}body .price s{order:-1;font-size:16px}body .psave{font-weight:400}</style>
+<style id="you-save-dec18">/* 18 Dec 2026, version 280, his green light: the saving is a green label, "You save $600", on the right of the total line, like the app's Buy Credits window design (build/you_save_label_dec18.py) */body .p-sum{align-items:center;justify-content:space-between}body .psave{background:#DCFCE7;color:#146C43;font-size:14px;font-weight:400;line-height:1.35;padding:3px 11px;border-radius:999px;white-space:nowrap}@media (min-width:901px) and (max-width:1319px){body .packs .p-sum{flex-direction:column;align-items:flex-start;gap:6px}}</style>
 </head>
 <body id="top">
 
@@ -1204,7 +1205,7 @@ function m0(n){return '$'+n.toLocaleString('en-US')}function m(n){return m0(n)+'
 function set(n){seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.n===n))});
 document.querySelectorAll('[data-pk]').forEach(function(c){var d=D[c.dataset.pk],r=d.rows[n],q=function(x){return c.querySelector('[data-k='+x+']')},b=q('btn');
 if(n<5){q('per').innerHTML=m0(d.one)+'<small class="usd">USD</small>';q('was').hidden=true;q('sum').hidden=n===1;q('total').textContent='Total '+m(d.one*n);q('save').textContent='';b.textContent='Reserve my spot';b.setAttribute('href','hiring-event-order.html#'+c.dataset.pk+'-1')}
-else{q('per').innerHTML=m0(r.per)+'<small class="usd">USD</small>';q('was').hidden=false;q('sum').hidden=false;q('total').textContent='Total '+m(r.total);q('save').textContent='Save '+m(r.save);
+else{q('per').innerHTML=m0(r.per)+'<small class="usd">USD</small>';q('was').hidden=false;q('sum').hidden=false;q('total').textContent='Total '+m(r.total);q('save').textContent='You save '+m(r.save);
 b.textContent='Reserve my spot';b.setAttribute('href','hiring-event-order.html#'+c.dataset.pk+'-'+n)}})}
 seg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(+b.dataset.n)});
 seg.addEventListener('keydown',function(e){var bs=[].slice.call(seg.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
