@@ -6,13 +6,14 @@
 <meta name="robots" content="noindex">
 <title>Hiring Events Home Design</title>
 <style>
-/* The design fills the window inside one frame; two buttons on the left edge switch between computer width and phone width.
+/* The design fills the window inside one frame; three buttons on the left edge switch between computer, tablet and phone width.
    One light look on purpose (it frames a light web page design). */
 :root{--ground:#E9EDF3;--ink:#1F2633;--line:#C9D0DB;--blue:#0044B3;--on:#FFFFFF;--off:#FFFFFF;--off-ink:#1F2633;color-scheme:light}
 html,body{margin:0;height:100%;background:var(--ground);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #stage{position:fixed;inset:0;display:flex;justify-content:center;background:var(--ground)}
 #site{width:100%;height:100%;border:0;display:block;background:#FFFFFF}
 body.phone #site{width:390px;max-width:100%;border-inline:1px solid var(--line)}
+body.tablet #site{width:820px;max-width:100%;border-inline:1px solid var(--line)}
 #views{position:fixed;left:env(safe-area-inset-left,0px);top:40%;z-index:5;display:flex;flex-direction:column;border-radius:0 10px 10px 0;overflow:hidden;
   box-shadow:0 4px 16px rgba(16,30,60,.22)}
 #views button{writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 9px;border:0;background:var(--off);color:var(--off-ink);font:600 13px/1 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer}
@@ -24,19 +25,23 @@ body.phone #site{width:390px;max-width:100%;border-inline:1px solid var(--line)}
 <div id="stage"><iframe id="site" src="home.html" title="JobFairX employer home page, hiring events design" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
 <div id="views" role="group" aria-label="View">
   <button type="button" id="v-phone" aria-pressed="false">Phone</button>
+  <button type="button" id="v-tablet" aria-pressed="false">Tablet</button>
   <button type="button" id="v-computer" aria-pressed="true">Computer</button>
 </div>
 <script>
 (function(){
-  var pc = document.getElementById('v-computer'), ph = document.getElementById('v-phone');
-  function show(phone){
-    document.body.classList.toggle('phone', phone);
-    pc.setAttribute('aria-pressed', phone ? 'false' : 'true');
-    ph.setAttribute('aria-pressed', phone ? 'true' : 'false');
-    try { localStorage.setItem('jfx-view-he', phone ? 'phone' : 'computer'); } catch (e) {}
+  var pc = document.getElementById('v-computer'), tb = document.getElementById('v-tablet'), ph = document.getElementById('v-phone');
+  /* 18 Dec 2026, version 283: a Tablet view, 820 wide, between Phone and Computer (Scott's "Yes, add it") */
+  function show(view){
+    document.body.classList.toggle('phone', view === 'phone');
+    document.body.classList.toggle('tablet', view === 'tablet');
+    pc.setAttribute('aria-pressed', view === 'computer' ? 'true' : 'false');
+    tb.setAttribute('aria-pressed', view === 'tablet' ? 'true' : 'false');
+    ph.setAttribute('aria-pressed', view === 'phone' ? 'true' : 'false');
+    try { localStorage.setItem('jfx-view-he', view); } catch (e) {}
   }
   var saved = null; try { saved = localStorage.getItem('jfx-view-he'); } catch (e) {}
-  if (saved === 'phone') show(true);
+  if (saved === 'phone' || saved === 'tablet') show(saved);
   /* The plain link opens the homepage (home.html: since 28 Nov 2026 the Indeed-style home; #home-new, its old address, still opens it).
      #events, #pricing and #contact (28 Nov 2026), #about (29 Nov 2026), #technology, #healthcare, #entry-level, #diversity and #veteran open those pages, and each of the 12 feature pages opens at
      #<its address>, e.g. #schedule-interviews (8 Dec 2026, version 206: #job-distribution, the 13th; 9 Dec 2026, version 214: #in-person-check-in, the 14th); the link follows whichever page is showing */
@@ -51,7 +56,7 @@ body.phone #site{width:390px;max-width:100%;border-inline:1px solid var(--line)}
   /* 28 Nov 2026: each event page opens at #<its file name>, e.g. #event-technology-fresno-ca-2026-12-03 */
   var HELP = /^help-[a-z0-9-]+$/;   /* 28 Nov 2026: the Help Center articles open at #help-<article> */
   var EVENT = /^event-(technology|healthcare|entry-level|diversity|veteran)-[a-z0-9-]+-\d{4}-\d{2}-\d{2}$/;
-  /* 10 Dec 2026, version 218: the prototype keeps one event page per type (plus the "Save $100" example); #<any other event page> opens the example of its type (build/park_events_dec10.py) */
+  /* 10 Dec 2026, version 218: the prototype keeps one event page per type (plus the "Save $50" example); #<any other event page> opens the example of its type (build/park_events_dec10.py) */
   var PARK = {"ca/event-diversity-ajax-on-2026-12-17":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-barrie-on-2027-01-26":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-brampton-on-2026-12-17":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-brantford-on-2026-12-17":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-chilliwack-bc-2026-12-17":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-edmonton-ab-2026-12-17":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-fredericton-nb-2026-12-17":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-greater-sudbury-on-2027-01-28":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-halifax-ns-2026-12-02":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-maple-ridge-bc-2026-12-02":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-moncton-nb-2026-12-02":"event-diversity-airdrie-ab-2026-12-02","ca/event-diversity-nepean-on-2026-12-02":"event-diversity-airdrie-ab-2026-12-02","ca/event-entry-level-airdrie-ab-2026-12-18":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-entry-level-delta-bc-2026-12-04":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-entry-level-gatineau-qc-2026-12-04":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-entry-level-lethbridge-ab-2026-12-04":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-entry-level-prince-george-bc-2026-12-04":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-entry-level-sydney-ns-2026-12-04":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-entry-level-toronto-on-2026-12-04":"event-entry-level-dartmouth-ns-2026-12-04","ca/event-healthcare-ajax-on-2027-01-18":"event-healthcare-airdrie-ab-2027-01-18","ca/event-healthcare-brantford-on-2027-01-18":"event-healthcare-airdrie-ab-2027-01-18","ca/event-healthcare-burlington-on-2026-12-02":"event-healthcare-dartmouth-ns-2026-12-15","ca/event-healthcare-calgary-ab-2026-12-02":"event-healthcare-dartmouth-ns-2026-12-15","ca/event-healthcare-cambridge-on-2026-12-02":"event-healthcare-dartmouth-ns-2026-12-15","ca/event-healthcare-delta-bc-2027-01-18":"event-healthcare-airdrie-ab-2027-01-18","ca/event-healthcare-halifax-ns-2027-01-18":"event-healthcare-airdrie-ab-2027-01-18","ca/event-healthcare-kelowna-bc-2027-01-18":"event-healthcare-airdrie-ab-2027-01-18","ca/event-healthcare-london-on-2027-01-18":"event-healthcare-airdrie-ab-2027-01-18","ca/event-technology-barrie-on-2026-12-03":"event-technology-abbotsford-bc-2026-12-03","ca/event-technology-burnaby-bc-2026-12-03":"event-technology-abbotsford-bc-2026-12-03","ca/event-technology-coquitlam-bc-2026-12-03":"event-technology-abbotsford-bc-2026-12-03","ca/event-technology-kanata-on-2026-12-03":"event-technology-abbotsford-bc-2026-12-03","ca/event-technology-mississauga-on-2026-12-03":"event-technology-abbotsford-bc-2026-12-03","ca/event-technology-oakville-on-2026-12-03":"event-technology-abbotsford-bc-2026-12-03","ca/event-veteran-delta-bc-2026-12-07":"event-veteran-dartmouth-ns-2026-12-07","ca/event-veteran-gatineau-qc-2026-12-07":"event-veteran-dartmouth-ns-2026-12-07","ca/event-veteran-lethbridge-ab-2026-12-07":"event-veteran-dartmouth-ns-2026-12-07","ca/event-veteran-prince-george-bc-2026-12-07":"event-veteran-dartmouth-ns-2026-12-07","ca/event-veteran-sydney-ns-2026-12-07":"event-veteran-dartmouth-ns-2026-12-07","ca/event-veteran-toronto-on-2026-12-07":"event-veteran-dartmouth-ns-2026-12-07","event-diversity-atlanta-ga-2026-12-17":"event-diversity-arlington-tx-2026-12-02","event-diversity-bellevue-wa-2026-12-02":"event-diversity-arlington-tx-2026-12-02","event-diversity-corona-ca-2026-12-02":"event-diversity-arlington-tx-2026-12-02","event-diversity-dallas-tx-2026-12-17":"event-diversity-arlington-tx-2026-12-02","event-diversity-denver-co-2026-12-17":"event-diversity-arlington-tx-2026-12-02","event-diversity-los-angeles-ca-2026-12-17":"event-diversity-arlington-tx-2026-12-02","event-diversity-miami-fl-2027-01-28":"event-diversity-arlington-tx-2026-12-02","event-diversity-miami-gardens-fl-2026-12-17":"event-diversity-arlington-tx-2026-12-02","event-diversity-nashville-tn-2026-12-02":"event-diversity-arlington-tx-2026-12-02","event-diversity-new-york-city-ny-2027-01-26":"event-diversity-arlington-tx-2026-12-02","event-diversity-phoenix-az-2026-12-15":"event-diversity-arlington-tx-2026-12-02","event-diversity-west-valley-city-ut-2026-12-02":"event-diversity-arlington-tx-2026-12-02","event-entry-level-aurora-il-2026-12-04":"event-entry-level-alexandria-va-2026-12-04","event-entry-level-eastern-region-us-2026-12-04":"event-entry-level-alexandria-va-2026-12-04","event-entry-level-fort-myers-fl-2026-12-04":"event-entry-level-alexandria-va-2026-12-04","event-entry-level-houston-tx-2026-12-18":"event-entry-level-alexandria-va-2026-12-04","event-entry-level-lakeland-fl-2026-12-04":"event-entry-level-alexandria-va-2026-12-04","event-entry-level-surprise-az-2026-12-04":"event-entry-level-alexandria-va-2026-12-04","event-entry-level-west-palm-beach-fl-2026-12-04":"event-entry-level-alexandria-va-2026-12-04","event-healthcare-atlanta-ga-2027-01-14":"event-healthcare-new-york-city-ny-2027-01-12","event-healthcare-chicago-il-2027-01-14":"event-healthcare-new-york-city-ny-2027-01-12","event-healthcare-dallas-tx-2027-01-13":"event-healthcare-new-york-city-ny-2027-01-12","event-healthcare-louisville-ky-2026-12-02":"event-healthcare-chicago-il-2026-12-15","event-healthcare-miami-gardens-fl-2027-01-13":"event-healthcare-new-york-city-ny-2027-01-12","event-healthcare-phoenix-az-2026-12-04":"event-healthcare-chicago-il-2026-12-15","event-healthcare-phoenix-az-2027-01-12":"event-healthcare-new-york-city-ny-2027-01-12","event-healthcare-seattle-wa-2027-01-13":"event-healthcare-new-york-city-ny-2027-01-12","event-healthcare-waterbury-ct-2026-12-02":"event-healthcare-chicago-il-2026-12-15","event-technology-fort-collins-co-2026-12-03":"event-technology-antioch-ca-2026-12-03","event-technology-fresno-ca-2026-12-03":"event-technology-antioch-ca-2026-12-03","event-technology-gainesville-fl-2026-12-03":"event-technology-antioch-ca-2026-12-03","event-technology-pittsburgh-pa-2026-12-03":"event-technology-antioch-ca-2026-12-03","event-technology-roseville-ca-2026-12-03":"event-technology-antioch-ca-2026-12-03","event-technology-st-louis-mo-2026-12-03":"event-technology-antioch-ca-2026-12-03","event-veteran-chattanooga-tn-2026-12-01":"event-veteran-abbeville-al-2026-12-01","event-veteran-honolulu-hi-2026-12-01":"event-veteran-abbeville-al-2026-12-01","event-veteran-miami-gardens-fl-2026-12-01":"event-veteran-abbeville-al-2026-12-01","event-veteran-pueblo-co-2026-12-01":"event-veteran-abbeville-al-2026-12-01","event-veteran-wichita-ks-2026-12-01":"event-veteran-abbeville-al-2026-12-01","event-veteran-yonkers-ny-2026-12-01":"event-veteran-abbeville-al-2026-12-01"};
   function open(){ var h = location.hash.slice(1), pre = ''; if (/^ca-/.test(h)) { pre = 'ca/'; h = h.slice(3); }   /* 2 Dec 2026: #ca-<page> opens the Canada page */
     var want = pre + (PAGES[h] || ALIAS[h] || (EVENT.test(h) ? (PARK[pre + h] || h) + '.html' : (HELP.test(h) ? h + '.html' : 'home.html'))); if (site.getAttribute('src') !== want) site.setAttribute('src', want); }
@@ -67,8 +72,9 @@ body.phone #site{width:390px;max-width:100%;border-inline:1px solid var(--line)}
       if (!name && location.hash) history.replaceState(null, '', location.pathname + location.search);
     } catch (e) {}
   });
-  pc.addEventListener('click', function(){ show(false); });
-  ph.addEventListener('click', function(){ show(true); });
+  pc.addEventListener('click', function(){ show('computer'); });
+  tb.addEventListener('click', function(){ show('tablet'); });
+  ph.addEventListener('click', function(){ show('phone'); });
 })();
 </script>
 </body>
