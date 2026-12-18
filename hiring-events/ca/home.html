@@ -1267,6 +1267,21 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 .pmenu .pm-list a.pm-i>svg{flex:none;width:24px;height:24px;margin-left:4px;color:var(--blue)}
 </style>
 <style id="price-bold-dec18">/* 18 Dec 2026, version 279, his green light: package cards show the price bold; on Pricing the crossed-out regular price sits before the price and the saving is regular weight (build/price_bold_dec18.py) */body .price b{font-weight:700}</style>
+<style>/* 18 Dec 2026, home: even spacing between sections, nothing stretched to the screen (build/home_spacing_dec18.py) */
+@media (max-width:760px){
+ html body .mock section.hero{padding-bottom:0}
+ html body .mock section.trust{padding-top:72px}
+ html body .mock section.trust .trust-in{padding-block:0}
+}
+@media (min-width:761px){
+ html body .mock section.hero{padding-bottom:0;min-height:0;align-items:flex-start}
+ html body .mock section.trust{padding-top:112px;min-height:0;display:block}
+ html body .mock section.trust .trust-in{padding-block:0}
+}
+@media (min-width:1101px){
+ html body .mock section.hero{padding-top:96px}
+}
+</style>
 </head>
 <body id="top">
 
