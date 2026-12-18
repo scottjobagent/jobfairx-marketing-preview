@@ -906,6 +906,14 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
  html body main > :nth-child(4){padding-top:112px!important}
 }
 </style>
+<style>/* 18 Dec 2026, the top picture stays inside the page margins on computers (build/top_inside_margins_dec18.py) */
+@media (min-width:1021px){
+ html body main>:first-child .fd-edge{margin-right:0!important;border-radius:32px!important}
+ html body main>:first-child .fd-edge-l{margin-left:0!important;border-radius:32px!important}
+ html body main>:first-child .fd-c-pic{margin-right:0!important}
+ html body main>:first-child .fd-sc-p>img,html body main>:first-child .fd-c-pic>img{border-radius:32px!important}
+}
+</style>
 </head>
 <body id="top">
 
