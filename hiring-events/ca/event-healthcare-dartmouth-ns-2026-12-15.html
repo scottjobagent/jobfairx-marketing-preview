@@ -1585,6 +1585,77 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 .incl .incl-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}.incl .incl-h{font-size:15px;line-height:1.3;font-weight:600;color:var(--blue);margin:0 0 14px}.incl .incl-groups .checks{grid-template-columns:1fr;gap:14px;margin:0}@media (max-width:1100px){.incl .incl-groups{grid-template-columns:1fr}.incl .incl-groups .checks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.incl .incl-groups .checks{grid-template-columns:1fr}}
 </style>
 <style id="price-bold-dec18">/* 18 Dec 2026, version 279, his green light: package cards show the price bold; on Pricing the crossed-out regular price sits before the price and the saving is regular weight (build/price_bold_dec18.py) */body .price b{font-weight:700}</style>
+<style>/* 19 Dec 2026, the Contact us form on event pages (build/event_contact_form_dec19.py) */
+:root{
+  --cp-ink:#0F172A; --cp-ink2:#334155; --cp-muted:#64748B; --cp-faint:#94A3B8;
+  --cp-line:#E2E8F0; --cp-line2:#CBD5E1; --cp-field:#F8FAFC; --cp-hover:#F1F5F9;
+  --cp-blue:#2563EB; --cp-blue-hover:#3B82F6; --cp-focus:#3B82F6; --cp-ring:rgba(59,130,246,.4);
+  --cp-red:#F87171; --cp-brand:#0044B3; --cp-white:#FFFFFF;
+  --cp-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06);
+}
+.cp{position:relative}
+.cp-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:46px;padding:8px 16px;
+  border:1px solid var(--cp-line);border-radius:12px;background:var(--cp-field);cursor:text;
+  transition:border-color .15s ease,box-shadow .15s ease}
+.cp-box.has-tags{padding-left:8px}
+.cp-box:focus-within{border-color:var(--cp-focus);box-shadow:0 0 0 2px var(--cp-ring)}
+.cp.is-error .cp-box{border-color:var(--cp-red)}
+.cp-tags{display:contents;list-style:none;margin:0;padding:0}
+.cp-tag{display:inline-flex;align-items:center;gap:2px;height:28px;max-width:100%;padding:0 3px 0 10px;
+  border:1px solid var(--cp-line2);border-radius:8px;background:var(--cp-white);color:#1E293B;
+  font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+.cp-tag span{overflow:hidden;text-overflow:ellipsis}
+.cp-x{display:grid;place-items:center;flex:none;width:22px;height:22px;padding:0;border:0;border-radius:6px;
+  background:transparent;color:var(--cp-muted);cursor:pointer}
+.cp-x svg{width:12px;height:12px}
+.cp-x:hover{background:var(--cp-hover);color:var(--cp-ink)}
+.cp-x:focus-visible{outline:2px solid var(--cp-focus);outline-offset:1px}
+input.cp-input{flex:1 1 150px;min-width:150px;height:28px;margin:0;padding:0;border:0;border-radius:0;outline:0;
+  background:transparent;box-shadow:none;font:inherit;font-size:14px;line-height:28px;color:var(--cp-ink)}
+input.cp-input:focus{border:0;outline:0;box-shadow:none}
+input.cp-input::placeholder{color:var(--cp-faint);opacity:1}
+.cp-menu{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;
+  background:var(--cp-white);border:1px solid var(--cp-line);border-radius:12px;box-shadow:var(--cp-shadow);
+  max-height:296px;overflow:auto;overscroll-behavior:contain}
+.cp-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:8px;
+  font-size:14px;color:var(--cp-ink2);cursor:pointer;user-select:none}
+.cp-opt b{font-weight:600;color:var(--cp-ink)}
+.cp-opt.is-active{background:var(--cp-hover)}
+.cp-opt[aria-selected="true"]{color:var(--cp-ink);font-weight:500}
+.cp-check{display:block;flex:none;width:16px;height:16px;color:var(--cp-blue);visibility:hidden}
+.cp-opt[aria-selected="true"] .cp-check{visibility:visible}
+.cp-empty{padding:10px 12px;font-size:14px;color:var(--cp-muted)}
+.cp.is-error .cp3-row select:invalid,.cp.is-error .cp3-row select.is-empty{border-color:var(--cp-red)}
+.ct-card{padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--bg);box-shadow:0 34px 70px -48px rgba(0,36,91,.45);scroll-margin-top:96px}
+.ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fld.full{grid-column:1 / -1}
+.fld label{font-size:15px;font-weight:600;color:var(--ink)}
+.fld label i{font-style:normal;color:#C62828}
+.fld input:not(.cp-input),.fld select,.fld textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--f)}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:40px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%235B6478' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink-2)}
+.fld select:valid{color:var(--ink)}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:not(.cp-input):focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,68,179,.15)}
+.fld.is-error input,.fld.is-error select{border-color:#E5484D}
+.fld-err{margin:0;font-size:13px;color:#C62828}
+.fld .btn{width:100%;min-height:52px;margin-top:6px}
+.ct-legal{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.ct-legal a{color:var(--ink-2)}
+.ct-done{display:grid;justify-items:start;gap:12px;padding:24px 8px}
+.ct-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#E7F6EE;color:#0B7A4B}
+.ct-ok svg{width:28px;height:28px}
+.ct-done h2{font-size:28px;font-weight:700}
+.ct-done p{font-size:17px;color:var(--ink-2)}
+.cpage .cp-box{min-height:50px;padding:6px 14px;border-color:var(--line);border-radius:12px;background:var(--bg)}
+.cpage .cp-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,68,179,.15)}
+.cpage .cp.is-error .cp-box{border-color:#E5484D}
+.cpage .cp-input{font:400 16px/1.4 var(--f);color:var(--ink)}
+@media (max-width:760px){.ct-card{padding:22px 18px}.ct-form{grid-template-columns:1fr}.ct-card{order:2}}
+@media (min-width:761px){body .fld .btn{ min-height:48px }body .ct-card, body .hw-step.on, body .a-photo, body .ev-card, body .a-prose img, body .shot img, body .rcard .shot img{ box-shadow:0 34px 70px -44px rgba(0,36,91,.5) }body .e-price .e-off, body .ev-card .ev-price .e-off, body .psave, body .ep-facts .ico, body .ct-ok, body .sm .ct-ok, body .ep-badge{ color:#146C43 }body .ct-ok, body .sm .ct-ok, body .ep-badge{ background:#E7F5EC }}
+.ev-ct-p{margin-top:16px;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:420px}
+@media (min-width:761px){#contact-form{padding-bottom:40px}}
+</style>
 </head>
 <body id="top">
 
@@ -1790,6 +1861,8 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
   </section>
 
   <section class="closing" aria-labelledby="t-close"><div class="wrap"><div class="close-in"><div><p class="cpill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>December 15, 2026<span class="cp-city"> · Dartmouth, NS</span></span></p><h2 id="t-close">Secure your spot for the Dartmouth Healthcare hiring event</h2></div><a class="btn btn-white" href="#pricing">Reserve my spot <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
+<!-- 19 Dec 2026, the Contact us form on event pages (build/event_contact_form_dec19.py) -->
+<section class="sec ev-ct" id="contact-form" aria-labelledby="t-ct"><div class="wrap faq-grid"><div><h2 class="h-big" id="t-ct">Contact us</h2><p class="ev-ct-p">Tell us about yourself so we can get you started with the right resource. We&#39;ll be in touch soon to discuss your hiring goals.</p></div><div class="ct-card"><form class="ct-form" novalidate><div class="fld"><label for="fn">First name <i aria-hidden="true">*</i></label><input id="fn" type="text" autocomplete="given-name" required data-msg="First name is required"><p class="fld-err" hidden>First name is required</p></div><div class="fld"><label for="ln">Last name <i aria-hidden="true">*</i></label><input id="ln" type="text" autocomplete="family-name" required data-msg="Last name is required"><p class="fld-err" hidden>Last name is required</p></div><div class="fld"><label for="em">Business email <i aria-hidden="true">*</i></label><input id="em" type="email" autocomplete="email" required data-msg="Business email is required"><p class="fld-err" hidden>Business email is required</p></div><div class="fld"><label for="co">Company name <i aria-hidden="true">*</i></label><input id="co" type="text" autocomplete="organization" required data-msg="Company name is required"><p class="fld-err" hidden>Company name is required</p></div><div class="fld full"><label for="cityInput" id="cityLabel">What cities are you interested in attending a hiring event? <i aria-hidden="true">*</i></label><div class="cp" data-variant="tags" data-prefill="Dartmouth, NS"><div class="cp-box"><ul class="cp-tags" aria-label="Cities you picked"></ul><input id="cityInput" class="cp-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cityList" autocomplete="off" spellcheck="false" placeholder="Search by city (e.g. Toronto, ON)"></div><ul id="cityList" class="cp-menu" role="listbox" aria-multiselectable="true" aria-labelledby="cityLabel" hidden></ul><p class="cp-error fld-err" hidden>Select at least one city</p></div></div><div class="fld full"><label for="ms">How can we help you?</label><textarea id="ms" rows="5"></textarea></div><div class="fld full"><button class="btn" type="submit">Send message</button><p class="ct-legal">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p></div></form><div class="ct-done" hidden><span class="ct-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>Message received</h2><p>Thank you for reaching out. We reply within one business day.</p><button class="btn btn-line" type="button">Send another message</button></div></div></div></section>
 </main>
 
 <footer class="jfx-foot">
@@ -2142,5 +2215,385 @@ html body header.top .bar-right .btn-reg{gap:0}
 </style>
 <style id="audit-band-dec17">@media (max-width:760px){.closing .btn{padding-inline:16px!important;white-space:nowrap;gap:8px}}</style>
 <style id="audit-year-dec17">@media (min-width:761px) and (max-width:1000px){html body .ev-row,html body .ev-head{grid-template-columns:152px minmax(0,1fr) 88px 98px 86px!important}html body .ev-row .ev-d *{white-space:nowrap}}@media (min-width:761px) and (max-width:860px){html body .ev-row,html body .ev-head{grid-template-columns:136px minmax(0,1fr) 84px 98px 86px!important}html body .ev-row .ev-d .ph,html body .ev-row .ev-d .dk b,html body .ev-row .ev-n,html body .ev-row .ev-t{font-size:14.5px!important}}</style>
+<script>/* 19 Dec 2026, event page Contact us form scripts (build/event_contact_form_dec19.py) */</script>
+<script>window.JFX_CITIES=[["Abbotsford","BC"],["Airdrie","AB"],["Ajax","ON"],["Barrie","ON"],["Brampton","ON"],["Brantford","ON"],["Burlington","ON"],["Burnaby","BC"],["Calgary","AB"],["Cambridge","ON"],["Chilliwack","BC"],["Coquitlam","BC"],["Dartmouth","NS"],["Delta","BC"],["Edmonton","AB"],["Fredericton","NB"],["Gatineau","QC"],["Greater Sudbury","ON"],["Guelph","ON"],["Halifax","NS"],["Hamilton","ON"],["Kamloops","BC"],["Kanata","ON"],["Kelowna","BC"],["Kingston","ON"],["Kitchener","ON"],["Lethbridge","AB"],["London","ON"],["Maple Ridge","BC"],["Markham","ON"],["Milton","ON"],["Mississauga","ON"],["Moncton","NB"],["Nanaimo","BC"],["Nepean","ON"],["Oakville","ON"],["Okanagan","BC"],["Oshawa","ON"],["Ottawa","ON"],["Peterborough","ON"],["Prince George","BC"],["Red Deer","AB"],["Regina","SK"],["Richmond","BC"],["Richmond Hill","ON"],["Saint John","NB"],["Sarnia","ON"],["Saskatoon","SK"],["Sherwood Park","AB"],["St. Catharines","ON"],["Surrey","BC"],["Sydney","NS"],["Thunder Bay","ON"],["Toronto","ON"],["Vancouver","BC"],["Vaughan","ON"],["Victoria","BC"],["Waterloo","ON"],["Windsor","ON"],["Winnipeg","MB"]];</script>
+<script>/* City picker for the employer contact form (design copy; nothing is sent).
+   window.JFX_CITIES = [["Birmingham","AL"], ...] : the US cities on the live events calendar. */
+(function () {
+  'use strict';
+  var STATES = {BC:'British Columbia',AB:'Alberta',SK:'Saskatchewan',MB:'Manitoba',ON:'Ontario',QC:'Quebec',NB:'New Brunswick',NS:'Nova Scotia',PE:'Prince Edward Island',NL:'Newfoundland and Labrador',AL:'Alabama',AR:'Arkansas',AZ:'Arizona',CA:'California',CO:'Colorado',CT:'Connecticut',DC:'District of Columbia',
+    FL:'Florida',GA:'Georgia',HI:'Hawaii',IA:'Iowa',ID:'Idaho',IL:'Illinois',IN:'Indiana',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',
+    MA:'Massachusetts',MD:'Maryland',MI:'Michigan',MN:'Minnesota',MO:'Missouri',MS:'Mississippi',MT:'Montana',NC:'North Carolina',
+    ND:'North Dakota',NE:'Nebraska',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NV:'Nevada',NY:'New York',OH:'Ohio',
+    OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',
+    UT:'Utah',VA:'Virginia',WA:'Washington',WI:'Wisconsin'};
+  var X = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var CHECK = '<svg class="cp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PH = 'Search by city (e.g. Toronto, ON)';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function norm(s) {
+    return String(s).toLowerCase().replace(/\bsaint\b/g, 'st').replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  var CITIES = (window.JFX_CITIES || []).map(function (r, i) {
+    return {id: i, city: r[0], st: r[1], label: r[0] + ', ' + r[1], state: STATES[r[1]] || r[1], n: norm(r[0])};
+  });
+  var GROUPS = {};
+  CITIES.forEach(function (c) { (GROUPS[c.st] = GROUPS[c.st] || []).push(c); });
+  var STATE_ORDER = Object.keys(GROUPS).sort(function (a, b) { return (STATES[a] || a).localeCompare(STATES[b] || b); });
+  STATE_ORDER.forEach(function (st) { GROUPS[st].sort(function (a, b) { return a.city.localeCompare(b.city); }); });
+
+  /* Ranked search: city starts with the words, then a later word in the name, then the state. */
+  function search(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var out = [];
+    CITIES.forEach(function (c) {
+      var rank = -1, full = c.n + ' ' + c.st.toLowerCase();
+      if (c.n.indexOf(nq) === 0 || full.indexOf(nq) === 0) rank = 0;
+      else if ((' ' + c.n).indexOf(' ' + nq) >= 0) rank = 1;
+      else if (nq === c.st.toLowerCase() || norm(c.state).indexOf(nq) === 0) rank = 2;
+      if (rank >= 0) out.push({c: c, rank: rank});
+    });
+    out.sort(function (a, b) { return a.rank - b.rank || a.c.city.localeCompare(b.c.city) || a.c.st.localeCompare(b.c.st); });
+    return out;
+  }
+  function highlight(c, q) {
+    var low = c.city.toLowerCase(), t = q.trim().toLowerCase(), i = -1;
+    if (t && low.indexOf(t) === 0) i = 0;
+    else if (t) { var j = (' ' + low).indexOf(' ' + t); if (j >= 0) i = j; }
+    if (i < 0) return esc(c.label);
+    return esc(c.city.slice(0, i)) + '<b>' + esc(c.city.slice(i, i + t.length)) + '</b>' + esc(c.city.slice(i + t.length)) + ', ' + esc(c.st);
+  }
+  function phone() { return window.matchMedia('(max-width: 639px)').matches; }
+  function fire(root) { root.dispatchEvent(new CustomEvent('citieschange', {bubbles: true})); }
+  function setError(root, on) {
+    root.classList.toggle('is-error', !!on);
+    var e = root.querySelector('.cp-error'); if (e) e.hidden = !on;
+  }
+  function tagsHTML(ids) {
+    return ids.map(function (id) {
+      var c = CITIES[id];
+      return '<li class="cp-tag"><span>' + esc(c.label) + '</span><button type="button" class="cp-x" data-id="' + id +
+        '" aria-label="Remove ' + esc(c.label) + '">' + X + '</button></li>';
+    }).join('');
+  }
+
+  /* ---------- Option 1: type a city, it becomes a tag in the box ---------- */
+  function initTags(root) {
+    var box = root.querySelector('.cp-box'), tags = root.querySelector('.cp-tags'),
+        input = root.querySelector('.cp-input'), menu = root.querySelector('.cp-menu');
+    var picked = [], results = [], active = -1, touched = false;
+
+    function render() {
+      tags.innerHTML = tagsHTML(picked);
+      box.classList.toggle('has-tags', picked.length > 0);
+      input.placeholder = picked.length ? 'Add another city' : PH;
+      if (picked.length) setError(root, false);
+      root.dataset.count = picked.length;
+      fire(root);
+    }
+    function open() { menu.hidden = false; input.setAttribute('aria-expanded', 'true'); }
+    function close() { menu.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; }
+    function setActive(i) {
+      var rows = menu.querySelectorAll('.cp-opt');
+      rows.forEach(function (r) { r.classList.remove('is-active'); });
+      active = i;
+      if (i < 0 || !rows[i]) { input.removeAttribute('aria-activedescendant'); return; }
+      rows[i].classList.add('is-active');
+      input.setAttribute('aria-activedescendant', rows[i].id);
+      var r = rows[i], top = r.offsetTop, bottom = top + r.offsetHeight;
+      if (top < menu.scrollTop) menu.scrollTop = top - 6;
+      else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight + 6;
+    }
+    function list() {
+      var q = input.value;
+      if (!q.trim()) { close(); return; }
+      results = search(q).slice(0, 60);
+      if (!results.length) {
+        menu.innerHTML = '<li class="cp-empty" role="presentation">No cities match “' + esc(q.trim()) + '”</li>';
+        open(); active = -1; return;
+      }
+      menu.innerHTML = results.map(function (r, i) {
+        var on = picked.indexOf(r.c.id) >= 0;
+        return '<li class="cp-opt" role="option" id="cp1-o' + i + '" data-id="' + r.c.id + '" aria-selected="' + on + '">' +
+          CHECK + '<span>' + highlight(r.c, q) + '</span></li>';
+      }).join('');
+      open(); menu.scrollTop = 0; setActive(0);
+    }
+    function toggle(id) {
+      var at = picked.indexOf(id);
+      if (at >= 0) picked.splice(at, 1); else picked.push(id);
+      input.value = ''; close(); render(); input.focus();
+    }
+    input.addEventListener('focus', function () {
+      touched = true;
+      if (phone()) { var y = root.getBoundingClientRect().top + window.pageYOffset - 120; window.scrollTo({top: y, behavior: 'smooth'}); }
+    });
+    input.addEventListener('input', list);
+    input.addEventListener('keydown', function (e) {
+      var n = menu.querySelectorAll('.cp-opt').length;
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (menu.hidden) list(); else if (n) setActive((active + 1) % n); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) setActive((active - 1 + n) % n); }
+      else if (e.key === 'Enter') { if (!menu.hidden && active >= 0 && results[active]) { e.preventDefault(); toggle(results[active].c.id); } else if (input.value.trim()) e.preventDefault(); }
+      else if (e.key === 'Escape') { if (!menu.hidden) { e.preventDefault(); close(); } }
+      else if (e.key === 'Backspace' && !input.value && picked.length) { picked.pop(); render(); }
+    });
+    menu.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    menu.addEventListener('click', function (e) {
+      var o = e.target.closest('.cp-opt'); if (o) toggle(+o.dataset.id);
+    });
+    menu.addEventListener('mousemove', function (e) {
+      var o = e.target.closest('.cp-opt'); if (!o) return;
+      var rows = Array.prototype.indexOf.call(menu.querySelectorAll('.cp-opt'), o); if (rows !== active) setActive(rows);
+    });
+    box.addEventListener('click', function (e) {
+      var x = e.target.closest('.cp-x');
+      if (x) { var at = picked.indexOf(+x.dataset.id); if (at >= 0) picked.splice(at, 1); render(); input.focus(); list(); return; }
+      input.focus();
+    });
+    root.addEventListener('focusout', function () {
+      setTimeout(function () {
+        if (root.contains(document.activeElement)) return;
+        close();
+        if (touched && !picked.length) setError(root, true);
+      }, 0);
+    });
+    root.cpPick = function (labels) { labels.forEach(function (l) { var c = CITIES.filter(function (x) { return x.label === l; })[0]; if (c && picked.indexOf(c.id) < 0) picked.push(c.id); }); render(); };
+    root.cpType = function (q) { input.focus(); input.value = q; list(); };
+    /* On an event page the event's city is already in the box (data-prefill="Dallas, TX"); it can be removed like any other. */
+    if (root.dataset.prefill) root.cpPick(root.dataset.prefill.split('|'));
+    else render();
+  }
+
+  /* ---------- Option 2: a dropdown that opens to a list with tick boxes ---------- */
+  function initChecklist(root) {
+    var box = root.querySelector('.cp-box'), tags = root.querySelector('.cp-tags'), btn = root.querySelector('.cp2-btn'),
+        panel = root.querySelector('.cp2-panel'), q = root.querySelector('.cp2-search'), clearQ = root.querySelector('.cp2-clearq'),
+        listEl = root.querySelector('.cp2-list'), none = root.querySelector('.cp2-none'), scroller = root.querySelector('.cp2-scroll'),
+        count = root.querySelector('.cp2-count'), clearAll = root.querySelector('.cp2-clear'), done = root.querySelector('.cp2-done'),
+        closeX = root.querySelector('.cp2-close');
+    var picked = [], touched = false;
+
+    listEl.innerHTML = STATE_ORDER.map(function (st) {
+      return '<li class="cp2-group" data-st="' + st + '"><p class="cp2-gh" id="cp2-g-' + st + '">' + esc(STATES[st] || st) + '</p>' +
+        '<ul role="group" aria-labelledby="cp2-g-' + st + '">' + GROUPS[st].map(function (c) {
+          return '<li class="cp2-item" data-id="' + c.id + '"><label><input type="checkbox" value="' + c.id + '" aria-label="' + esc(c.label) + '"><span>' + esc(c.city) + '</span></label></li>';
+        }).join('') + '</ul></li>';
+    }).join('');
+    var items = Array.prototype.slice.call(listEl.querySelectorAll('.cp2-item'));
+    var groups = Array.prototype.slice.call(listEl.querySelectorAll('.cp2-group'));
+    var boxes = {};
+    items.forEach(function (li) { boxes[li.dataset.id] = li.querySelector('input'); });
+
+    function render() {
+      tags.innerHTML = tagsHTML(picked);
+      box.classList.toggle('has-tags', picked.length > 0);
+      btn.setAttribute('aria-label', picked.length ? 'Change cities, ' + picked.length + ' picked' : 'Select cities');
+      count.textContent = picked.length ? picked.length + ' selected' : '';
+      clearAll.hidden = !picked.length;
+      Object.keys(boxes).forEach(function (id) { boxes[id].checked = picked.indexOf(+id) >= 0; });
+      if (picked.length) setError(root, false);
+      root.dataset.count = picked.length;
+      fire(root);
+    }
+    function filter() {
+      var text = q.value.trim(), keep = null;
+      clearQ.hidden = !q.value;
+      if (text) { keep = {}; search(text).forEach(function (r) { keep[r.c.id] = 1; }); }
+      items.forEach(function (li) { li.hidden = keep ? !keep[li.dataset.id] : false; });
+      var any = false;
+      groups.forEach(function (g) {
+        var vis = g.querySelector('.cp2-item:not([hidden])'); g.hidden = !vis; if (vis) any = true;
+      });
+      none.hidden = any;
+      if (!any) none.textContent = 'No cities match “' + text + '”';
+      scroller.scrollTop = 0;
+    }
+    function isOpen() { return !panel.hidden; }
+    function open() {
+      if (isOpen()) return;
+      touched = true;
+      panel.hidden = false; box.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true');
+      if (phone()) document.documentElement.style.overflow = 'hidden';
+      else q.focus();
+    }
+    function close(refocus) {
+      if (!isOpen()) return;
+      panel.hidden = true; box.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+      if (refocus !== false) btn.focus();
+      if (!picked.length) setError(root, true);
+    }
+    box.addEventListener('click', function (e) {
+      var x = e.target.closest('.cp-x');
+      if (x) { e.stopPropagation(); var at = picked.indexOf(+x.dataset.id); if (at >= 0) picked.splice(at, 1); render(); return; }
+      if (isOpen()) close(); else open();
+    });
+    listEl.addEventListener('change', function (e) {
+      var id = +e.target.value, at = picked.indexOf(id);
+      if (e.target.checked && at < 0) picked.push(id);
+      if (!e.target.checked && at >= 0) picked.splice(at, 1);
+      render();
+    });
+    q.addEventListener('input', filter);
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var first = items.filter(function (li) { return !li.hidden; })[0];
+        if (first && q.value.trim()) { var cb = first.querySelector('input'); cb.checked = !cb.checked; cb.dispatchEvent(new Event('change', {bubbles: true})); }
+      }
+    });
+    clearQ.addEventListener('click', function () { q.value = ''; filter(); q.focus(); });
+    clearAll.addEventListener('click', function () { picked = []; render(); });
+    done.addEventListener('click', function () { close(); });
+    closeX.addEventListener('click', function () { close(); });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); open(); } });
+    document.addEventListener('mousedown', function (e) {
+      if (isOpen() && !phone() && !root.contains(e.target)) close(false);
+    });
+    root.addEventListener('focusout', function () {
+      setTimeout(function () {
+        if (root.contains(document.activeElement)) return;
+        if (isOpen() && !phone()) close(false);
+        else if (touched && !picked.length) setError(root, true);
+      }, 0);
+    });
+    root.cpPick = function (labels) { labels.forEach(function (l) { var c = CITIES.filter(function (x) { return x.label === l; })[0]; if (c && picked.indexOf(c.id) < 0) picked.push(c.id); }); render(); };
+    root.cpOpenAt = function (label) {
+      open();
+      var c = CITIES.filter(function (x) { return x.label === label; })[0], li = c && listEl.querySelector('.cp2-item[data-id="' + c.id + '"]');
+      var head = li && li.parentNode.parentNode.querySelector('.cp2-gh');
+      if (li) scroller.scrollTop += li.getBoundingClientRect().top - scroller.getBoundingClientRect().top - (head ? head.offsetHeight : 0) - 4;
+    };
+    render();
+  }
+
+  /* ---------- Option 3: one dropdown per city, with Add another city ---------- */
+  function initRepeat(root) {
+    var grid = root.querySelector('.cp3-grid'), add = root.querySelector('.cp3-add');
+    var cls = root.dataset.selectClass;
+    var options = '<option value="" disabled selected>Select a city...</option>' + STATE_ORDER.map(function (st) {
+      return '<optgroup label="' + esc(STATES[st] || st) + '">' + GROUPS[st].map(function (c) {
+        return '<option value="' + c.id + '" class="text-slate-900">' + esc(c.label) + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+    var touched = false;
+    function selects() { return Array.prototype.slice.call(grid.querySelectorAll('select')); }
+    function sync() {
+      var all = selects(), chosen = all.map(function (s) { return s.value; }).filter(Boolean);
+      all.forEach(function (s, i) {
+        s.setAttribute('aria-label', i === 0 ? s.getAttribute('aria-label') : 'City ' + (i + 1));
+        Array.prototype.forEach.call(s.options, function (o) { if (o.value) o.disabled = chosen.indexOf(o.value) >= 0 && s.value !== o.value; });
+        s.classList.toggle('is-empty', !s.value);
+      });
+      grid.querySelectorAll('.cp3-row').forEach(function (r) {
+        r.classList.toggle('can-remove', all.length > 1);
+        var s = r.querySelector('select'), b = r.querySelector('.cp3-x');
+        b.hidden = all.length < 2;
+        b.setAttribute('aria-label', s.value ? 'Remove ' + s.options[s.selectedIndex].text : 'Remove this city');
+      });
+      if (chosen.length) setError(root, false);
+      root.dataset.count = chosen.length;
+      fire(root);
+    }
+    function addRow(focus) {
+      var n = selects().length + 1, row = document.createElement('div');
+      row.className = 'cp3-row';
+      row.innerHTML = '<select id="citySelect' + n + '" class="' + cls + '"' + (n === 1 ? ' aria-labelledby="cityLabel"' : ' aria-label="City ' + n + '"') + '>' + options + '</select>' +
+        '<button type="button" class="cp3-x" aria-label="Remove this city">' + X + '</button>';
+      grid.appendChild(row);
+      sync();
+      if (focus) row.querySelector('select').focus();
+      return row;
+    }
+    add.addEventListener('click', function () {
+      var empty = selects().filter(function (s) { return !s.value; })[0];
+      if (empty) { empty.focus(); return; }
+      addRow(true);
+    });
+    grid.addEventListener('change', function () { touched = true; sync(); });
+    grid.addEventListener('focusin', function () { touched = true; });
+    grid.addEventListener('click', function (e) {
+      var x = e.target.closest('.cp3-x'); if (!x) return;
+      x.parentNode.remove();
+      selects().forEach(function (s, i) { s.id = 'citySelect' + (i + 1); });
+      sync();
+    });
+    root.addEventListener('focusout', function () {
+      setTimeout(function () {
+        if (root.contains(document.activeElement)) return;
+        var any = selects().some(function (s) { return s.value; });
+        if (touched && !any) setError(root, true);
+      }, 0);
+    });
+    root.cpPick = function (labels) {
+      labels.forEach(function (l, i) {
+        var c = CITIES.filter(function (x) { return x.label === l; })[0]; if (!c) return;
+        var s = selects()[i] || addRow(false).querySelector('select'); s.value = String(c.id);
+      });
+      sync();
+    };
+    addRow(false);
+  }
+
+  /* ---------- The rest of the page: phone menu, Submit ---------- */
+  function initPage() {
+    var burger = document.querySelector('.lg\\:hidden.ml-auto button');
+    var drawer = document.querySelector('.fixed.right-0.w-full.bg-white');
+    var closeMenu = drawer && drawer.querySelector('[aria-label="Close menu"]');
+    if (burger && drawer) {
+      burger.setAttribute('aria-label', 'Open menu');
+      burger.addEventListener('click', function () { drawer.classList.remove('translate-x-full'); });
+      if (closeMenu) closeMenu.addEventListener('click', function () { drawer.classList.add('translate-x-full'); });
+    }
+    var form = document.querySelector('#contact-form form');
+    if (!form) return;
+    var submit = form.querySelector('button[type="submit"]'), note = document.querySelector('.design-note');
+    var cp = form.querySelector('.cp');
+    /* required = every field whose label carries the red star, except the city question (counted by its tags) */
+    var need = Array.prototype.slice.call(form.querySelectorAll('label[for]')).filter(function (l) {
+      return l.querySelector('.text-red-500') && l.id !== 'cityLabel';
+    }).map(function (l) { return l.getAttribute('for'); });
+    var classOff = submit.hasAttribute('disabled') ? null : ['bg-slate-200', 'text-slate-400', 'cursor-not-allowed'];
+    function ready() {
+      var ok = need.every(function (id) { var el = document.getElementById(id); return el && el.value && el.value.trim(); });
+      if (cp) ok = ok && +(cp.dataset.count || 0) > 0;
+      if (classOff) {   /* the event page form greys its button with classes, not the disabled attribute */
+        classOff.forEach(function (c) { submit.classList.toggle(c, !ok); });
+        ['bg-brand', 'text-white', 'hover:bg-blue-700'].forEach(function (c) { submit.classList.toggle(c, ok); });
+      }
+      submit.disabled = !ok;
+    }
+    form.addEventListener('input', ready);
+    form.addEventListener('change', ready);
+    form.addEventListener('citieschange', ready);
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (note) note.hidden = false; });
+    ready();
+  }
+
+  document.querySelectorAll('.cp').forEach(function (root) {
+    var v = root.dataset.variant;
+    if (v === 'tags') initTags(root);
+    else if (v === 'checklist') initChecklist(root);
+    else if (v === 'repeat') initRepeat(root);
+  });
+  initPage();
+})();
+</script>
+<script>(function(){var c=document.querySelector('.ct-card'),f=c.querySelector('form'),d=c.querySelector('.ct-done'),cp=f.querySelector('.cp');
+function err(el,msg){var w=el.closest('.fld'),p=w.querySelector('.fld-err');w.classList.toggle('is-error',!!msg);if(p){p.hidden=!msg;if(msg)p.textContent=msg}}
+function check(el){var v=(el.value||'').trim();if(!v)return el.dataset.msg;if(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return 'Enter a valid business email';return ''}
+f.querySelectorAll('[data-msg]').forEach(function(el){el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){if(el.closest('.fld').classList.contains('is-error'))err(el,check(el))})});
+f.addEventListener('citieschange',function(){if(+(cp.dataset.count||0)>0){cp.classList.remove('is-error');cp.querySelector('.cp-error').hidden=true}});
+f.addEventListener('submit',function(e){e.preventDefault();var first=null;
+f.querySelectorAll('[data-msg]').forEach(function(el){var m=check(el);err(el,m);if(m&&!first)first=el});
+var noCity=!(+(cp.dataset.count||0)>0);cp.classList.toggle('is-error',noCity);cp.querySelector('.cp-error').hidden=!noCity;if(noCity&&!first)first=cp.querySelector('.cp-input');
+if(first){first.focus();return}f.hidden=true;d.hidden=false;c.scrollIntoView({block:'start',behavior:'smooth'})});
+d.querySelector('button').addEventListener('click',function(){f.reset();cp.querySelectorAll('.cp-x').forEach(function(x){x.click()});
+f.querySelectorAll('.fld').forEach(function(w){w.classList.remove('is-error');var p=w.querySelector('.fld-err');if(p&&!p.classList.contains('cp-error'))p.hidden=true});
+cp.classList.remove('is-error');cp.querySelector('.cp-error').hidden=true;d.hidden=true;f.hidden=false})})();</script>
 </body>
 </html>
