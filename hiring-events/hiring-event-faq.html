@@ -851,6 +851,10 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 .pmenu .pm-list a.pm-i{display:flex;align-items:center;gap:16px}
 .pmenu .pm-list a.pm-i>svg{flex:none;width:24px;height:24px;margin-left:4px;color:var(--blue)}
 </style>
+<style id="scrolled-topbar-dec19">
+/* 19 Dec 2026, version 289: once scrolled, the top bar shows only the logo, Sign in and Register for an event (build/scrolled_topbar_dec19.py) */
+@media (min-width:761px){html body header.top.is-scrolled .nav,html body header.top.is-scrolled .bar-right .seek,html body header.top.is-scrolled .bar-right .burger[aria-expanded="false"]{display:none!important}html body header.top.is-scrolled .bar-right{margin-left:auto!important}}
+</style>
 </head>
 <body id="top">
 
@@ -1209,5 +1213,6 @@ html body .qa-center .qa-chev{flex:none;box-sizing:border-box;width:32px;height:
 @media (max-width:760px){html body main.hpage h2.qa-g{font-size:21px!important;padding-top:36px}html body .qa-center .qa-a{padding-right:0}}
 </style>
 <style id="audit-band-dec17">@media (max-width:760px){.closing .btn{padding-inline:16px!important;white-space:nowrap;gap:8px}}</style>
+<script id="scrolled-topbar-dec19-js">/* 19 Dec 2026, version 289 (build/scrolled_topbar_dec19.py) */(function(){var h=document.querySelector("header.top");if(!h||getComputedStyle(h).position!=="sticky")return;var on=null;function set(){var s=(window.scrollY||document.documentElement.scrollTop)>80;if(s===on)return;on=s;if(s){h.querySelectorAll(".nav .nav-btn[aria-expanded=\"true\"]").forEach(function(b){b.click()});}h.classList.toggle("is-scrolled",s);}window.addEventListener("scroll",set,{passive:true});window.addEventListener("resize",set);set();})();</script>
 </body>
 </html>

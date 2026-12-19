@@ -31,6 +31,10 @@ dl{margin-top:16px}dl div{display:flex;justify-content:space-between;gap:16px;pa
 @media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "s" "b"}.b{border:0;padding-top:28px}#many{padding-bottom:22px}}
 @media(max-width:760px){.top .wrap{height:60px}.back{margin-top:8px}h1{font-size:36px;margin:2px 0 16px}.line{padding:14px 0}.q{padding:16px 0 18px}.n{margin-top:12px}.n button{height:48px}.more{margin-top:12px;font-size:15px}.s{padding:20px 18px;border-radius:20px}dl{margin-top:10px}dl div{padding:5px 0}.btn{margin-top:16px}.nx{margin-top:14px}}
 </style><style id="audit-order-dec17">/* 18 Dec 2026, version 277: the help lines under the order summary are gone (the December 18 order page builder) */</style>
+<style id="scrolled-topbar-dec19">
+/* 19 Dec 2026, version 289: once scrolled, the top bar shows only the logo, Sign in and Register for an event (build/scrolled_topbar_dec19.py) */
+@media (min-width:761px){html body header.top.is-scrolled .nav,html body header.top.is-scrolled .bar-right .seek,html body header.top.is-scrolled .bar-right .burger[aria-expanded="false"]{display:none!important}html body header.top.is-scrolled .bar-right{margin-left:auto!important}}
+</style>
 </head><body>
 <header class="top"><div class="wrap"><a href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="119" height="24"></a></div></header>
 <main class="wrap"><a class="back" data-back href="hiring-event-pricing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back to pricing</a>
@@ -55,4 +59,5 @@ $('inc').innerHTML=d.list.map(function(x){return '<li><svg viewBox="0 0 24 24" a
 document.querySelectorAll('[data-back]').forEach(function(a){a.setAttribute('href','hiring-event-pricing.html#'+k+'-'+(a.dataset.back||(n<5?1:n)))})}
 function read(){var h=/^#(starter|growth|pro)-(\d+)$/.exec(location.hash)||[0,'growth','1'];k=h[1];n=+h[2];if(n>4&&!D[k].rows[n]||n<1)n=1;draw()}
 bs.forEach(function(b,i){b.addEventListener('click',function(){n=i+1;draw()});b.addEventListener('keydown',function(e){var j=/Right|Down/.test(e.key)?i+1:/Left|Up/.test(e.key)?i-1:-1;if(j<0||j>3)return;e.preventDefault();n=j+1;draw();bs[j].focus()})});
-$('pay').addEventListener('click',function(){$('end').hidden=false});addEventListener('hashchange',read);read();})();</script></body></html>
+$('pay').addEventListener('click',function(){$('end').hidden=false});addEventListener('hashchange',read);read();})();</script><script id="scrolled-topbar-dec19-js">/* 19 Dec 2026, version 289 (build/scrolled_topbar_dec19.py) */(function(){var h=document.querySelector("header.top");if(!h||getComputedStyle(h).position!=="sticky")return;var on=null;function set(){var s=(window.scrollY||document.documentElement.scrollTop)>80;if(s===on)return;on=s;if(s){h.querySelectorAll(".nav .nav-btn[aria-expanded=\"true\"]").forEach(function(b){b.click()});}h.classList.toggle("is-scrolled",s);}window.addEventListener("scroll",set,{passive:true});window.addEventListener("resize",set);set();})();</script>
+</body></html>

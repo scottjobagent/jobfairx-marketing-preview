@@ -886,6 +886,10 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
  html body .hpage .a-grid{padding-bottom:18px!important}
 }
 </style>
+<style id="scrolled-topbar-dec19">
+/* 19 Dec 2026, version 289: once scrolled, the top bar shows only the logo, Sign in and Register for an event (build/scrolled_topbar_dec19.py) */
+@media (min-width:761px){html body header.top.is-scrolled .nav,html body header.top.is-scrolled .bar-right .seek,html body header.top.is-scrolled .bar-right .burger[aria-expanded="false"]{display:none!important}html body header.top.is-scrolled .bar-right{margin-left:auto!important}}
+</style>
 </head>
 <body id="top">
 
@@ -1301,5 +1305,6 @@ html body .f-shot img,html body .hc-pic,html body .bundle .tile,html body .ct-ic
 html body .shot img,html body .rcard .shot img{border-radius:12px 12px 0 0}
 }</style>
 <style id="audit-help-dec17">html body .hx-ui{font-weight:600;color:var(--ink)}html body main table caption{text-align:left;padding:0 0 12px;color:var(--ink-2)}@media (max-width:760px){html body main table caption{padding:14px 12px 6px}}</style>
+<script id="scrolled-topbar-dec19-js">/* 19 Dec 2026, version 289 (build/scrolled_topbar_dec19.py) */(function(){var h=document.querySelector("header.top");if(!h||getComputedStyle(h).position!=="sticky")return;var on=null;function set(){var s=(window.scrollY||document.documentElement.scrollTop)>80;if(s===on)return;on=s;if(s){h.querySelectorAll(".nav .nav-btn[aria-expanded=\"true\"]").forEach(function(b){b.click()});}h.classList.toggle("is-scrolled",s);}window.addEventListener("scroll",set,{passive:true});window.addEventListener("resize",set);set();})();</script>
 </body>
 </html>
