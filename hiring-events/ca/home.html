@@ -1286,6 +1286,13 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 /* 19 Dec 2026, version 289: once scrolled, the top bar shows only the logo, Sign in and Register for an event (build/scrolled_topbar_dec19.py) */
 @media (min-width:761px){html body header.top.is-scrolled .nav,html body header.top.is-scrolled .bar-right .seek,html body header.top.is-scrolled .bar-right .burger[aria-expanded="false"]{display:none!important}html body header.top.is-scrolled .bar-right{margin-left:auto!important}}
 </style>
+<style id="reach-icons-dec20">
+/* 20 Dec 2026, version 291: a light line in our blue under "included" and an icon on each point (build/reach_icons_dec20.py) */
+.reach .rc-u{text-decoration:underline;text-decoration-color:rgba(0,68,179,.4);text-decoration-thickness:2px;text-underline-offset:14px;text-decoration-skip-ink:none}
+.reach-cols .rc-ico{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#EAF1FD;color:#0044B3;margin-bottom:20px}
+.reach-cols .rc-ico svg{display:block;width:24px;height:24px}
+@media (max-width:760px){.reach .rc-u{text-underline-offset:6px}.reach-cols .rc-ico{width:44px;height:44px;margin-bottom:16px}.reach-cols .rc-ico svg{width:22px;height:22px}}
+</style>
 </head>
 <body id="top">
 
@@ -1491,8 +1498,8 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 
   <section class="sec reach" id="reach" aria-labelledby="t-reach">
     <div class="wrap">
-      <div class="sec-head"><h2 class="h-big" id="t-reach">More candidates for your event, included with every package</h2></div>
-      <ul class="reach-cols"><li><h3>Matched to registered candidates</h3><p>Job seekers register for each hiring event, and AI matches them to your open roles, so qualified candidates see your jobs first.</p></li><li><h3>Posted to 100+ job boards</h3><p>We also share your jobs on 100+ job boards, including LinkedIn and Talent.com, with no extra setup.</p></li><li><h3>Every candidate in one place</h3><p>Matched candidates and candidates from the job boards request interviews or apply directly on JobFairX, so your team reviews them all together.</p></li></ul>
+      <div class="sec-head"><h2 class="h-big" id="t-reach">More candidates for your event, <span class="rc-u">included</span> with every package</h2></div>
+      <ul class="reach-cols"><li><span class="rc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></span><h3>Matched to registered candidates</h3><p>Job seekers register for each hiring event, and AI matches them to your open roles, so qualified candidates see your jobs first.</p></li><li><span class="rc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></span><h3>Posted to 100+ job boards</h3><p>We also share your jobs on 100+ job boards, including LinkedIn and Talent.com, with no extra setup.</p></li><li><span class="rc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><h3>Every candidate in one place</h3><p>Matched candidates and candidates from the job boards request interviews or apply directly on JobFairX, so your team reviews them all together.</p></li></ul>
     </div>
   </section>
 
