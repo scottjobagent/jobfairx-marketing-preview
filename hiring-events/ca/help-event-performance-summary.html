@@ -891,6 +891,30 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 /* 19 Dec 2026, version 289: once scrolled, the top bar shows only the logo, Sign in and Register for an event (build/scrolled_topbar_dec19.py) */
 @media (min-width:761px){html body header.top.is-scrolled .nav,html body header.top.is-scrolled .bar-right .seek,html body header.top.is-scrolled .bar-right .burger[aria-expanded="false"]{display:none!important}html body header.top.is-scrolled .bar-right{margin-left:auto!important}}
 </style>
+<style id="footer-dec20">
+/* 20 Dec 2026, version 293 (build/footer_dec20.py): the enterprise footer, no help strip; five columns on computers, three on tablets, tap to open on phones */
+html body .jfx-foot .jf-map.jf-cols5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+html body .jfx-foot .jf-cols5 .jf-stack>.jf-col+.jf-col{margin-top:32px}
+html body .jfx-foot .jf-cols5 h3{margin:0 0 16px}
+html body .jfx-foot .jf-cols5 .jf-acc{all:unset;display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;color:inherit;cursor:default}
+html body .jfx-foot .jf-cols5 .jf-acc svg{display:none;width:18px;height:18px;flex:none;transition:transform .15s}
+html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
+@media (min-width:761px) and (max-width:1100px){html body .jfx-foot .jf-map.jf-cols5{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}}
+@media (max-width:760px){
+  html body .jfx-foot .jf-map.jf-cols5{grid-template-columns:1fr;gap:0}
+  html body .jfx-foot .jf-cols5 .jf-col{border-bottom:1px solid #E4EAF2}
+  html body .jfx-foot .jf-cols5 .jf-stack>.jf-col+.jf-col{margin-top:0}
+  html body .jfx-foot .jf-cols5 h3{margin:0}
+  html body .jfx-foot .jf-cols5 .jf-acc{cursor:pointer;padding:18px 0;min-height:24px}
+  html body .jfx-foot .jf-cols5 .jf-acc:focus-visible{outline:2px solid #0044B3;outline-offset:2px;border-radius:4px}
+  html body .jfx-foot .jf-cols5 .jf-acc svg{display:block}
+  html body .jfx-foot .jf-cols5 .jf-col.open .jf-acc svg{transform:rotate(180deg)}
+  html body .jfx-foot .jf-cols5 .jf-col ul{display:none;padding:0 0 18px}
+  html body .jfx-foot .jf-cols5 .jf-col.open ul{display:block}
+  html body .jfx-foot .jf-cols5 .jf-where{padding:24px 0 0}
+  html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:0}
+}
+</style>
 </head>
 <body id="top">
 
@@ -1123,38 +1147,13 @@ html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top
 </main>
 
 <footer class="jfx-foot">
-  <div class="jf-help">
-    <div class="wrap jf-frame jf-help-in">
-      <div>
-        <h2>Need help with your hiring event?</h2>
-        <p class="jf-help-txt">Find step-by-step guides in our Help Centre, or contact our team.</p>
-      </div>
-      <div class="jf-btns">
-        <a class="jf-btn" href="help-center.html">Help Centre</a>
-        <a class="jf-btn" href="contact.html">Contact us</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap jf-frame jf-map jf-groups">
-    <div>
-      <h3>Employers</h3>
-      <ul>
-        <li><a href="home.html">Hiring event platform</a></li>
-        <li><a href="hiring-event-calendar.html">Hiring event calendar</a></li>
-        <li><a href="hiring-event-pricing.html">Hiring event pricing</a></li>
-        <li><a href="hiring-event-faq.html">Hiring event FAQs</a></li>
-        <li><a href="contact.html">Contact us</a></li>
-      </ul>
-    </div>
-    <div><h3>Fill your interview schedule</h3><ul><li><a href="ai-candidate-matching.html">AI candidate matching</a></li><li><a href="job-distribution.html">Job distribution</a></li><li><a href="screening-questions.html">Screening questions</a></li><li><a href="interview-scheduling.html">Interview scheduling</a></li></ul></div><div><h3>Run your event day</h3><ul><li><a href="in-person-check-in.html">In-person check-in</a></li><li><a href="interview-formats.html">In-person, video, or phone interviews</a></li><li><a href="interview-lobby.html">Interview lobby</a></li><li><a href="interviewers-and-panel-interviews.html">Interviewers and panel interviews</a></li><li><a href="ai-note-taker.html">AI note taker</a></li></ul></div><div><h3>Follow up and measure</h3><ul><li><a href="candidate-messaging.html">Candidate messaging</a></li><li><a href="automated-messages.html">Automated messages</a></li><li><a href="event-performance-summary.html">Event performance summary</a></li><li><a href="analytics.html">Analytics</a></li></ul></div>
-    <div><h3>Job seekers</h3>
-      <ul>
-        <li><a href="https://ca.jobfairx.com/job-fairs-near-me" target="_blank" rel="noopener">Job fairs near me</a></li>
-        <li><a href="https://ca.jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">Job fair calendar</a></li>
-        <li><a href="https://ca.jobfairx.com/jobs" target="_blank" rel="noopener">Search jobs</a></li>
-        <li><a href="https://ca.jobfairx.com/job-seeker-faqs" target="_blank" rel="noopener">FAQs</a></li>
-        <li><a href="help.html">Help Centre</a></li>
-      </ul><h3 class="jf-h-next">JobFairX</h3><ul><li><a href="about-us.html">About us</a></li></ul><div class="jf-country" role="group" aria-label="Country"><a href="../help-event-performance-summary.html" data-country="us"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#B22234"/><path d="M0,0h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.47h60V42H0z" fill="#fff"/><rect width="24" height="22.62" fill="#3C3B6E"/><g fill="#fff"><circle cx="4" cy="3.77" r="1.2"/><circle cx="8" cy="3.77" r="1.2"/><circle cx="12" cy="3.77" r="1.2"/><circle cx="16" cy="3.77" r="1.2"/><circle cx="20" cy="3.77" r="1.2"/><circle cx="6" cy="7.08" r="1.2"/><circle cx="10" cy="7.08" r="1.2"/><circle cx="14" cy="7.08" r="1.2"/><circle cx="18" cy="7.08" r="1.2"/><circle cx="4" cy="10.39" r="1.2"/><circle cx="8" cy="10.39" r="1.2"/><circle cx="12" cy="10.39" r="1.2"/><circle cx="16" cy="10.39" r="1.2"/><circle cx="20" cy="10.39" r="1.2"/><circle cx="6" cy="13.7" r="1.2"/><circle cx="10" cy="13.7" r="1.2"/><circle cx="14" cy="13.7" r="1.2"/><circle cx="18" cy="13.7" r="1.2"/><circle cx="4" cy="17.01" r="1.2"/><circle cx="8" cy="17.01" r="1.2"/><circle cx="12" cy="17.01" r="1.2"/><circle cx="16" cy="17.01" r="1.2"/><circle cx="20" cy="17.01" r="1.2"/></g></svg>US</a><a class="on" href="help-event-performance-summary.html" aria-current="true" data-country="ca"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#fff"/><rect width="15" height="42" fill="#FF0000"/><rect x="45" width="15" height="42" fill="#FF0000"/><path d="M30 8l-2 4-4.5-.5 3 3.5-1 4.5L30 17l4.5 2.5-1-4.5 3-3.5-4.5.5z" fill="#FF0000"/><path d="M30 8l1.5 3h-3z" fill="#FF0000"/></svg>Canada</a></div></div>
+  <div class="wrap jf-frame jf-map jf-groups jf-cols5">
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-product">Product<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-product"><li><a href="home.html">Hiring event platform</a></li><li><a href="hiring-event-calendar.html">Hiring event calendar</a></li><li><a href="hiring-event-pricing.html">Hiring event pricing</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-features">Features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-features"><li><a href="ai-candidate-matching.html">AI candidate matching</a></li><li><a href="interview-scheduling.html">Interview scheduling</a></li><li><a href="interview-lobby.html">Interview lobby</a></li><li><a href="ai-note-taker.html">AI note taker</a></li><li><a href="analytics.html">Analytics</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-events">Hiring events<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-events"><li><a href="healthcare-hiring.html">Healthcare</a></li><li><a href="entry-level-hiring.html">Entry-Level</a></li><li><a href="veteran-hiring.html">Veteran</a></li><li><a href="technology-hiring.html">Technology</a></li><li><a href="diversity-hiring.html">Diversity</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-resources">Resources<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-resources"><li><a href="help-center.html">Help Centre</a></li><li><a href="hiring-event-faq.html">Hiring event FAQs</a></li></ul></div><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-company">Company<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-company"><li><a href="about-us.html">About us</a></li><li><a href="contact.html">Contact us</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-seekers">Job seekers<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-seekers"><li><a href="https://ca.jobfairx.com/job-fairs-near-me" target="_blank" rel="noopener">Job fairs near me</a></li><li><a href="https://ca.jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">Job fair calendar</a></li><li><a href="https://ca.jobfairx.com/jobs" target="_blank" rel="noopener">Search jobs</a></li><li><a href="https://ca.jobfairx.com/job-seeker-faqs" target="_blank" rel="noopener">FAQs</a></li><li><a href="help.html">Help Centre</a></li></ul></div><div class="jf-where"><div class="jf-country" role="group" aria-label="Country"><a href="../help-event-performance-summary.html" data-country="us"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#B22234"/><path d="M0,0h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.47h60V42H0z" fill="#fff"/><rect width="24" height="22.62" fill="#3C3B6E"/><g fill="#fff"><circle cx="4" cy="3.77" r="1.2"/><circle cx="8" cy="3.77" r="1.2"/><circle cx="12" cy="3.77" r="1.2"/><circle cx="16" cy="3.77" r="1.2"/><circle cx="20" cy="3.77" r="1.2"/><circle cx="6" cy="7.08" r="1.2"/><circle cx="10" cy="7.08" r="1.2"/><circle cx="14" cy="7.08" r="1.2"/><circle cx="18" cy="7.08" r="1.2"/><circle cx="4" cy="10.39" r="1.2"/><circle cx="8" cy="10.39" r="1.2"/><circle cx="12" cy="10.39" r="1.2"/><circle cx="16" cy="10.39" r="1.2"/><circle cx="20" cy="10.39" r="1.2"/><circle cx="6" cy="13.7" r="1.2"/><circle cx="10" cy="13.7" r="1.2"/><circle cx="14" cy="13.7" r="1.2"/><circle cx="18" cy="13.7" r="1.2"/><circle cx="4" cy="17.01" r="1.2"/><circle cx="8" cy="17.01" r="1.2"/><circle cx="12" cy="17.01" r="1.2"/><circle cx="16" cy="17.01" r="1.2"/><circle cx="20" cy="17.01" r="1.2"/></g></svg>US</a><a class="on" href="help-event-performance-summary.html" aria-current="true" data-country="ca"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#fff"/><rect width="15" height="42" fill="#FF0000"/><rect x="45" width="15" height="42" fill="#FF0000"/><path d="M30 8l-2 4-4.5-.5 3 3.5-1 4.5L30 17l4.5 2.5-1-4.5 3-3.5-4.5.5z" fill="#FF0000"/><path d="M30 8l1.5 3h-3z" fill="#FF0000"/></svg>Canada</a></div></div></div>
+  <script>/* 20 Dec 2026: on phones each footer heading opens its links (build/footer_dec20.py) */(function(){var bs=document.querySelectorAll('.jfx-foot .jf-acc');function set(){var p=innerWidth<=760;bs.forEach(function(b){var c=b.closest('.jf-col');if(p){b.tabIndex=0;b.setAttribute('aria-expanded',c.classList.contains('open')?'true':'false')}else{b.tabIndex=-1;b.removeAttribute('aria-expanded')}})}bs.forEach(function(b){b.addEventListener('click',function(){if(innerWidth>760)return;b.closest('.jf-col').classList.toggle('open');set()})});set();addEventListener('resize',set)})();</script>
   </div>
   <div class="jf-legal">
     <div class="wrap jf-frame jf-legal-in">
