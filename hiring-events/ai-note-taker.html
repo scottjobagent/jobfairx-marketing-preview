@@ -961,6 +961,41 @@ html body main > .an-sec.sec{margin-top:0!important}
 @media (max-width:760px){.an-out{padding-top:72px}.an-sec.sec{padding-top:72px}.an-os{grid-template-columns:1fr;gap:12px}.an-o{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:20px}.an-ic{grid-row:span 2;margin:0}.an-o h3{font-size:18px;margin-bottom:4px}.an-o p{font-size:15px}
 .an-h{margin-bottom:28px}.an-eye{font-size:15px}.an-c{grid-template-columns:1fr}.an-p{height:230px;padding:22px 0 0 22px}.an-p img{width:480px}.an-p img.an-tm{width:330px}.an-p img.an-tx{width:min(330px,calc(100% - 22px))}.an-mk{width:330px;padding:16px 16px;font-size:12.5px}.an-kr{grid-template-columns:92px 1fr auto}.an-kh span{display:none}.an-kr:nth-child(3){display:none}.an-ct{padding:22px 22px 26px}.an-ct h3{font-size:19px}.an-ct p{font-size:15px}}
 </style>
+<style id="an2-css">
+/* 24 Dec 2026, version 298: AI note taker, easier to scan (build/ai_note_taker_scan_dec24.py) */
+.an2-cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.an2-p{height:340px;border-radius:20px;background:rgba(0,68,179,.07);display:grid;place-items:center}
+.an2-p img{display:block;width:80%;max-width:336px;height:auto;border-radius:10px;box-shadow:0 18px 36px -22px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.06)}
+.an2-t h3{margin:24px 0 8px;font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.an2-c p{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2);max-width:36ch}
+.an2-ctl.sec{padding-top:112px}
+html body main > .an2-ctl.sec{margin-top:0!important}
+.an2-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.an2-g .h-big{margin:0 0 14px}
+.an2-sub{margin:0;font-size:18px;line-height:1.55;color:var(--ink-2);max-width:30ch}
+.an2-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+.an2-l li{display:grid;grid-template-columns:44px 1fr;column-gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.an2-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(0,68,179,.08);color:var(--blue)}
+.an2-ic svg{width:24px;height:24px}
+.an2-l h3{margin:0 0 4px;font-size:19px;line-height:1.35;font-weight:500;color:var(--ink)}
+.an2-l p{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.faq{border-top:1px solid var(--line-soft)}
+details.qa{border-bottom:1px solid var(--line-soft)}
+details.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 0;font-size:17px;font-weight:600;line-height:1.35;list-style:none;cursor:pointer}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary i{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:var(--band)}
+details.qa summary i::before,details.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--blue);transition:transform .2s}
+details.qa summary i::after{transform:rotate(90deg)}
+details.qa[open] summary i::after{transform:rotate(0)}
+details.qa summary:hover span{color:var(--blue)}
+details.qa p{margin:0 0 18px;max-width:68ch;font-size:16px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:1100px){.an2-cs{grid-template-columns:1fr;gap:20px}.an2-c{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}.an2-p{height:280px}.an2-t h3{margin-top:0}.an2-c p{max-width:none}}
+@media (max-width:900px){.an2-g{grid-template-columns:1fr;gap:28px}.an2-sub{max-width:none}.faq-grid{grid-template-columns:1fr;gap:20px}}
+@media (max-width:760px){.an2-ctl.sec{padding-top:72px}.an2-c{grid-template-columns:1fr;gap:0}.an2-cs{gap:36px}.an2-p{height:230px;border-radius:16px}.an2-p img{width:84%}.an2-t h3{margin:18px 0 6px;font-size:19px}.an2-c p{font-size:15px}
+.an2-g{gap:20px}.an2-g .h-big{margin-bottom:10px}.an2-sub{font-size:16px}.an2-l li{grid-template-columns:40px 1fr;column-gap:14px;padding:18px 0}.an2-ic{width:40px;height:40px}.an2-l h3{font-size:18px}.an2-l p{font-size:15px}
+details.qa summary{font-size:16px}details.qa p{font-size:15px}}
+</style>
 </head>
 <body id="top">
 
@@ -1107,9 +1142,14 @@ html body main > .an-sec.sec{margin-top:0!important}
 <section class="sec an-sec" aria-labelledby="t-an"><div class="wrap">
 <p class="an-eye">Built for hiring events, by the team behind 500,000+ interviews</p>
 <h2 class="h-big an-h" id="t-an">Notes that help your team decide who moves forward</h2>
-<div class="an-cs"><div class="an-c"><div class="an-p"><img src="img/app/nt2-summary.jpg" alt="AI notes for one candidate: at a glance and the next step" loading="lazy"></div><div class="an-ct"><h3>A summary of every interview</h3><p>The candidate’s experience, availability and questions, plus the next step and who owns it.</p></div></div><div class="an-c"><div class="an-p"><img class="an-tx" src="img/app/nt2-transcript.jpg" alt="A key fact with its time, and that moment highlighted in the transcript" loading="lazy"></div><div class="an-ct"><h3>Check any fact in the transcript</h3><p>Click a time beside a key fact to see that moment in the candidate’s own words.</p></div></div><div class="an-c"><div class="an-p"><img class="an-tm" src="img/app/nt2-team-notes.jpg" alt="One candidate’s AI notes beside the team’s own notes" loading="lazy"></div><div class="an-ct"><h3>Decide the next step together</h3><p>Your team’s notes sit beside the AI notes, so a hiring manager who missed the interview can still weigh in.</p><a class="f-more" href="interviewers-and-panel-interviews.html">Learn about interviewers and panel interviews</a></div></div></div></div></section>
+<div class="an2-cs"><div class="an2-c"><div class="an2-p"><img src="img/app/nt3-summary.jpg" width="1040" height="656" alt="AI notes for one candidate: at a glance and the next step" loading="lazy"></div><div class="an2-t"><h3>A summary of every interview</h3><p>The candidate’s experience, availability and questions, plus the next step and who owns it.</p></div></div><div class="an2-c"><div class="an2-p"><img src="img/app/nt3-transcript.jpg" width="1040" height="510" alt="A key fact with its time, and that moment highlighted in the transcript" loading="lazy"></div><div class="an2-t"><h3>Check any fact in the transcript</h3><p>Click a time beside a key fact to see that moment in the candidate’s own words.</p></div></div><div class="an2-c"><div class="an2-p"><img src="img/app/nt3-team.jpg" width="1040" height="606" alt="The team’s own notes about one candidate" loading="lazy"></div><div class="an2-t"><h3>Decide the next step together</h3><p>Your team’s notes sit beside the AI notes, so a hiring manager who missed the interview can still weigh in.</p></div></div></div></div></section>
 
-<section class="closing" aria-labelledby="t-close">
+<section class="sec an2-ctl" aria-labelledby="t-ctl"><div class="wrap"><div class="an2-g">
+<div><h2 class="h-big" id="t-ctl">Your team stays in control</h2><p class="an2-sub">The AI note taker listens and writes. Your team reviews, edits and decides.</p></div>
+<ul class="an2-l"><li><span class="an2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h3>Candidates agree first</h3><p>Candidates agree to the recording when they schedule their interview, and “AI is taking notes” shows during the interview.</p></div></li><li><span class="an2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><h3>Audio only, deleted after 90 days</h3><p>Interviews are recorded as audio and transcribed. Recordings are deleted after 90 days.</p></div></li><li><span class="an2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.3.2 3.9 1.7 4.5 4.4"/></svg></span><div><h3>Your team makes the decision</h3><p>The AI note taker writes down what was said. It doesn’t score, rank or recommend candidates.</p></div></li><li><span class="an2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="2.8"/></svg></span><div><h3>On or off for each event</h3><p>You turn AI notes on or off in each event’s interview details.</p></div></li></ul></div></div></section>
+  <section class="sec" aria-labelledby="t-anq"><div class="wrap faq-grid">
+<h2 class="h-big" id="t-anq">Questions about AI notes</h2><div class="faq"><details class="qa" id="q-which-interviews-get-ai-notes" open><summary><span>Which interviews get AI notes?</span><i aria-hidden="true"></i></summary><p>Every interview on a JobFairX video call. Phone, in-person and third-party video conferencing interviews have no AI notes.</p></details><details class="qa" id="q-can-i-listen-to-the-recording"><summary><span>Can I listen to the recording?</span><i aria-hidden="true"></i></summary><p>No. You can read the AI notes and the transcript, but you can’t play the recording.</p></details><details class="qa" id="q-what-if-there-are-no-ai-notes"><summary><span>What if there are no AI notes?</span><i aria-hidden="true"></i></summary><p>If the audio didn’t record, the candidate’s notes show “No AI notes”. Your team’s notes still work.</p></details><details class="qa" id="q-how-do-i-get-better-notes"><summary><span>How do I get better notes?</span><i aria-hidden="true"></i></summary><p>Use a headset or a quiet place, and let the candidate finish speaking. Clear audio makes clearer notes.</p></details></div></div></section>
+  <section class="closing" aria-labelledby="t-close">
     <div class="wrap">
       <div class="close-in">
         <div>
