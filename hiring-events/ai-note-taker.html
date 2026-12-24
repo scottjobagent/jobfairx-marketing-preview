@@ -909,6 +909,58 @@ html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
 html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </style>
+<style id="an-css">
+/* 24 Dec 2026, version 297: the AI note taker page (build/ai_note_taker_dec24.py) */
+.an-out{padding-top:72px}
+.an-top{position:relative;clip-path:inset(0 0 -80px 0)}
+.an-col{position:relative}
+.an-col>*:not(.an-bg):not(.an-bgt):not(.an-bgp){position:relative;z-index:1}
+.an-bg,.an-bgt,.an-bgp{position:absolute;inset:0;pointer-events:none;z-index:0}
+.an-ln{position:absolute;fill:rgba(0,68,179,.2);stroke:rgba(0,68,179,.14);stroke-width:1.2;overflow:visible}
+.an-ln path{fill:none}
+.an-r{right:-64px;top:-140px}.an-l{left:-28px;top:-140px}
+.an-g1{right:-23px;top:-74px;width:204px}.an-g2{right:-20px;top:178px;width:150px}.an-g3{left:244px;top:358px;width:220px}
+.an-bgt,.an-bgp{display:none}
+@media (max-width:1299px){.an-wide{display:none}}
+@media (max-width:1020px){.an-bg{display:none}.an-bgt{display:block}.an-bgt .an-ln{right:-24px;top:-120px}
+.an-t1{right:0;top:-80px;width:204px}.an-t2{right:0;top:195px;width:200px}}
+@media (max-width:760px){.an-bgt{display:none}.an-bgp{display:block}.an-bgp .an-ln{right:-24px;top:-77px}}
+.an-g{position:absolute;padding:12px 14px 14px;border:1px solid rgba(0,68,179,.14);border-radius:10px;background:rgba(255,255,255,.75);color:rgba(0,68,179,.42);font-size:12px;line-height:1.3}
+.an-g b{display:block;font-weight:600;margin-bottom:8px}.an-g b span{font-weight:700;margin-right:4px}
+.an-g i{display:block;height:6px;border-radius:3px;background:rgba(0,68,179,.09);margin-top:6px}
+.an-os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.an-o{border:1px solid var(--line-soft);border-radius:16px;padding:28px 28px 30px;background:#fff}
+.an-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(0,68,179,.08);color:var(--blue);margin-bottom:18px}
+.an-ic svg{width:24px;height:24px}
+.an-o h3{margin:0 0 8px;font-size:21px;line-height:1.3;font-weight:600;color:var(--ink)}
+.an-o p{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.an-sec.sec{padding-top:112px}
+html body main > .an-sec.sec{margin-top:0!important}
+.an-eye{margin:0 0 12px;font-size:16px;line-height:1.4;color:var(--blue);font-weight:500}
+.an-h{margin:0 0 40px;max-width:22ch}
+.an-cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.an-c{display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line-soft)}
+.an-p{height:300px;background:rgba(0,68,179,.07);padding:32px 0 0 32px;overflow:hidden;position:relative}
+.an-p img{display:block;width:auto;height:auto;max-width:none;width:560px;border-radius:12px 0 0 0;box-shadow:0 20px 40px -24px rgba(0,36,91,.45)}
+.an-p img.an-tm{width:388px}
+.an-p img.an-tx{width:min(400px,calc(100% - 24px));border-radius:12px}
+.an-ct{padding:26px 28px 30px}
+.an-ct h3{margin:0 0 8px;font-size:21px;line-height:1.3;font-weight:600;color:var(--ink)}
+.an-ct p{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.an-ct .f-more{display:inline-block;margin-top:14px}
+.an-mk{width:400px;background:#fff;border-radius:12px 0 0 0;box-shadow:0 20px 40px -24px rgba(0,36,91,.45);padding:20px 22px;font-size:13.5px;line-height:1.45;color:#2E3646}
+.an-kh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.an-kh b{font-size:15px;color:#162033}.an-kh span{color:#6B7280;font-size:12.5px}
+.an-kr{display:grid;grid-template-columns:118px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid #E5E7EB}.an-kr span:first-child{color:#6B7280}.an-kr a{color:var(--blue);text-decoration:underline}
+.an-kr:nth-child(2) a{font-weight:700}
+.an-tr{margin-top:14px;border-top:1px solid #E5E7EB;padding-top:10px}.an-th{font-weight:700;color:#162033;margin-bottom:6px;font-size:14px}
+.an-tr p{margin:0;padding:6px 8px;border-radius:8px}.an-tr b{color:#162033;margin-right:6px}.an-t{color:#6B7280;margin-right:8px;font-variant-numeric:tabular-nums}
+.an-hl{background:#FEF3C7}
+
+@media (max-width:1100px){.an-os{gap:16px}.an-o{padding:22px 22px 24px}.an-o h3{font-size:19px}.an-ic{width:40px;height:40px;margin-bottom:14px}
+.an-cs{grid-template-columns:1fr;gap:20px}.an-c{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:none}.an-p{height:300px}.an-ct{align-self:center;padding:28px 32px}}
+@media (max-width:760px){.an-out{padding-top:72px}.an-sec.sec{padding-top:72px}.an-os{grid-template-columns:1fr;gap:12px}.an-o{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:20px}.an-ic{grid-row:span 2;margin:0}.an-o h3{font-size:18px;margin-bottom:4px}.an-o p{font-size:15px}
+.an-h{margin-bottom:28px}.an-eye{font-size:15px}.an-c{grid-template-columns:1fr}.an-p{height:230px;padding:22px 0 0 22px}.an-p img{width:480px}.an-p img.an-tm{width:330px}.an-p img.an-tx{width:min(330px,calc(100% - 22px))}.an-mk{width:330px;padding:16px 16px;font-size:12.5px}.an-kr{grid-template-columns:92px 1fr auto}.an-kh span{display:none}.an-kr:nth-child(3){display:none}.an-ct{padding:22px 22px 26px}.an-ct h3{font-size:19px}.an-ct p{font-size:15px}}
+</style>
 </head>
 <body id="top">
 
@@ -1040,26 +1092,39 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </div>
 
 <main class="fpage">
-<!-- feature page: its own design, 16 Dec 2026 --><section class="fd-t2"><div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li>Features</li><li aria-current="page">AI note taker</li></ol></nav><div class="fd-t2-in fd-flip"><div class="fd-cal fd-edge-l"><img src="img/app/room-notes.jpg" alt="A video interview in JobFairX while the AI note taker writes the notes"></div><div><span class="label">AI note taker</span>
-      <h1>Focus on the candidate, <span class="grad">not your notes</span></h1>
-      <p class="lead">The AI note taker writes notes during your video interviews, so your interviewers can focus on the candidate. It’s included with every event.</p>
-      <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div></div></div></div></section><section class="fd-x-sec"><div class="wrap"><h2 class="fd-x-h">How the AI note taker works</h2><div class="fd-navy fd-sm fd-gap-s fd-big"><div class="fd-x-t"><h3>Get a summary of every video interview</h3><p>When the interview ends, your hiring team gets a short summary of the candidate and the next step, so no one has to write it up.</p></div><div class="fd-cd" role="img" aria-label="AI notes for Marcus Thompson: a short summary and the next step"><div class="fd-hd"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5l1.7 5.1a3 3 0 0 0 1.9 1.9l5.1 1.7-5.1 1.7a3 3 0 0 0-1.9 1.9L10 19.9l-1.7-5.1a3 3 0 0 0-1.9-1.9L1.3 11.2l5.1-1.7a3 3 0 0 0 1.9-1.9z"/></svg>AI notes</div><div class="fd-cs">Marcus Thompson · Registered Nurse · January 20</div><h4>At a glance</h4><p>Has worked as a registered nurse for 4 years on a hospital <span style="white-space:nowrap">medical-surgical</span> unit. Can work nights or weekends and can start after 2 weeks’ notice. Asked about patient ratios.</p><div class="fd-nxs"><h4>Next step</h4><p>Emily Chen to set up a <span style="white-space:nowrap">follow-up</span> interview by Friday, January 22.</p></div></div></div><div class="fd-gap"><div class="fd-x-t fd-say"><h3>Compare candidates on the same key facts</h3><div><p>Every candidate for a job gets the same list of facts, like experience, certifications and shift, so your hiring team can evaluate them side by side.</p></div></div><div class="fd-cd fd-fx"><div class="fd-r fd-h"><div>Key facts</div><div><div class="fd-rw fd-f"><img class="fd-fc" src="img/faces/face-1.jpg" alt=""><span class="fd-nm"><b>Marcus Thompson</b><span>Registered Nurse</span></span></div></div><div><div class="fd-rw fd-f"><img class="fd-fc" src="img/faces/face-6.jpg" alt=""><span class="fd-nm"><b>Olivia Brennan</b><span>Registered Nurse</span></span></div></div></div><div class="fd-r"><div>Current or last job</div><div>Registered nurse, hospital</div><div>Registered nurse, clinic</div></div><div class="fd-r"><div>Experience</div><div>4 years, <span style="white-space:nowrap">medical-surgical</span> unit</div><div>2 years, outpatient care</div></div><div class="fd-r"><div>License</div><div>Texas, active (as stated)</div><div>Texas, active (as stated)</div></div><div class="fd-r"><div>Certifications</div><div>BLS and ACLS (as stated)</div><div>BLS (as stated)</div></div><div class="fd-r"><div>Shift</div><div>Nights or weekends</div><div>Day shift only</div></div><div class="fd-r"><div>Start date</div><div>After 2 weeks’ notice</div><div>February 1</div></div></div></div></div></section><section class="fd-band"><div class="wrap fd-duo fd-big"><div class="fd-x-t"><h3>Decide the next step as a team</h3><p>AI notes and your team’s own notes are together for each candidate, so a hiring manager who missed the interview can still weigh in.</p><a class="f-more" href="interviewers-and-panel-interviews.html">Learn about interviewers and panel interviews</a></div><a class="fd-x-shot" href="img/app/nt2-team.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size in a new tab"><img src="img/app/nt2-team.jpg" alt="One candidate’s AI notes beside the team’s own notes" loading="lazy"></a></div></section>
-<section class="sec demo-sec" id="demo" aria-labelledby="t-demo"> <div class="wrap"><div class="demo-grid"><div class="demo-tx"><h2 class="h-big" id="t-demo">See JobFairX in action</h2><p>Watch how employers get matched candidates, schedule interviews, and run their event day on JobFairX.</p></div><div class="dv" data-video="8I4XrdiJH88" data-src="img/help/video/how-to-run-your-hiring-event-on-jobfairx.mp4"><button class="dv-open" type="button" aria-label="Play the demo video: How to Run Your Hiring Event on JobFairX"><img src="img/demo-video-cover.jpg" width="1280" height="720" alt="" loading="lazy"><span class="dv-play"><svg viewBox="0 0 68 48" aria-hidden="true"><path fill="#f03" d="M66.5 7.7a8 8 0 0 0-5.6-5.7C55.8.6 34 .6 34 .6S12.2.6 7.1 2A8 8 0 0 0 1.5 7.7C.2 12.8.2 24 .2 24s0 11.2 1.3 16.3A8 8 0 0 0 7.1 46c5.1 1.4 26.9 1.4 26.9 1.4s21.8 0 26.9-1.4a8 8 0 0 0 5.6-5.7C67.8 35.2 67.8 24 67.8 24s0-11.2-1.3-16.3z"/><path fill="#fff" d="M27 34.5 45 24 27 13.5z"/></svg></span></button></div></div></div> </section>
-<section class="sec"><div class="wrap">
-  <h2 class="h-big sec-h">Related features</h2>
-  <div class="f-rel"><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose where your interviews happen</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-lobby.html"><b>Interview lobby</b><span>See who’s waiting and start each interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b><span>Add your team and interview together</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
-</div></section>
+<!-- feature page: its own design, 16 Dec 2026 --><section class="fd-t2 an-top"><div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li>Features</li><li aria-current="page">AI note taker</li></ol></nav><div class="fd-t2-in fd-flip"><div class="fd-cal fd-edge-l"><img src="img/app/room-notes.jpg" alt="A video interview in JobFairX while the AI note taker writes the notes"></div><div class="an-col"><div class="an-bg" aria-hidden="true">
+<svg class="an-ln an-r" width="300" height="720"><path d="M55 101H-21V0M259 101H600M157 136V219H181V318"/><path class="an-wide" d="M181 388V579"/><circle cx="-21" cy="101" r="3"/><circle class="an-wide" cx="181" cy="219" r="3"/></svg>
+<svg class="an-ln an-l" width="560" height="720"><path d="M0 0V523"/><path class="an-wide" d="M0 523H272M492 523H540"/><circle class="an-wide" cx="0" cy="523" r="3"/></svg>
+<div class="an-g an-g1"><b>At a glance</b><i></i><i style="width:80%"></i></div>
+<div class="an-g an-g2 an-wide"><b><span>0:48</span> Key fact</b><i></i><i style="width:62%"></i></div>
+<div class="an-g an-g3 an-wide"><b>Next step</b><i style="width:90%"></i></div></div>
+<div class="an-bgt" aria-hidden="true"><svg class="an-ln" width="260" height="600"><path d="M32 75H-80M236 75H320M134 110V315M134 365V700"/><circle cx="-80" cy="75" r="3"/><circle cx="134" cy="212" r="3"/></svg>
+<div class="an-g an-t1"><b>At a glance</b><i></i><i style="width:80%"></i></div><div class="an-g an-t2"><b>Next step</b><i style="width:90%"></i></div></div>
+<div class="an-bgp" aria-hidden="true"><svg class="an-ln" width="200" height="900"><path d="M40 64H188V900"/><circle cx="188" cy="64" r="3"/></svg></div><span class="label">AI note taker</span>
+      <h1>AI notes made <span class="grad">for interviews</span></h1>
+      <p class="lead">Every video interview gets a short summary, the key facts and the next step, so no one on your hiring team has to write it up.</p>
+      <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div></div></div></div></section><section class="an-out" aria-label="What the AI note taker does for your team"><div class="wrap"><div class="an-os"><div class="an-o"><span class="an-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>No write-ups after interviews</h3><p>The notes are ready when the interview ends, so your team can move on to the next candidate.</p></div><div class="an-o"><span class="an-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3>Focus on the candidate</h3><p>Your interviewers listen and ask follow-up questions instead of typing.</p></div><div class="an-o"><span class="an-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><h3>Included with every event</h3><p>Every video interview gets AI notes at no extra cost.</p></div></div></div></section>
+<section class="sec an-sec" aria-labelledby="t-an"><div class="wrap">
+<p class="an-eye">Built for hiring events, by the team behind 500,000+ interviews</p>
+<h2 class="h-big an-h" id="t-an">Notes that help your team decide who moves forward</h2>
+<div class="an-cs"><div class="an-c"><div class="an-p"><img src="img/app/nt2-summary.jpg" alt="AI notes for one candidate: at a glance and the next step" loading="lazy"></div><div class="an-ct"><h3>A summary of every interview</h3><p>The candidate’s experience, availability and questions, plus the next step and who owns it.</p></div></div><div class="an-c"><div class="an-p"><img class="an-tx" src="img/app/nt2-transcript.jpg" alt="A key fact with its time, and that moment highlighted in the transcript" loading="lazy"></div><div class="an-ct"><h3>Check any fact in the transcript</h3><p>Click a time beside a key fact to see that moment in the candidate’s own words.</p></div></div><div class="an-c"><div class="an-p"><img class="an-tm" src="img/app/nt2-team-notes.jpg" alt="One candidate’s AI notes beside the team’s own notes" loading="lazy"></div><div class="an-ct"><h3>Decide the next step together</h3><p>Your team’s notes sit beside the AI notes, so a hiring manager who missed the interview can still weigh in.</p><a class="f-more" href="interviewers-and-panel-interviews.html">Learn about interviewers and panel interviews</a></div></div></div></div></section>
+
 <section class="closing" aria-labelledby="t-close">
     <div class="wrap">
       <div class="close-in">
         <div>
-          <h2 id="t-close">Start interviewing qualified candidates</h2>
-          <p>Join upcoming hiring events and meet candidates matched to your open jobs.</p>
+          <h2 id="t-close">Get AI notes at your next hiring&nbsp;event</h2>
+          <p>Every video interview at your event comes with AI notes, included at no extra&nbsp;cost.</p>
         </div>
         <a class="btn btn-white" href="hiring-event-calendar.html">Explore upcoming hiring events</a>
       </div>
     </div>
   </section>
+  <section class="sec"><div class="wrap">
+  <h2 class="h-big sec-h">Related features</h2>
+  <div class="f-rel"><a href="interview-formats.html"><b>In-person, video, or phone interviews</b><span>You choose where your interviews happen</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interview-lobby.html"><b>Interview lobby</b><span>See who’s waiting and start each interview</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a><a href="interviewers-and-panel-interviews.html"><b>Interviewers and panel interviews</b><span>Add your team and interview together</span><span class="go">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span></a></div>
+</div></section>
+
 </main>
 
 <footer class="jfx-foot">
