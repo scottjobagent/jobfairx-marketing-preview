@@ -1,0 +1,2095 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How a Hiring Event Works | JobFairX</title>
+<meta name="description" content="AI matches candidates to your jobs, we share your jobs on 100+ job boards, and candidates request interviews in person, by video, or by phone.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a white page on a 1314px column; our own round photo picture at the top (blue ring, two small photos, In-Person / Video / Phone tag);
+   rounded cards with a picture on top in rows of five and three; How It Works keeps its four square-cornered cards with product screens on blue;
+   bold Inter headlines (Outfit until 29 Nov 2026, his pick "Inter" = the live site's font) with the blue gradient on four phrases; pill buttons; a grey help band and the site map close the page.
+   One light look on purpose (it is a design of a public web page), so every colour is set here and nowhere else. */
+:root{
+  --bg:#FFFFFF; --ink:#162033; --ink-2:#55647A; --line:#BCC3CF; --line-soft:#E4EAF2; --band:#F3F5F8;
+  --blue:#0044B3; --blue-press:#00378F; --bright:#2563EB; --navy:#00245B; --on-blue:#FFFFFF;
+  --shadow-chip:0 16px 48px -12px rgba(30,58,95,.2); --round:24px;
+  --grad:linear-gradient(90deg,#2B7FFF 0%,#0044B3 58%,#00245B 100%);
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --col:1314px; --gut:max(24px, env(safe-area-inset-left, 0px)); --gut-r:max(24px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.grad{display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(var(--col) + 48px);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+.ico{width:20px;height:20px;flex:none}
+section[id]{scroll-margin-top:84px}
+
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:999px;border:2px solid transparent;
+  background:var(--blue);color:var(--on-blue);font:500 16px/1.25 var(--f);text-decoration:none;cursor:pointer;text-align:center;box-shadow:0 12px 24px -12px rgba(0,68,179,.7)}
+.btn:hover{background:var(--blue-press)}
+.btn-line{background:var(--bg);color:var(--blue);border-color:rgba(0,68,179,.28);box-shadow:none}
+.btn-line:hover{background:#F3F7FF;border-color:var(--blue)}
+.btn-white{background:var(--bg);color:var(--navy);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.btn-white:hover{background:#E8EEF9}
+.go{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:700;text-decoration:none;line-height:1.3}
+.go:hover{text-decoration:underline;text-underline-offset:4px}
+.go .ico{transition:transform .15s}
+.go:hover .ico{transform:translateX(3px)}
+
+/* type */
+.kicker{font-size:20px;line-height:1.25;font-weight:600;margin-bottom:10px}
+.h-big{font-size:36px;line-height:1.12;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+.h-group{font-size:22px;line-height:1.25;font-weight:700;margin-bottom:24px;text-wrap:balance}
+.lead{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:62ch}
+.sec{padding-block:64px 0}
+.sec-head{margin-bottom:32px;max-width:860px}
+.sec-head .lead{margin-top:12px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line-soft)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:41;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:30px;width:auto}
+.nav{display:flex;align-items:center;gap:4px;flex:1}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 16px/1 var(--f);cursor:pointer;text-decoration:none}
+.nav-btn:hover,.nav-btn[aria-expanded="true"]{background:var(--band)}
+.nav-btn .ico{width:18px;height:18px;transition:transform .15s}
+.nav-btn[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.bar-right{display:flex;align-items:center;gap:16px;flex:none}
+.bar-right .btn{min-height:44px;padding:8px 22px}
+.seek{padding-left:20px;border-left:1px solid var(--line-soft);color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+.seek:hover{text-decoration:underline;text-underline-offset:4px}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.burger .ico{width:26px;height:26px}
+
+/* menus that open under the bar */
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--line-soft);box-shadow:0 18px 40px rgba(16,30,60,.14)}
+.menu-in{display:grid;gap:40px;padding-block:36px 40px}
+.menu h6{font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.m-item{display:block;padding:10px 12px;margin:0 -12px;border-radius:8px;text-decoration:none}
+.m-item:hover{background:var(--band)}
+.m-item b{display:block;font-weight:600;line-height:1.35}
+.m-item span{display:block;color:var(--ink-2);font-size:15px;line-height:1.45;margin-top:2px}
+.m-lead{display:block;text-decoration:none}
+.m-lead b{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--blue)}
+.m-lead span{display:block;color:var(--ink-2);margin-top:8px}
+.menu-events .menu-in{grid-template-columns:1fr 2fr}
+.menu-events .m-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.menu-features .menu-in{grid-template-columns:2fr 1fr}
+.menu-features .m-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.m-video{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.m-video img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.m-video div{padding:18px 20px 20px}
+.m-video b{display:block;font-size:18px;line-height:1.3}
+.m-video span{display:block;color:var(--ink-2);margin:4px 0 12px}
+.m-video span.go{display:inline-flex;color:var(--blue);margin:0}
+.menu-resources .menu-in{grid-template-columns:2fr 1fr;gap:48px;padding-block:32px 28px}
+.menu-resources .m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+
+/* phone menu */
+.pmenu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) + 73px);bottom:0;z-index:39;background:var(--bg);overflow:auto;
+  padding:8px var(--gut-r) calc(32px + env(safe-area-inset-bottom, 0px)) var(--gut)}
+.pm-sec{border-bottom:1px solid var(--line-soft)}
+.pm-sec>button,.pm-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;border:0;background:none;padding:0;
+  font:700 18px/1.3 var(--f);color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+.pm-sec>button[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.pm-list{padding-bottom:16px}
+.pm-list a{display:block;padding:10px 0;color:var(--ink);text-decoration:none}
+.pm-list h6{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:12px 0 4px}
+.pm-cta{display:grid;gap:12px;margin-top:24px}
+.pm-cta .btn{width:100%}
+
+/* hero */
+.hero{padding-block:72px 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:24px;line-height:1.25;font-weight:600}
+.hero .display{font-size:56px;line-height:1.07;font-weight:700;letter-spacing:-.018em;margin-top:20px;text-wrap:balance}
+.hero .lead{margin-top:24px;max-width:34em;font-size:20px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:40px}
+.hero-btns .btn{min-height:52px;padding:10px 28px}
+.watch{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--ink);font-weight:700;text-decoration:none}
+.watch i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--blue)}
+.watch i .ico{width:16px;height:16px;margin-left:2px}
+.watch:hover span{text-decoration:underline;text-underline-offset:4px}
+.art{position:relative;width:100%;max-width:520px;aspect-ratio:500/480;justify-self:end;margin-right:3%}
+.art img{position:absolute;border-radius:50%;object-fit:cover;max-width:none}
+.art .big{right:3%;top:6%;width:80%;height:auto;aspect-ratio:1}
+.art .ring{position:absolute;right:-.5%;top:2.3%;width:87%;aspect-ratio:1;border-radius:50%;border:10px solid var(--navy);
+  -webkit-mask:conic-gradient(from 205deg,#000 0 72%,transparent 72% 100%);mask:conic-gradient(from 205deg,#000 0 72%,transparent 72% 100%)}
+.art .halo{position:absolute;right:-9%;top:-5%;width:104%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.13) 0%,rgba(37,99,235,.05) 48%,transparent 70%)}
+.art .sm{width:27%;height:auto;aspect-ratio:1;border:6px solid #fff;box-shadow:var(--shadow-chip)}
+.art .s1{left:0;top:4%}
+.art .s2{right:-1%;bottom:4%;width:23%}
+.fmt{position:absolute;left:-9%;bottom:3%;display:flex;gap:4px;padding:6px;border-radius:999px;background:#fff;border:2px solid rgba(37,99,235,.18);
+  box-shadow:var(--shadow-chip);transform:rotate(-5deg);font-size:15px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.fmt span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px}
+.fmt span.on{background:var(--blue);color:#fff}
+.fmt svg.i{width:16px;height:16px}
+.art .spk{position:absolute;display:block;line-height:0;color:var(--bright)}
+.art .k1{right:1%;top:0}
+.art .k1 .spark{width:26px;height:26px}
+.art .k2{left:-7%;top:44%;opacity:.55}
+.art .k2 .spark{width:16px;height:16px}
+.phone-art{display:none}
+
+/* numbers + logos */
+.trust{padding-block:56px 0}
+.trust-in{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding-block:32px}
+.trust h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.018em;color:var(--ink);margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats dt{font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;order:1}
+.stats dd{color:var(--ink-2);order:2}
+/* the company logos move slowly in one line, like the shared link (the same 44 logos, grey, faded at both edges) */
+.marquee{margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.track{display:flex;align-items:center;width:max-content;animation:slide 90s linear infinite}
+.track .rep{display:contents}
+.marquee img{flex:none;height:40px;width:auto;max-width:150px;margin-right:64px;object-fit:contain;filter:grayscale(1);opacity:.62;mix-blend-mode:multiply}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* cards with a picture on top */
+.cards{display:grid;gap:24px}
+.cards-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--round);overflow:hidden;min-width:0}
+.card>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.card-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:22px}
+.card h3{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.card-body>p:not([class]){color:var(--ink-2);font-size:15px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:10px}
+.cards-5 .card h3{font-size:21px}
+.cards-5 .go{font-size:15px}
+
+/* sliders: on narrow screens a row of cards scrolls sideways, with arrows and a count under it */
+.slide-ctl{display:none;align-items:center;gap:14px;margin-top:24px}
+.slide-ctl button{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:0;background:var(--blue);color:var(--on-blue);cursor:pointer}
+.slide-ctl button:disabled{background:#B5BBC6;cursor:default}
+.slide-ctl .ico{width:22px;height:22px}
+.slide-ctl span{margin-left:8px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* the difference */
+.diff-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.diff .lead{margin-top:14px}
+.points{display:grid;gap:18px;margin-top:28px}
+.points li{border-top:1px solid var(--line-soft);padding-top:16px}
+.points h4{font-size:18px;line-height:1.35;font-weight:600}
+.points p{color:var(--ink-2);margin-top:4px;font-size:15px}
+.compare{border:1px solid var(--line);border-radius:var(--round);overflow:hidden}
+.compare table{width:100%;border-collapse:collapse;table-layout:fixed}
+.compare th{padding:18px 24px;text-align:left;font-size:18px;line-height:1.3;font-weight:600}
+.compare th:first-child{color:var(--ink-2);background:var(--band)}
+.compare th:last-child{background:var(--blue);color:var(--on-blue)}
+.compare td{padding:15px 24px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.45;font-size:15px}
+.compare td:first-child{color:var(--ink-2);background:#FAFBFC;border-right:1px solid var(--line-soft)}
+.compare td:last-child{font-weight:500}
+.cell{display:flex;gap:12px;align-items:flex-start}
+.mark{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;margin-top:1px}
+.mark .ico{width:14px;height:14px}
+.mark-x{background:#E6E9EE;color:#6B7383}
+.mark-y{background:var(--blue);color:var(--on-blue)}
+
+/* how it works */
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.steps .card{border-radius:8px}
+.shot{position:relative;height:240px;overflow:hidden;background:
+  radial-gradient(circle at 92% 118%, rgba(255,255,255,.13) 0 34%, transparent 34.3%),
+  radial-gradient(circle at 108% 8%, rgba(255,255,255,.09) 0 24%, transparent 24.3%), var(--blue)}
+.shot img{position:absolute;left:32px;right:32px;top:30px;width:calc(100% - 64px);border-radius:8px 8px 0 0;box-shadow:0 12px 34px rgba(0,16,48,.38);background:#fff}
+.step-label{font-size:15px;line-height:1.3;font-weight:600;color:var(--blue)}
+.steps .card-body{padding:24px 28px}
+.steps .card-body>p:not([class]){font-size:16px}
+.steps .card p{max-width:60ch}
+.feats{display:grid;gap:2px;margin-top:auto;padding-top:8px}
+.feats .go{padding:5px 0}
+
+/* reschedule */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.vid{position:relative;display:block;border-radius:var(--round);overflow:hidden;border:1px solid var(--line)}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid i{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;
+  background:var(--bg);color:var(--blue);box-shadow:0 8px 24px rgba(0,16,48,.3);transition:transform .15s}
+.vid:hover i{transform:translate(-50%,-50%) scale(1.06)}
+.vid i .ico{width:28px;height:28px;margin-left:4px}
+.ticks{display:grid;gap:18px;margin-top:26px}
+.ticks li{display:flex;gap:14px;align-items:flex-start}
+.ticks b{display:block;font-size:17px;line-height:1.35}
+.ticks span{display:block;color:var(--ink-2);margin-top:2px}
+
+/* results */
+.results{grid-template-columns:repeat(3,minmax(0,1fr))}
+.res .card-body{gap:16px;padding:26px}
+.res-type{font-weight:600;color:var(--ink)}
+.res-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.res-nums b{display:block;font-size:36px;line-height:1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res-nums span{display:block;color:var(--ink-2);font-size:14px;margin-top:6px}
+.res blockquote{margin:0;font-size:16px;line-height:1.55}
+.res-who{margin-top:auto;line-height:1.4;color:var(--ink)}
+.res-who b{display:block}
+.res-who span{color:var(--ink-2)}
+.after{margin-top:24px}
+
+/* packages */
+.packs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.pack{position:relative}
+.pack .card-body{padding:26px;gap:0}
+.pack.pop{border:2px solid var(--blue)}
+.tag{position:absolute;top:24px;right:24px;background:var(--blue);color:var(--on-blue);font-size:14px;font-weight:600;line-height:1;padding:8px 14px;border-radius:999px}
+.pack h3{font-size:21px;font-weight:700}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-bottom:18px;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+/* 1 Dec 2026, version 82, Scott: "make the name of the package bold and not the price": the price regular weight and smaller (was 44 px, 600) */
+.price b{font-size:28px;line-height:1;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price span{color:var(--ink-2)}
+.checks{display:grid;gap:11px;margin:18px 0 24px}
+.checks li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;font-size:15px}
+.checks .ico{color:var(--blue);width:20px;height:20px;margin-top:2px}
+.pack .btn{margin-top:auto;width:100%}
+.more{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--ink-2)}
+.incl{margin-top:36px;background:var(--band);border-radius:var(--round);padding:32px}
+.incl h3{font-size:21px;line-height:1.25;font-weight:700;margin-bottom:18px}
+.incl .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 36px;margin:0}
+
+/* closing */
+.closing{margin-top:72px}
+.close-in{position:relative;overflow:hidden;background:var(--blue);color:var(--on-blue);border-radius:var(--round);padding:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.close-in::before{content:"";position:absolute;right:-90px;top:-160px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.09)}
+.close-in::after{content:"";position:absolute;right:170px;bottom:-230px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07)}
+.close-in h2{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+.close-in p{font-size:18px;line-height:1.5;margin-top:14px;color:#DCE6F8;max-width:40em}
+.close-in .btn{position:relative;z-index:1}
+
+/* help band + site map */
+.help{margin-top:72px;background:var(--band)}
+.help-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-block:56px}
+.help h2{font-size:22px;line-height:1.25;font-weight:700}
+.help-txt{color:var(--ink-2);margin-top:12px;font-size:16px}
+.help-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.help-btns .btn{min-height:48px;padding:8px 22px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.map h3{font-size:18px;line-height:1.3;font-weight:600;margin-bottom:18px}
+.map h3+ul{margin-bottom:28px}
+.map li+li{margin-top:12px}
+.map a{font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9AA2B0}
+.map a:hover{text-decoration-color:var(--ink)}
+.legal{background:var(--bg);border-top:1px solid var(--line-soft)}
+.legal-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:24px calc(24px + env(safe-area-inset-bottom, 0px));font-size:14px;color:var(--ink-2)}
+.legal-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.legal-links a{color:var(--ink);text-underline-offset:3px}
+.social{display:flex;gap:16px}
+.social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--ink-2)}
+.social a:hover{color:var(--blue);background:var(--band)}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:1240px){
+  .seek{display:none}
+  .hero .display{font-size:50px}
+}
+@media (max-width:1180px){
+  /* the five event types become a sliding row */
+  .cards-5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(300px, 78%);overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut);padding-right:var(--gut-r);scroll-padding-left:var(--gut);scrollbar-width:none}
+  .cards-5::-webkit-scrollbar{display:none}
+  .cards-5>.card{scroll-snap-align:start}
+  .cards-5 + .slide-ctl{display:flex}
+}
+@media (max-width:1100px){
+  .nav,.bar-right .btn-reg{display:none}
+  .burger{display:inline-flex}
+  .bar{justify-content:space-between}
+  .hero-grid{gap:32px}
+  .hero .display{font-size:44px}
+  .diff-grid{grid-template-columns:1fr;gap:48px}
+  .split{gap:40px}
+  .help-in{grid-template-columns:1fr}
+  .incl .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .results{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(340px, 84%);overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut);padding-right:var(--gut-r);scroll-padding-left:var(--gut);scrollbar-width:none}
+  .results::-webkit-scrollbar{display:none}
+  .results>.card{scroll-snap-align:start}
+  .results + .slide-ctl{display:flex}
+  .packs{grid-template-columns:1fr;max-width:560px}
+  .steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .close-in{grid-template-columns:1fr;padding:56px 40px}
+}
+@media (max-width:640px){
+  .fmt{font-size:13px;left:-2%;bottom:4%}.fmt span{padding:7px 10px;gap:5px}.art .s2{bottom:17%;right:-3%}
+}
+@media (max-width:760px){
+  :root{--gut:max(24px, env(safe-area-inset-left, 0px));--gut-r:max(24px, env(safe-area-inset-right, 0px))}
+  .bar{min-height:72px;gap:12px}
+  .logo img{height:26px}
+  .bar-right{gap:4px}
+  .bar-right .btn-in{min-height:40px;padding:0 14px;border:0;color:var(--blue)}
+  .hero{padding-block:44px 8px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-grid>.art{display:none}
+  .hero .phone-art{display:block;margin:18px auto 22px;max-width:300px;justify-self:auto}
+  .hero .display{font-size:36px;line-height:1.1;margin-top:16px}
+  .hero .lead{font-size:18px;margin-top:20px}
+  .hero-btns{flex-direction:column;margin-top:32px}
+  .hero-btns .btn{width:100%}
+  .sec{padding-block:56px 0}
+  .trust{padding-block:44px 0}
+  .stats{grid-template-columns:1fr 1fr;row-gap:28px}
+  .stats dt{font-size:34px}
+  .marquee img{height:30px;max-width:110px;margin-right:40px}
+  .kicker{font-size:18px}
+  .h-big,.close-in h2{font-size:28px;line-height:1.15}
+  .trust h2{font-size:24px}
+  body{font-size:16px}
+  .lead{font-size:17px}
+  .h-group{font-size:20px;margin-bottom:20px}
+  .sec-head{margin-bottom:32px}
+  .card h3,.cards-5 .card h3{font-size:22px}
+  .compare th,.compare td{padding:16px 14px}
+  .compare th{font-size:17px}
+  .compare td{font-size:15px}
+  .cell{gap:8px}
+  .mark{width:20px;height:20px}
+  .mark .ico{width:12px;height:12px}
+  .shot{height:200px}
+  .shot img{left:20px;right:20px;top:24px;width:calc(100% - 40px)}
+  .steps .card-body,.res .card-body,.pack .card-body{padding:24px 22px}
+  .price b{font-size:26px}
+  .incl{padding:28px 24px;margin-top:40px}
+  .incl .checks{grid-template-columns:1fr}
+  .closing{margin-top:72px}
+  .close-in{padding:44px 24px}
+  .close-in p{font-size:18px}
+  .close-in .btn{width:100%}
+  .help{margin-top:72px}
+  .help-in{padding-block:48px}
+  .map{grid-template-columns:1fr 1fr;gap:8px 24px}
+  .legal-in{flex-direction:column;align-items:flex-start}
+}
+
+/* 29 Nov 2026 menus (build/menus_nov29.py): a grey bar along the bottom of a menu; events types across; Features in three goals */
+.m-bar{background:var(--band);border-top:1px solid var(--line-soft)}
+.m-bar-in{display:flex;align-items:center;gap:20px;padding-block:18px}
+.m-bar-in .btn{min-height:46px;padding:8px 24px}
+.m-bar-in>span{color:var(--ink-2)}
+.m-bar-in>b{font-weight:600}
+.m-bar-in .go{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;text-decoration:none}
+.m-bar-in .go .ico{width:18px;height:18px}
+.menu-features .menu-in.f3{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding-block:32px 28px}
+.f3 .g-h{font-size:18px;font-weight:700;color:var(--ink)}
+.f3 .g-l{font-size:14px;color:var(--ink-2);margin-top:4px;padding-bottom:14px;border-bottom:1px solid var(--line-soft);margin-bottom:8px}
+.f3 .m-item{padding:9px 12px}
+.f3 .m-item b{font-weight:400}
+.pm-list a.btn{display:flex;justify-content:center;align-items:center;color:var(--on-blue);margin:6px 0 14px;min-height:52px}
+
+/* 29 Nov 2026, his pick (build/events_menu_top_nov29.py): "View all upcoming hiring events" moves from the grey bottom bar to the top
+   left of the Upcoming Hiring Events menu, a blue button under its line; the event types stay on the right (.menu-events .menu-in 1fr 2fr) */
+.ev-lead p{color:var(--ink-2);margin:0 0 18px;max-width:30em;font-size:17px;line-height:1.5}
+.ev-lead .btn{min-height:48px;padding:8px 24px}
+
+/* 29 Nov 2026, his pick "Build Option 1" (build/resources_menu_nov29.py): the Resources menu Indeed's way, like the Features menu:
+   bold headings with a line under them, names not bold; two Help Center guides replace the empty "Resources" link */
+.menu-resources .r-h{font-size:18px;line-height:1.3;font-weight:700;color:var(--ink);margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.menu-resources .m-item b{font-weight:400}
+
+/* footer, his Loom "Updating a Job Footer for Better UX": Juicebox's way (faint lines, a support band with a little background, a big outlined
+   name whose bright outline draws in and out), shorter columns (Features in two), links underlined only on hover; theme: dark */
+.jfx-foot{margin-top:72px;background:linear-gradient(180deg,#00245B 0%,#00173D 100%);color:#FFFFFF;position:relative}
+.jfx-foot .jf-frame{border-inline:1px solid rgba(255,255,255,.09)}
+.jf-help{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 1px,transparent 1px 26px),rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.09)}
+.jf-help-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:40px}
+.jf-help h2{font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF}
+.jf-help-txt{margin-top:8px;font-size:16px;color:rgba(255,255,255,.66)}
+.jf-btns{display:flex;flex-wrap:wrap;gap:12px}
+.jf-btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.jf-btn:hover{background:rgba(255,255,255,.09)}
+.jf-map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,.7fr);gap:32px;padding-block:48px 40px}
+.jf-map h3{font-size:14px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.66);margin:0 0 16px}
+.jf-map ul{list-style:none;margin:0;padding:0}
+.jf-map li{margin:0 0 11px}
+.jf-feat ul{columns:2;column-gap:32px}
+.jf-feat li{break-inside:avoid}
+.jf-map a{font-size:15px;line-height:1.4;color:rgba(255,255,255,.88);text-decoration:none}
+.jf-map a:hover,.jf-map a:focus-visible{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.jf-mark{border-top:1px solid rgba(255,255,255,.09);padding:24px 0 10px}
+.jf-mark svg{display:block;width:100%;height:auto;overflow:visible}
+.jf-mark path{fill:none;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.jf-dim path{stroke:rgba(140,182,255,.52)}   /* 30 Nov, his second Loom: the name always shows, like Juicebox's lines */
+.jf-glow path{stroke:rgba(170,206,255,.95);stroke-dasharray:1 1;animation:jf-draw 7s linear infinite}
+@keyframes jf-draw{from{stroke-dashoffset:0}to{stroke-dashoffset:-2}}
+@media (prefers-reduced-motion:reduce){.jf-glow path{animation:none;stroke-dasharray:none;opacity:.35}}
+.jf-legal{border-top:1px solid rgba(255,255,255,.09)}
+.jf-legal-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:14px;color:rgba(255,255,255,.66)}
+.jf-legal-in .legal-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.jf-legal-in a{color:rgba(255,255,255,.66);text-decoration:none}
+.jf-legal-in a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+.jf-legal-in .social{display:flex;gap:12px}
+.jf-legal-in .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:rgba(255,255,255,.66)}
+.jf-legal-in .social a:hover{color:#FFFFFF;background:rgba(255,255,255,.09);text-decoration:none}
+.jf-groups{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}   /* A: Employers, the three feature groups, Job Seekers + JobFairX */
+.jf-h-next{margin-top:28px !important}
+.jf-span h3{padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}   /* B: a thin line under every heading; Features' line runs over both columns */
+@media (max-width:900px){.jf-map{grid-template-columns:1fr 1fr;gap:28px 24px}.jf-feat{grid-column:1 / -1}}
+@media (max-width:600px){.jfx-foot .jf-frame{border-inline:0}.jf-help-in{flex-direction:column;align-items:flex-start;padding-block:32px}.jf-feat ul{column-gap:20px}.jf-legal-in{flex-direction:column;align-items:flex-start}}
+
+/* 1 Dec 2026, version 96: smooth page changes like Juicebox (build/smooth_nav.py): no blank screen between pages, the content fades, the top
+   menu and the blue bar on the example event pages keep still; nothing moves for people who ask for less motion */
+@view-transition{navigation:auto}
+header.top{view-transition-name:jfx-top}
+.ebar{view-transition-name:jfx-bar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* 1 Dec 2026, version 100 (build/consistency.py): one blue, always solid, and one pattern for titles on every page.
+   Color: JobFairX blue #0044B3 with no fades: the home top (it faded to navy), the blue words in titles (some faded), the light blue behind
+   the feature pages' app pictures. The footer keeps its navy and faint lines (his November 30 pick).
+   Titles: page titles 52 px, medium weight (500), the blue words solid; 36 px on phones. Section titles 40 px, medium weight, one color, the
+   blue bands' white titles too; 30 px on phones. Small titles (cards, package names, the footer's Find support, the Help Center articles'
+   subheadings) keep their own look. */
+.mock .hero{background:#0044B3!important}
+.grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0044B3!important;-webkit-text-fill-color:#0044B3!important}
+.mock .hero .grad{color:#9EC1FF!important;-webkit-text-fill-color:#9EC1FF!important}
+.f-shot{background:#E8F0FE!important}
+h1:not(.mock .hero h1){font-size:52px!important;font-weight:500!important;letter-spacing:-.02em!important}
+h1:not(.mock .hero h1) *{font-weight:inherit!important}
+h2:not(footer h2):not(.a-prose h2){font-size:40px!important;line-height:1.15!important;font-weight:500!important;letter-spacing:-.02em!important}
+h2:not(footer h2):not(.a-prose h2) span{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+@media (max-width:760px){h1:not(.mock .hero h1){font-size:36px!important}h2:not(footer h2):not(.a-prose h2){font-size:30px!important}}
+
+/* 2 Dec 2026, version 104 (build/crumbs_space.py): one space under the breadcrumbs on every page, 40 px on computers and 32 on phones.
+   It sets the gap above whatever block comes right after the breadcrumbs (it was 22 to 30 px, more on some pages). Heroes keep their own
+   alignment: the feature pages and About still center their words next to the picture, so their titles can sit lower, never closer. */
+nav.crumbs + *{margin-top:40px!important;padding-top:0!important}
+@media (max-width:760px){nav.crumbs + *{margin-top:32px!important}}
+
+/* 2 Dec 2026, version 105 (build/footer_light.py): the footer clean and light, his "option 1" (it was dark navy with faint lines, a striped
+   support band and the big outlined name, version 68) */
+.jfx-foot{background:#F7F8FA!important;color:#1F2633!important;border-top:1px solid #E3E7EE}
+.jfx-foot .jf-frame{border-inline:0!important}
+.jf-help{background:none!important;border-bottom:1px solid #E3E7EE!important}
+.jf-help h2{color:#1F2633!important}
+.jf-help-txt{color:#55647A!important}
+.jf-btn{border-color:#C9D3E3!important;color:#0044B3!important;background:#FFFFFF!important}
+.jf-btn:hover{background:#EEF3FC!important}
+.jf-map h3{color:#55647A!important}
+.jf-map a{color:#1F2633!important}
+.jf-map a:hover,.jf-map a:focus-visible{color:#0044B3!important}
+.jf-mark{display:none!important}
+.jf-legal{border-top:1px solid #E3E7EE!important}
+.jf-legal-in,.jf-legal-in a,.jf-legal-in .social a{color:#55647A!important}
+.jf-legal-in a:hover{color:#0044B3!important}
+.jf-legal-in .social a:hover{background:#EEF3FC!important;color:#0044B3!important}
+
+/* 2 Dec 2026, version 106 (build/top_menu_dec2.py): a calmer top bar, his "Yes, build it" on Option 3 with a smaller logo */
+.logo img{height:24px!important}
+@media (min-width:761px){
+  header.top .bar-right .btn-in{border:0!important;background:none!important;box-shadow:none!important;padding:8px 8px!important;color:var(--blue)!important}
+  header.top .bar-right .btn-in:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+/* 2 Dec 2026: the US / Canada switch in the footer, like the live site's (build/country_switch.py) */
+.jf-country{display:flex;gap:6px;margin:14px 0 0 -12px;flex-wrap:wrap}
+.jf-country a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid transparent;border-radius:8px;font:500 14px/1.2 var(--f);color:#55647A!important;text-decoration:none!important}
+.jf-country a:hover{color:#0044B3!important}
+.jf-country a.on{background:#FFFFFF;border-color:#C9D3E3;color:#1F2633!important}
+.jf-country .flag{flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+
+/* ---------- 28 Nov 2026: the feature pages (feature_pages.py) ---------- */
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--ink-2)}
+.crumbs li+li::before{content:"\203A";margin-right:8px;color:var(--ink-2)}
+.crumbs a{color:var(--blue);font-weight:500;text-decoration:none}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.fpage .sec{padding-block:112px 0}
+.fpage .closing{margin-top:112px}
+.sec-h{margin-bottom:28px}
+.h-big.sec-h{font-size:28px;line-height:1.2}
+.f-top{padding-block:28px 0}
+.f-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:26px}
+.f-hero h1{font-size:50px;line-height:1.08;font-weight:700;letter-spacing:-.025em;text-wrap:balance;margin:0}
+.f-hero .label{display:block;font-size:20px;line-height:1.2;font-weight:400;color:var(--blue);margin-bottom:12px}
+.f-hero .lead{margin-top:18px;font-size:19px;line-height:1.55;color:var(--ink-2);max-width:36ch}
+.f-hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.f-shot{border-radius:28px;background:linear-gradient(160deg,#E8F0FE 0%,#D6E4FB 100%);padding:34px;display:flex;justify-content:center;align-items:center;min-width:0}
+.f-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,36,91,.45),0 0 0 1px rgba(0,36,91,.08);background:#fff}
+.f-shot.tall img{max-width:420px}
+.f-rows{display:grid;gap:96px}
+.f-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.f-row.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.f-row.flip .f-text{order:2}
+.f-row h3{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.015em;margin:0}
+.f-row p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--ink-2);max-width:40ch}
+.f-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.f-rel a{display:flex;flex-direction:column;gap:8px;padding:26px 26px 24px;border:1px solid var(--line);border-radius:24px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.f-rel a:hover{border-color:var(--blue);box-shadow:0 18px 40px -26px rgba(15,35,75,.45)}
+.f-rel b{font-size:20px;font-weight:600}
+.f-rel span{font-size:16px;line-height:1.5;color:var(--ink-2)}
+.f-rel .go{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:1020px){.f-hero,.f-row,.f-row.flip{grid-template-columns:1fr;gap:28px}.f-row.flip .f-text{order:0}.f-rel{grid-template-columns:1fr}}
+@media (max-width:760px){.fpage .sec{padding-block:72px 0}.fpage .closing{margin-top:72px}.f-hero h1{font-size:34px}.f-hero .lead{font-size:17px}
+  .f-hero .btns .btn{width:100%}.f-shot{padding:16px;border-radius:22px}.f-rows{gap:56px}.f-row h3{font-size:24px}.f-row p{font-size:16px}}
+</style>
+<script>/* 1 Dec 2026, version 96 (build/smooth_nav.py): a page of this site starts loading when the mouse rests on its link, so it is ready by the click */
+(function(){var seen={};function ready(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.target==='_blank')return;var h=a.getAttribute('href')||'';if(/^(#|[a-z][a-z0-9+.-]*:)/i.test(h))return;var u=h.split('#')[0];if(!/\.html$/.test(u)||seen[u])return;seen[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
+document.addEventListener('pointerover',ready,{passive:true});document.addEventListener('touchstart',ready,{passive:true});document.addEventListener('focusin',ready);})();</script>
+<style>/* 2 Dec 2026, visual audit step 1: text sizes and weights, desktop only (build/text_scale_dec2.py) */
+@media (min-width:761px){
+  /* 1. card titles: 20 px semi-bold */
+  body .rcard h3, body .pack h3, body .incl h3, body .cards-5 .card h3, body .steps-3 .card h3, body .a-val h3, body .a-founder h3 { font-size:20px; line-height:1.3; font-weight:600; letter-spacing:-.01em }
+  body .hw-t { font-weight:600 }
+  /* large card titles: 24 px semi-bold, their text 18 px */
+  body .f-row h3, body .reach-cols h3, body .wcard h3 { font-size:24px; line-height:1.25; font-weight:600; letter-spacing:-.01em }
+  body .reach-cols p { font-size:18px; line-height:1.55 }
+  /* 3. card text: 16 px */
+  body .rcard .card-body>p, body .hw-body p, body .cards-5 .card-body>p, body .steps-3 .card-body>p:not([class]) { font-size:16px; line-height:1.55 }
+  /* top-of-page intro: 20 px everywhere */
+  body .f-hero .lead { font-size:20px; line-height:1.5 }
+  body .a-hero .lead { line-height:1.5 }
+  /* 8. prices: regular weight everywhere, as the package prices are today (his call, 2 Dec: "I don't want the price bold ... let's make
+     that the update in the hero section, and then they'll be consistent"): the event box at the top of event pages and the event box on a
+     Help article opened from an event page follow the packages */
+  body .e-price b, body .ev-card .ev-price b { font-weight:400 }
+  /* 10. numbers inside a card: 30 px */
+  body .res-nums b { font-size:30px }
+  /* 12. arrow links: 16 px semi-bold */
+  body .go, body .cards-5 .go { font-size:16px; font-weight:600 }
+  /* 13. questions 17 px, answers 16 px (the FAQ page joins the FAQ sections) */
+  body .qa summary { font-size:17px }
+  body .qa-a, body .qa-a a { font-size:16px; line-height:1.55 }
+  /* no half-pixel sizes; step labels 14 px */
+  body .live, body .save { font-size:14px }
+  body .ev-btn { font-size:15px }
+  body .tseek .jtog, body .tseek .jtog span { font-size:15px }
+  body .qcard blockquote { font-size:16px }
+  body .steps-3 .step-label { font-size:14px }
+  /* page titles: one line spacing */
+  body .ehero h1.e-h1, body .f-hero h1 { line-height:1.07 }
+  /* 4. video chapter times: our font, small blue links (they were the browser's grey buttons) */
+  body .hx-ch-time, body .hx-tx-time { font:600 15px/1.4 var(--f); color:var(--blue); background:none; border:0; padding:0; cursor:pointer }
+  body .hx-ch-time:hover, body .hx-tx-time:hover { text-decoration:underline; text-underline-offset:3px }
+}
+</style>
+<style>/* 2 Dec 2026, visual audit step 2: spacing, desktop only (build/spacing_dec2.py) */
+@media (min-width:761px){
+  /* 32 px under a section heading: event pages' help cards and day of event tips, Home, feature pages (how it works, related features),
+     type pages (who you'll meet, the trusted-by band, included with every package), Help Center groups, About Us founders */
+  body .sec-h { margin-bottom:32px }
+  body .tseek .sec-head { margin-bottom:32px }
+  body .reach .sec-head { margin-bottom:32px }
+  body .trust h2, body .tproof h2 { margin-bottom:32px }
+  body .h-sec .h-big { margin-bottom:32px }
+  body .a-founders, body .a-values { margin-top:32px }
+  body .h-group { margin-bottom:32px }
+  /* 112 px between sections: after the top section of type and event pages (was 120), between Help Center groups (was 88) */
+  body .thero { padding-bottom:0 }
+  body .h-sec { padding-top:112px }
+  /* the breadcrumb 24 px under the top bar on feature pages too (was 28) */
+  body .f-top { padding-top:24px }
+  /* the small blue label above the title: 12 px under it on the Help Center too (was 8), as on the feature pages */
+  body .h-head .kicker { margin-bottom:12px }
+}
+@media (min-width:1021px){
+  /* round 3: the words at the top of feature pages and About Us start 40 px under the breadcrumb, like every other page (they were centred
+     against the picture beside them, so the title sat 76 to 187 px down, different on each page) */
+  body .f-hero, body .a-hero { align-items:stretch }
+  body .f-hero > :first-child, body .a-hero > :first-child { align-self:start }
+  /* feature pages: the blue picture panel is exactly as tall as the words (it no longer sets the height of the top section). The screenshot
+     inside is centred when it fits; a little too tall (up to a fifth) and the script below makes it that much smaller; much taller and it
+     keeps its full width, starts at the top of the panel and runs off the panel's bottom edge */
+  body .f-hero .f-shot { contain:size; overflow:hidden }
+  body .f-hero .f-shot img { margin-block:auto }
+  /* About Us: the photo is as tall as the words, but never thinner than 2 to 1, so no one's face is cut */
+  body .a-hero .a-photo { aspect-ratio:2/1; width:100%; align-self:stretch }
+}
+</style>
+<style>/* 2 Dec 2026, visual audit step 3: shapes and colours, desktop only (build/shapes_dec2.py) */
+@media (min-width:761px){
+  /* corners, 24 px: big cards, panels, photos and picture frames */
+  body .steps .card { border-radius:24px }            /* Home: the three step cards (were 8) */
+  body .f-shot { border-radius:24px }                 /* feature pages: the blue picture frames (were 28) */
+  body .a-founder .pic { border-radius:24px }         /* About Us: the founders' pictures (were 20) */
+  body .ev-card { border-radius:24px }                /* help articles: the event box (was 22) */
+  /* corners, 16 px: rows and medium boxes */
+  body .hc-row { border-radius:16px }                 /* Help Center rows (were 22) */
+  body .hw-step { border-radius:16px }                /* type pages: the step boxes (were 18) */
+  body .qa details { border-radius:16px }             /* FAQ page: the question boxes (were 18) */
+  body .a-toc { border-radius:16px }                  /* help articles: the contents box (was 18) */
+  body .a-prose .hx-next li { border-radius:16px }    /* help articles: the next-article boxes (were 14) */
+  body .plogos li { border-radius:16px }              /* company logo tiles (were 18) */
+  body .ev-row, body .ev-row.tv-row { border-radius:16px }   /* event rows: calendar, type and event pages (were 12) */
+  body .tseek .jg { border-radius:16px }              /* type pages: the job title boxes (were 12) */
+  /* corners, 12 px: small things */
+  body .f-shot img { border-radius:12px }             /* app screens in the feature frames (were 14) */
+  body .shot img, body .rcard .shot img { border-radius:12px 12px 0 0 }   /* app screens in Home's step cards and the type pages' step picture (were 8) */
+  body .hc-pic { border-radius:12px }                 /* Help Center row pictures (were 14) */
+  body .bundle .tile { border-radius:12px }           /* icon tiles (were 14) */
+  body .ct-ico { border-radius:12px }                 /* Contact page icons (were 14) */
+  body .jf-country a { border-radius:12px }           /* footer: the US / Canada switch (was 8) */
+
+  /* buttons: every button 48 px tall with 26 px at the sides (the top buttons on Home and the type pages, and the Contact form's Submit,
+     were 52 px) */
+  body .hero-btns .btn, body .thero .hero-btns .btn { min-height:48px; padding:10px 26px }
+  body .fld .btn { min-height:48px }
+  /* 3 Dec, audit follow-up item 4 (his "40 px", seen in Chrome): the top bar's Register button is 40 px tall, smaller than the page buttons;
+     its words stay 16 px like every other top bar item (his rule: "The font for all of the nav should be the same") */
+  body header.top .bar-right .btn-reg { min-height:40px; padding:6px 18px }
+  /* shadows, two kinds. Big and soft for things that float (the event box's shadow): the Contact form, the open step on type pages, the About
+     photo, the help article event box, app screens and help article pictures */
+  body .ct-card, body .hw-step.on, body .a-photo, body .ev-card, body .a-prose img, body .shot img, body .rcard .shot img { box-shadow:0 34px 70px -44px rgba(0,36,91,.5) }
+  body .f-shot img { box-shadow:0 34px 70px -44px rgba(0,36,91,.5), 0 0 0 1px rgba(0,36,91,.08) }   /* plus its thin outline, as today */
+  /* small, for raised items (the blue buttons' shadow shape; blue buttons keep their blue tint): the white button on the closing band, the
+     Help Center search box, an open question on the FAQ page */
+  body .btn-white { box-shadow:0 12px 24px -12px rgba(0,0,0,.5) }
+  body .hc-search { box-shadow:0 12px 24px -12px rgba(0,36,91,.5) }
+  body .qa details[open] { box-shadow:0 12px 24px -12px rgba(0,36,91,.5) }
+  /* 3 Dec, audit follow-up item 5 (pictures preview/menu-shadows-dec3/; his Loom "Improve Indeed-Style Layout and Readability": "I agree with
+     the line"): the top bar's three menus (Hiring events, Features, Resources) get a thin line along their lower edge, the same as the line at
+     their top, and a clearer shadow in our navy, so over a white page the menu clearly ends. The pop-ups keep theirs (the dark screen does it) */
+  body header.top .menu { border-bottom:1px solid var(--line-soft); box-shadow:0 16px 40px -12px rgba(0,36,91,.22), 0 2px 6px rgba(0,36,91,.06) }
+  /* 3 Dec, audit leftover 1 (pictures preview/hover-dec3/, his "Option 1"): the related-feature cards on the feature pages light up like the
+     event rows (blue edge + faint tint, no shadow) instead of lifting with their own in-between shadow, so every clickable box hovers the same */
+  body .f-rel a:hover { border-color:rgba(0,68,179,.4); box-shadow:none; background:#FBFCFF }
+
+  /* colours, one per job, from the site's own colour list (:root): dark text --ink #162033, lines --line #BCC3CF and --line-soft #E4EAF2,
+     pale grey --band #F3F5F8; the Live and Save labels as in the event lists */
+  body .jfx-foot, body .jf-help h2, body .jf-map a, body .jf-country a.on { color:#162033!important }   /* footer text (was #1F2633) */
+  body .jfx-foot { background:#F3F5F8!important; border-top-color:#E4EAF2!important }   /* footer background (was #F7F8FA) and line (#E3E7EE) */
+  body .jf-help { border-bottom-color:#E4EAF2!important }
+  body .jf-legal { border-top-color:#E4EAF2!important }
+  body .jf-btn { border-color:#BCC3CF!important }               /* footer buttons' outline (was #C9D3E3) */
+  body .jf-country a.on { border-color:#BCC3CF }
+  body .ev-row, body .ev-row.tv-row, body .tseek .jg { border-color:#E4EAF2 }   /* event rows, job title boxes (were #E3E8EF) */
+  body .tseek .jtog { border-top-color:#E4EAF2 }                 /* (was #EEF1F5) */
+  body .e-card .live, body .ev-card .live { color:#146C43; background:#E7F5EC }   /* Live in the event boxes (was #0B7A4B on #E7F6EE) */
+  body .e-card .live i, body .ev-card .live i { background:#146C43 }              /* its dot (was #12A15F) */
+  body .e-card .save, body .ev-card .save { color:#8A5C14; background:#FDF3E3 }   /* Save in the event boxes (was #8A4B00 on #FFF1DC) */
+  body .e-price .e-off, body .ev-card .ev-price .e-off, body .psave, body .ep-facts .ico, body .ct-ok, body .sm .ct-ok, body .ep-badge { color:#146C43 }   /* other greens (#0B7A4B, #0B6B42) */
+  body .ct-ok, body .sm .ct-ok, body .ep-badge { background:#E7F5EC }            /* (were #E7F6EE, #E6F4EC) */
+  /* 3 Dec, his "Option 1" (pictures preview/pale-blue-dec3/): one light blue, the feature frames' #E8F0FE, for every pale blue background:
+     icon tiles (#E5ECFD), Contact icons (#E9EFFD), Help Center topic counts (#EBF0F9), stat pills such as "Updated daily" (#EDF2FA), and the
+     backgrounds under pictures (#EEF3FB, #EEF2F8) */
+  body .bundle .tile, body .ct-ico, body .hc-chips i, body .tstats i, body .hc-pic, body .vthumb, body .wcard .wpic, body .a-photo { background:#E8F0FE }
+  body .mock .hero .lead { color:#DCE6F8 }   /* light words on blue: Home's intro the same as the closing band's (was #DCE7FF) */
+}
+</style>
+<style>/* 3 Dec 2026, one set of top menu styles + Resources icons and photos (build/menus_dec3.py) */
+@media (min-width:761px){
+  body header.top .menu .g-h, body header.top .menu .r-h, body header.top .menu h6 { font-size:20px; font-weight:600; line-height:1.3; color:var(--ink) }
+  body header.top .menu h6 { text-transform:none; letter-spacing:0; padding-bottom:12px; margin-bottom:10px; border-bottom:1px solid var(--line-soft) }
+  body header.top .menu .g-l { font-size:15px; margin-bottom:20px }
+  body header.top .menu .m-item b { font-weight:500 }
+  body .menu-features .m-item { padding-block:11px }
+  body .menu-resources .m-item.m-ico { position:relative; padding-left:48px }
+  body .menu-resources .m-item.m-ico > svg { position:absolute; left:12px; top:10px; color:var(--blue) }
+  body .menu-resources .m-item .m-pic { display:block; width:240px; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; margin-top:14px }
+  body header.top .menu-events .ev-lead p { font-size:15px; line-height:1.45; margin:0 0 18px; color:var(--ink-2) }
+}
+body header.top .menu .m-ico > svg { width:24px; height:24px }
+body header.top .menu .m-pic { max-width:100% }
+</style>
+<style>/* 4 Dec 2026, lighter navigation names, more room, an underline under the mouse (build/nav_dec4.py) */
+@media (min-width:761px){
+  body header.top .nav .nav-btn { font-weight:400; color:#2E3646 }
+  body header.top .bar-right .seek { font-weight:400; color:#2E3646 }
+  body header.top .menu .m-item b { font-weight:400; color:#2E3646 }
+  body header.top .menu .m-item:hover { background:none }
+  body header.top .menu .m-item:hover b, body header.top .menu .m-item:focus-visible b { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
+  body .menu-features .m-item { padding-block:13px }
+  body header.top .menu-events .m-item, body .menu-resources .m-item { padding-block:12px }
+  body .menu-resources .m-item.m-ico > svg { top:12px }
+  body header.top .menu .m-item span { margin-top:4px }
+}
+</style>
+<style id="mflow-css">/* 8 Dec 2026, version 204 (build/matching_page_dec8.py): the home page's matching picture at the top of this page.
+   Copied from the home page each time: every rule for .flow / .fl-* and its fl* movements, in the home page's order. */
+.flow{width:100%;max-width:610px;justify-self:end}
+.fl-panel{display:grid;grid-template-columns:minmax(0,1.6fr) 80px minmax(0,1fr);align-items:center;gap:8px;padding:40px 24px;border-radius:28px;background:linear-gradient(180deg,#F1F6FF,#E6EEFF)}
+.fl-jobs{display:grid}
+.fl-card{display:grid;gap:4px;padding:18px 18px 20px;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(0,36,91,.10)}
+.fl-title{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.fl-btn{justify-self:start;margin-top:12px;padding:8px 14px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:600}
+.fl-mid{display:grid;gap:34px;justify-items:center}
+.fl-arrow{display:grid;justify-items:center;gap:7px;width:100%;background:linear-gradient(90deg,#9FB7E6 50%,transparent 0) 0 calc(100% - 17px)/8px 1.5px repeat-x}
+.fl-lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);text-align:center;line-height:1.25}
+.fl-sq{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#D9E6FF;color:var(--blue);font-size:20px;font-weight:700;line-height:1}
+.fl-arrow.back .fl-sq{background:#D8F2E6;color:#0E7A54}
+.fl-arrow.back .fl-lab{color:#0E7A54}
+.fl-out{display:grid;gap:10px;padding:10px;border:1.5px dashed #9FB7E6;border-radius:16px}
+.fl-tile{display:grid;gap:3px;justify-items:start;padding:12px;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(0,36,91,.07)}
+.fl-tile>span:first-child{margin-bottom:5px}
+.fl-tile b{font-size:14.5px;color:var(--ink);line-height:1.25}
+.fl-tile>span:last-child{font-size:12.5px;color:var(--ink-2)}
+.fl-faces{display:flex;padding-left:8px}
+.fl-faces img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px}
+.fl-job{gap:10px;padding:18px}
+.fl-job .fl-title{font-size:18px;line-height:1.25}
+.fl-co{display:flex;align-items:center;gap:10px}
+.fl-logo{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#12808A,#0B4F6C);color:#fff;font-size:16px;font-weight:700}
+.fl-cot{display:grid;line-height:1.3}
+.fl-cot b{font-size:13.5px;color:var(--ink)}
+.fl-cot>span{font-size:12.5px;color:var(--ink-2)}
+.fl-pills{display:flex;flex-wrap:wrap;gap:5px}
+.fl-pills>span{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:#EEF3FA;color:var(--ink);font-size:11.5px;font-weight:600}
+.fl-pills svg.i{width:13px;height:13px}
+.fl-job .fl-btn{margin-top:4px}
+.fl-lg{gap:4px}
+.fl-lg>b{font-size:15px}
+.fl-lg .fl-sub{font-size:12px;color:var(--ink-2)}
+.fl-logos{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px 12px;width:100%;margin:8px 0 4px}
+.fl-logos img{display:block;height:14px;width:auto;max-width:100%}
+.fl-logos img[alt="Adzuna"]{height:19px}
+.fl-logos img[alt="Monster"]{height:13px}
+.mock .hero .fl-panel{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18)}
+.mock .hero .fl-lab{color:#CFE0FF}
+.mock .hero .fl-arrow.back .fl-lab{color:#B8F0D8}
+.mock .hero .fl-out{border-color:rgba(255,255,255,.45)}
+.mock .hero .fl-arrow{background-image:linear-gradient(90deg,rgba(255,255,255,.55) 50%,transparent 0)}
+@media (max-width:760px){
+  .flow{max-width:none;justify-self:stretch}
+  .fl-panel{grid-template-columns:1fr;gap:16px;padding:22px 18px;border-radius:22px}
+  .fl-mid{grid-auto-flow:column;justify-content:center;gap:40px}
+  .fl-arrow{width:auto;background:none}
+  .mock .hero .fl-arrow{background:none}
+  .fl-sq{transform:rotate(90deg)}
+  .fl-out{grid-template-columns:1fr}
+  .fl-logos{grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 16px}
+}
+.fl-panel{grid-template-columns:minmax(0,1.4fr) 72px minmax(0,1fr)}
+.fl-pills{gap:4px}
+.fl-pills>span{padding:4px 7px}
+.fl-faces{padding-left:8px}
+.fl-faces img{width:30px;height:30px}
+.fl-cands{gap:1px}
+.fl-tile.fl-cands>span:first-child{margin-bottom:8px}
+.fl-cands .fl-reg{font-size:12px;color:var(--ink-2)}
+.fl-cands b{font-size:14px;color:var(--ink)}
+.fl-brands{display:grid;gap:8px}
+.fl-brand{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(0,36,91,.07)}
+.fl-brand img{display:block;height:16px;width:auto}
+.fl-brand img[alt="Monster"]{height:14px}
+.fl-brand img[alt="Jobcase"]{height:17px}
+.fl-plus{font-size:12px;color:var(--ink-2);margin:2px 2px 0;line-height:1.35}
+.mock .hero .fl-plus{color:#DCE7FF}
+@media (max-width:760px){
+  .fl-panel{grid-template-columns:1fr}
+  .fl-brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fl-brand{justify-content:center;padding:0 8px}
+}
+@media (min-width:761px) and (max-width:1279px){
+  .mock .hero .flow{justify-self:start}
+}
+@media (min-width:761px) and (max-width:1279px), (min-width:1400px){
+  .flow{max-width:640px}
+  .fl-panel{padding-inline:20px;grid-template-columns:minmax(0,1.17fr) 62px minmax(0,1fr)}
+  .fl-job{padding:16px}
+  .fl-out{padding:8px}
+  .fl-tile{padding:10px}
+  .fl-cands b{font-size:13.5px}
+  .fl-lab{letter-spacing:.06em}
+}
+.mock .hero .fl-panel{background:none;border:0;padding:0;border-radius:0}
+.fl-panel{grid-template-columns:minmax(0,1.35fr) 70px minmax(0,1fr)}
+.fl-job{padding:20px}
+.fl-job .fl-title{font-size:19px}
+.fl-out{gap:8px;padding:8px}
+.fl-tile{padding:10px 12px}
+.fl-faces img{width:26px;height:26px}
+.fl-tile.fl-cands>span:first-child{margin-bottom:6px}
+.fl-cands .fl-reg{font-size:11.5px}
+.fl-cands b{font-size:13.5px}
+.fl-jb{gap:8px}
+.fl-two{display:flex;align-items:center;gap:18px;margin-top:2px}
+.fl-two img{display:block;height:15px;width:auto}
+.fl-two img[alt="Monster"]{height:13px}
+.fl-two img[alt="LinkedIn"]{height:16px}
+.fl-tile.fl-jb>.fl-jbline{font-size:11.5px;color:var(--ink-2);line-height:1.35;text-wrap:balance}
+.fl-jbline b{font-size:inherit;font-weight:700;color:var(--ink)}
+@media (min-width:761px) and (max-width:1279px), (min-width:1400px){
+  .fl-panel{padding:0;grid-template-columns:minmax(0,1.3fr) 66px minmax(0,1fr)}
+  .fl-job{padding:18px}
+  .fl-out{padding:8px}
+  .fl-tile{padding:10px 12px}
+}
+@media (max-width:760px){
+  .fl-panel{grid-template-columns:1fr}
+  .fl-out{grid-template-columns:1fr 1fr}
+  .fl-two{flex-wrap:wrap;gap:8px 14px}
+}
+@media (min-width:761px){
+  body .flow .fl-job{padding:20px 20px 22px;gap:11px}
+  body .flow .fl-job .fl-title{font-size:21px}
+  body .flow .fl-logo{width:36px;height:36px;font-size:16px}
+  body .flow .fl-cot b{font-size:15px}
+  body .flow .fl-cot>span{font-size:13.5px}
+  body .flow .fl-pills{gap:5px}
+  body .flow .fl-pills>span{font-size:12.5px;padding:5px 9px;gap:4px}
+  body .flow .fl-pills svg.i{width:13.5px;height:13.5px}
+  body .flow .fl-btn{font-size:14px;padding:9px 16px}
+  body .flow .fl-lab{font-size:12px}
+  body .flow .fl-sq{width:38px;height:38px;font-size:22px;border-radius:10px}
+  body .flow .fl-arrow{background-position:0 calc(100% - 19px)}
+  body .flow .fl-out{gap:9px;padding:9px}
+  body .flow .fl-tile{padding:12px 14px}
+  body .flow .fl-faces img{width:30px;height:30px}
+  body .flow .fl-cands .fl-reg{font-size:13px}
+  body .flow .fl-cands b{font-size:15px}
+  body .flow .fl-tile.fl-jb>.fl-jbline{font-size:13px}
+  body .flow .fl-two img{height:17px}
+  body .flow .fl-two img[alt="LinkedIn"]{height:18px}
+  body .hero .flow{max-width:690px}
+  body .flow .fl-panel{grid-template-columns:minmax(0,1.22fr) 76px minmax(0,1fr)}
+  body .flow .fl-arrow.back .fl-sq{background:#D9E6FF;color:#0044B3}
+  body .flow .fl-arrow.back .fl-lab{color:#0044B3}
+  body .mock .hero .flow .fl-arrow.back .fl-lab{color:#CFE0FF}
+}
+@media (min-width:1280px){
+  body .hero .hero-grid:has(.flow){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  body .flow .fl-arrow{position:relative}
+  body .flow .fl-arrow .fl-sq{position:relative;z-index:1}
+  body .flow .fl-arrow::after{content:"";position:absolute;left:0;bottom:14px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#0044B3;
+   box-shadow:0 0 0 4px rgba(0,68,179,.16);opacity:0;animation:fl5-go 6s linear infinite}
+  body .flow .fl-arrow.back::after{animation-name:fl5-back}
+  body .mock .hero .flow .fl-arrow::after{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 14px rgba(255,255,255,.75)}
+  @keyframes fl5-go{0%{transform:translateX(-22px);opacity:0}2%,13%{opacity:1}16%{transform:translateX(100px);opacity:0}100%{transform:translateX(100px);opacity:0}}
+  @keyframes fl5-back{0%,38%{transform:translateX(100px);opacity:0}40%,51%{opacity:1}54%{transform:translateX(-22px);opacity:0}100%{transform:translateX(-22px);opacity:0}}
+  @keyframes fl5-sq1{0%,5%{transform:scale(1)}9%{transform:scale(1.14)}13%,100%{transform:scale(1)}}
+  @keyframes fl5-sq2{0%,43%{transform:scale(1)}47%{transform:scale(1.14)}51%,100%{transform:scale(1)}}
+  body .flow .fl-arrow .fl-sq{animation:fl5-sq1 6s ease-in-out infinite}
+  body .flow .fl-arrow.back .fl-sq{animation-name:fl5-sq2}
+  @keyframes fl5-face{0%,16%{transform:translateY(0)}19%{transform:translateY(-6px)}22%,100%{transform:translateY(0)}}
+  body .flow .fl-faces img{animation:fl5-face 6s ease-in-out infinite}
+  body .flow .fl-faces img:nth-child(2){animation-delay:.12s}
+  body .flow .fl-faces img:nth-child(3){animation-delay:.24s}
+  body .flow .fl-faces img:nth-child(4){animation-delay:.36s}
+  body .flow .fl-faces img:nth-child(5){animation-delay:.48s}
+  body .flow .fl-faces img:nth-child(6){animation-delay:.6s}
+  @keyframes fl5-btn{0%,54%{box-shadow:0 0 0 0 rgba(0,68,179,0)}58%{box-shadow:0 0 0 7px rgba(0,68,179,.28)}68%,100%{box-shadow:0 0 0 14px rgba(0,68,179,0)}}
+  body .flow .fl-btn{animation:fl5-btn 6s ease-out infinite}
+}
+@media (min-width:761px){
+  html body .flow .fl-panel{grid-template-columns:minmax(0,1.22fr) 90px minmax(0,1fr)}
+  html body .flow .fl-lab{letter-spacing:.06em}
+  html body .flow .fl-arrow.back .fl-sq{background:#16A34A;color:#fff;box-shadow:0 6px 14px rgba(22,163,74,.30)}
+  html body .flow .fl-arrow.back .fl-lab{color:#15803D}
+  html body .mock .hero .flow .fl-arrow.back .fl-lab{color:#A7F3C9}
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  html body .flow .fl-arrow.back::after{background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+  html body .mock .hero .flow .fl-arrow.back::after{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.28),0 0 14px rgba(74,222,128,.8)}
+}
+.flow .fl-icons{display:none}
+@media (min-width:761px){
+  html body .flow .fl-tile.fl-jb{gap:6px}
+  html body .flow .fl-tile.fl-jb>.fl-two{display:none}
+  html body .flow .fl-icons{display:flex;align-items:center;margin:0 0 1px}
+  html body .flow .fl-ic{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DCE3EE,0 2px 6px rgba(0,36,91,.12)}
+  html body .flow .fl-ic+.fl-ic{margin-left:-5px}
+  html body .flow .fl-ic img{display:block;width:16px;height:16px;object-fit:contain}
+  html body .flow .fl-100{color:#0044B3;font-weight:700}
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  @keyframes fl8-go{0%{transform:translateX(-22px);opacity:0}1.5%,16%{opacity:1}18.5%{transform:translateX(100px);opacity:0}100%{transform:translateX(100px);opacity:0}}
+  @keyframes fl8-back{0%,48.9%{transform:translateX(100px);opacity:0}50.4%,65.5%{opacity:1}67.4%{transform:translateX(-22px);opacity:0}100%{transform:translateX(-22px);opacity:0}}
+  @keyframes fl8-sq1{0%,6%{transform:scale(1)}10%{transform:scale(1.14)}14%,100%{transform:scale(1)}}
+  @keyframes fl8-sq2{0%,54%{transform:scale(1)}58%{transform:scale(1.14)}62%,100%{transform:scale(1)}}
+  @keyframes fl8-face{0%,18.5%{transform:translateY(0)}22%{transform:translateY(-6px)}25.5%,100%{transform:translateY(0)}}
+  @keyframes fl8-drop{0%,31.5%{transform:translateY(0);opacity:1}32.6%{transform:translateY(-12px);opacity:.35}36.5%{transform:translateY(0);opacity:1}38%{transform:translateY(-3px)}39.5%,100%{transform:translateY(0);opacity:1}}
+  @keyframes fl8-pop{0%,47.8%{transform:scale(1);background-color:rgba(0,68,179,0)}51%{transform:scale(1.3);background-color:rgba(0,68,179,.14)}55.4%{transform:scale(1);background-color:rgba(0,68,179,.14)}63%,100%{transform:scale(1);background-color:rgba(0,68,179,0)}}
+  @keyframes fl8-btn{0%,67.4%{box-shadow:0 0 0 0 rgba(0,68,179,0)}71.7%{box-shadow:0 0 0 7px rgba(0,68,179,.28)}82.6%,100%{box-shadow:0 0 0 14px rgba(0,68,179,0)}}
+  html body .flow .fl-arrow::after{animation:fl8-go 4.6s linear infinite}
+  html body .flow .fl-arrow.back::after{animation-name:fl8-back}
+  html body .flow .fl-arrow .fl-sq{animation:fl8-sq1 4.6s ease-in-out infinite}
+  html body .flow .fl-arrow.back .fl-sq{animation-name:fl8-sq2}
+  html body .flow .fl-faces img{animation:fl8-face 4.6s ease-in-out infinite}
+  html body .flow .fl-faces img:nth-child(2){animation-delay:0.07s}
+  html body .flow .fl-faces img:nth-child(3){animation-delay:0.14s}
+  html body .flow .fl-faces img:nth-child(4){animation-delay:0.21s}
+  html body .flow .fl-faces img:nth-child(5){animation-delay:0.28s}
+  html body .flow .fl-faces img:nth-child(6){animation-delay:0.35s}
+  html body .flow .fl-ic{animation:fl8-drop 4.6s ease-in-out infinite}
+  html body .flow .fl-ic:nth-child(2){animation-delay:0.08s}
+  html body .flow .fl-ic:nth-child(3){animation-delay:0.16s}
+  html body .flow .fl-ic:nth-child(4){animation-delay:0.24s}
+  html body .flow .fl-ic:nth-child(5){animation-delay:0.32s}
+  html body .flow .fl-ic:nth-child(6){animation-delay:0.40s}
+  html body .flow .fl-ic:nth-child(7){animation-delay:0.48s}
+  html body .flow .fl-100{display:inline-block;padding:0 3px;margin:0 -3px;border-radius:5px;animation:fl8-pop 4.6s ease-out infinite}
+  html body .flow .fl-btn{animation:fl8-btn 4.6s ease-out infinite}
+}
+.flow .fl-b2{display:none}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  @keyframes fl9-go{0%{transform:translateX(-22px);opacity:0}1.5%,19%{opacity:1}21.25%{transform:translateX(100px);opacity:0}100%{transform:translateX(100px);opacity:0}}
+  @keyframes fl9-back{0%,52.5%{transform:translateX(100px);opacity:0}54%,72%{opacity:1}73.75%{transform:translateX(-22px);opacity:0}100%{transform:translateX(-22px);opacity:0}}
+  @keyframes fl9-sq1{0%,6.25%{transform:scale(1)}10%{transform:scale(1.14)}13.75%,100%{transform:scale(1)}}
+  @keyframes fl9-sq2{0%,59%{transform:scale(1)}63%{transform:scale(1.14)}67%,100%{transform:scale(1)}}
+  @keyframes fl9-face{0%,21.25%{transform:translateY(0)}25%{transform:translateY(-6px)}28.75%,100%{transform:translateY(0)}}
+  @keyframes fl9-drop{0%,35%{transform:translateY(0);opacity:1}36%{transform:translateY(-12px);opacity:.35}40%{transform:translateY(0);opacity:1}41.5%{transform:translateY(-3px)}43%,100%{transform:translateY(0);opacity:1}}
+  @keyframes fl9-pop{0%,50%{transform:scale(1);background-color:rgba(0,68,179,0)}53.75%{transform:scale(1.3);background-color:rgba(0,68,179,.14)}58%{transform:scale(1);background-color:rgba(0,68,179,.14)}65%,100%{transform:scale(1);background-color:rgba(0,68,179,0)}}
+  @keyframes fl9-btn{0%,73.75%{background-color:#0044B3;box-shadow:inset 0 0 0 1.5px #0044B3}75%,98.75%{background-color:#fff;box-shadow:inset 0 0 0 1.5px #0044B3}100%{background-color:#0044B3;box-shadow:inset 0 0 0 1.5px #0044B3}}
+  @keyframes fl9-b1{0%,73.75%{opacity:1}75%,98.75%{opacity:0}100%{opacity:1}}
+  @keyframes fl9-b2{0%,73.75%{opacity:0}75%,98.75%{opacity:1}100%{opacity:0}}
+  html body .flow.flow .fl-arrow::after{animation:fl9-go 4s linear infinite}
+  html body .flow.flow .fl-arrow.back::after{animation-name:fl9-back}
+  html body .flow.flow .fl-arrow .fl-sq{animation:fl9-sq1 4s ease-in-out infinite}
+  html body .flow.flow .fl-arrow.back .fl-sq{animation-name:fl9-sq2}
+  html body .flow.flow .fl-faces img{animation:fl9-face 4s ease-in-out infinite}
+  html body .flow.flow .fl-faces img:nth-child(1){animation-delay:0.00s}
+  html body .flow.flow .fl-faces img:nth-child(2){animation-delay:0.07s}
+  html body .flow.flow .fl-faces img:nth-child(3){animation-delay:0.14s}
+  html body .flow.flow .fl-faces img:nth-child(4){animation-delay:0.21s}
+  html body .flow.flow .fl-faces img:nth-child(5){animation-delay:0.28s}
+  html body .flow.flow .fl-faces img:nth-child(6){animation-delay:0.35s}
+  html body .flow.flow .fl-ic{animation:fl9-drop 4s ease-in-out infinite}
+  html body .flow.flow .fl-ic:nth-child(1){animation-delay:0.42s}
+  html body .flow.flow .fl-ic:nth-child(2){animation-delay:0.35s}
+  html body .flow.flow .fl-ic:nth-child(3){animation-delay:0.28s}
+  html body .flow.flow .fl-ic:nth-child(4){animation-delay:0.21s}
+  html body .flow.flow .fl-ic:nth-child(5){animation-delay:0.14s}
+  html body .flow.flow .fl-ic:nth-child(6){animation-delay:0.07s}
+  html body .flow.flow .fl-ic:nth-child(7){animation-delay:0.00s}
+  html body .flow.flow .fl-100{animation:fl9-pop 4s ease-out infinite}
+  html body .flow.flow .fl-btn{display:grid;text-align:center;animation:fl9-btn 4s step-end infinite}
+  html body .flow.flow .fl-btn>span{grid-area:1/1}
+  html body .flow.flow .fl-btn>.fl-b1{color:#fff;animation:fl9-b1 4s step-end infinite}
+  html body .flow.flow .fl-btn>.fl-b2{display:block;color:#0044B3;opacity:0;animation:fl9-b2 4s step-end infinite}
+}
+.flow .fl-act{display:contents}
+.flow .fl-sched{display:none}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  @keyframes fl10-pop{0%,74.5%{scale:1}77%{scale:1.13}81%,100%{scale:1}}
+  @keyframes fl10-ring{0%,74.9%{outline-color:rgba(22,163,74,0);outline-offset:0}75.2%{outline-color:rgba(22,163,74,.75);outline-offset:0}86%,100%{outline-color:rgba(22,163,74,0);outline-offset:11px}}
+  @keyframes fl10-c1{0%,18.75%{opacity:0;transform:scale(.3)}20.5%{opacity:1;transform:scale(1.2)}22.5%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+  @keyframes fl10-c2{0%,43.75%{opacity:0;transform:scale(.3)}45.5%{opacity:1;transform:scale(1.2)}47.5%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+  @keyframes fl10-c3{0%,68.75%{opacity:0;transform:scale(.3)}70.5%{opacity:1;transform:scale(1.2)}72.5%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+  @keyframes fl10-c4{0%,93.75%{opacity:0;transform:scale(.3)}95.5%{opacity:1;transform:scale(1.2)}97%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+  html body .flow.flow .fl-act{display:flex;align-items:center;gap:10px;justify-self:start;margin-top:4px}
+  html body .flow.flow .fl-act>.fl-btn{flex:none;margin-top:0;outline:3px solid transparent;animation:fl9-btn 4s step-end infinite,fl10-pop 4s ease-out infinite,fl10-ring 4s ease-out infinite}
+  html body .flow.flow .fl-sched{display:flex;align-items:center}
+  html body .flow.flow .fl-sched>img{flex:none;display:block;width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,36,91,.18);opacity:0}
+  html body .flow.flow .fl-sched>img+img{margin-left:-7px}
+  html body .flow.flow .fl-sched>img:nth-child(1){animation:fl10-c1 16s ease-out infinite}
+  html body .flow.flow .fl-sched>img:nth-child(2){animation:fl10-c2 16s ease-out infinite}
+  html body .flow.flow .fl-sched>img:nth-child(3){animation:fl10-c3 16s ease-out infinite}
+  html body .flow.flow .fl-sched>img:nth-child(4){animation:fl10-c4 16s ease-out infinite}
+}
+@media (min-width:1280px) and (max-width:1339px) and (prefers-reduced-motion:no-preference){
+  html body .flow.flow .fl-sched>img{width:24px;height:24px}
+  html body .flow.flow .fl-sched>img+img{margin-left:-8px}
+}
+.fl-ev,.fl-line{display:none}
+@media (min-width:761px){
+  html body .mock .hero .flow.flow .fl-panel{grid-template-columns:minmax(0,1.12fr) 84px minmax(0,1fr)}
+  html body .mock .hero .flow.flow .fl-ev{display:flex;align-items:center;gap:12px;margin:-20px -20px 4px;padding:14px 20px;border-bottom:1px solid #E6EBF3}
+  html body .mock .hero .flow.flow .fl-evdate{flex:none;display:grid;place-content:center;justify-items:center;width:54px;height:50px;border-radius:10px;background:#EAF1FF;color:#0044B3;line-height:1.1}
+  html body .mock .hero .flow.flow .fl-evdate small{font-size:11.5px;font-weight:600}
+  html body .mock .hero .flow.flow .fl-evdate b{font-size:20px;font-weight:700}
+  html body .mock .hero .flow.flow .fl-evtext{display:grid;gap:2px;line-height:1.25}
+  html body .mock .hero .flow.flow .fl-evtext b{font-size:15.5px;font-weight:700;color:var(--ink)}
+  html body .mock .hero .flow.flow .fl-evtext span{font-size:13.5px;color:var(--ink-2)}
+  html body .mock .hero .flow.flow .fl-cot>span{display:none}
+  html body .mock .hero .flow.flow .fl-out{border:0;padding:0;gap:12px}
+  html body .mock .hero .flow.flow .fl-tile{padding:18px;border-radius:14px}
+  html body .mock .hero .flow.flow .fl-faces img{width:36px;height:36px}
+  html body .mock .hero .flow.flow .fl-tile.fl-cands>span:first-child{margin-bottom:9px}
+  html body .mock .hero .flow.flow .fl-cands .fl-reg{font-size:14px}
+  html body .mock .hero .flow.flow .fl-cands b{font-size:16.5px}
+  html body .mock .hero .flow.flow .fl-ic{width:36px;height:36px}
+  html body .mock .hero .flow.flow .fl-ic img{width:19px;height:19px}
+  html body .mock .hero .flow.flow .fl-tile.fl-jb{gap:9px}
+  html body .mock .hero .flow.flow .fl-tile.fl-jb>.fl-jbline{font-size:14.5px}
+  html body .mock .hero .flow.flow .fl-arrow{background:none;gap:6px}
+  html body .mock .hero .flow.flow .fl-arrow .fl-sq{display:none}
+  html body .mock .hero .flow.flow .fl-arrow .fl-lab,html body .mock .hero .flow.flow .fl-arrow.back .fl-lab{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:#DCE7FF}
+  html body .mock .hero .flow.flow .fl-line{display:block;width:84px;height:16px;overflow:visible}
+  html body .mock .hero .flow.flow .fl-arrow::after{bottom:3px}
+}
+@media (min-width:1280px) and (max-width:1439px){
+  html body .mock .hero .flow.flow .fl-panel{grid-template-columns:minmax(0,1.2fr) 84px minmax(0,1fr)}
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  html body .mock .hero .flow.flow .fl-line .fl-dot{display:none}
+  html body .mock .hero .flow.flow .fl-arrow.back::after{background:#16A34A;box-shadow:0 0 0 2px #fff,0 0 12px rgba(74,222,128,.7)}
+}
+/* its blue box: the home top's blue (.mock .hero, #0044B3), rounded like this page's other pictures */
+.f-flow .hero{padding:44px 24px;border-radius:28px;color:#fff;min-height:0;display:block}
+.f-flow .hero .flow{margin:0 auto}
+/* a wider picture column, so the cards are the home page's size (In-person, Video and Phone on one line) and the title stays on two lines */
+@media (min-width:1360px){.f-hero:has(.f-flow){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+/* narrower screens: the picture goes under the words, as on the home page (side by side, its cards would not fit below about 1360 wide) */
+@media (max-width:1359px){.f-hero:has(.f-flow){grid-template-columns:1fr;gap:40px}.f-hero .f-flow{justify-self:start;width:100%;max-width:738px}}
+@media (max-width:760px){.f-flow .hero{padding:24px 16px;border-radius:22px}}
+</style><style>/* 9 Dec 2026, menu titles on a light blue band with a thin blue line on top and a small blue icon (build/menu_titles_dec9.py) */
+@media (min-width:761px){
+  body header.top .menu .menu-in{grid-template-rows:auto 1fr;row-gap:0}
+  body header.top .menu .menu-in>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-content:start;min-width:0}
+  body header.top .menu .m-head{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:15px 16px 13px;border:0;border-radius:12px;
+    background:#EAF1FD;box-shadow:inset 0 3px 0 var(--blue);color:var(--navy);font-size:20px;font-weight:600;line-height:1.3;text-transform:none;letter-spacing:0}
+  body header.top .menu .m-tile{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--blue);color:#fff}
+  body header.top .menu .m-tile svg{width:20px;height:20px}
+  body header.top .menu .f3 .g-l{border-bottom:0;padding-bottom:0;margin:0 0 8px}
+}
+</style>
+<style>/* 9 Dec 2026, version 210: the menu title bands square like VidCruiter's, the blue line straight across the top (build/menu_square_dec9.py) */
+@media (min-width:761px){
+  html body header.top .menu .m-head{border-radius:0;box-shadow:none;border-top:3px solid var(--blue);padding-top:12px}
+}
+</style>
+<style>/* 9 Dec 2026, version 211: each menu section in its own colour like VidCruiter's (1st blue, 2nd green, 3rd purple), the title bands touching with no gap (build/menu_colours_dec9.py) */
+@media (min-width:761px){
+  html body header.top .menu .menu-in{--mg:40px}
+  html body header.top .menu.menu-features .menu-in,html body header.top .menu.menu-resources .menu-in{--mg:48px}
+  html body header.top .menu .menu-in>div{--mc:#0044B3;--mt:#EAF1FD;--mh:#00245B}
+  html body header.top .menu .menu-in>div:nth-child(2){--mc:#15803D;--mt:#E6F4EA;--mh:#14532D}
+  html body header.top .menu .menu-in>div:nth-child(3){--mc:#6D28D9;--mt:#F0EBFC;--mh:#4C1D95}
+  html body header.top .menu .menu-in>div>.m-head{background:var(--mt);border-top-color:var(--mc);color:var(--mh)}
+  html body header.top .menu .menu-in .m-tile{background:var(--mc)}
+  html body header.top .menu .menu-in>div:not(:last-child)>.m-head{margin-right:calc(-1 * var(--mg))}
+}
+</style>
+<style id="mhow-css">
+/* 9 Dec 2026, version 212: how it works and where we match on the AI candidate matching page (build/match_how_dec9.py) */
+/* part two: the job boards card, copied from this country's Job distribution page */
+.jd-shot{padding:34px}
+.jd-card{width:100%;max-width:560px;background:#fff;border-radius:12px;padding:26px 26px 22px;box-shadow:0 34px 70px -44px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.08)}
+.jd-job{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+.jd-logo{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:20px}
+.jd-job b{display:block;font-size:18px;line-height:1.3;color:var(--ink)}
+.jd-job span span{display:block;font-size:15px;color:var(--ink-2);margin-top:2px}
+.jd-boards{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jd-boards li{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--line-soft);border-radius:12px;font-size:16px;font-weight:600;color:var(--ink)}
+.jd-boards.wide-more .jd-more{grid-column:1/-1}
+.jd-ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DCE3EE,0 2px 6px rgba(0,36,91,.12)}
+.jd-ic img{display:block;width:18px;height:18px;object-fit:contain}
+.jd-boards .jd-more{gap:6px;background:#E8F0FE;border-color:transparent;color:var(--ink-2);font-weight:500}
+.jd-more b{color:var(--blue);font-size:18px;font-weight:700;margin-right:2px}
+@media (max-width:640px){
+  .jd-shot{padding:16px}
+  .jd-card{padding:18px}
+  .jd-boards{grid-template-columns:1fr}
+}
+/* ...with Northwind's round logo, as in the top picture */
+.jd-logo{border-radius:50%;background:linear-gradient(135deg,#12808A,#0B4F6C)}
+/* the link under part two */
+.f-text .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.f-text .f-more:hover{color:var(--blue-press)}
+/* the top picture on computers, how it works: where candidates come from, into the job's interview requests */
+.f-match{border-radius:24px;background:linear-gradient(160deg,#E8F0FE 0%,#D6E4FB 100%);padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:48px;align-items:center;min-width:0}
+.fm-src{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.fm-tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:14px 14px 13px;background:#fff;border-radius:12px;box-shadow:0 18px 40px -30px rgba(0,36,91,.45),0 0 0 1px rgba(0,36,91,.08)}
+.fm-tile b{font-size:14.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+.fm-faces{display:flex}
+.fm-faces img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff;margin-left:-7px}
+.fm-faces img:first-child{margin-left:0}
+.fm-logos{display:flex;gap:6px}
+.fm-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DCE3EE,0 2px 6px rgba(0,36,91,.12)}
+.fm-ic img{display:block;width:16px;height:16px;object-fit:contain}
+.fm-ai{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:#EAF1FD;color:var(--blue);font-size:12px;font-weight:600}
+.fm-ai svg{width:13px;height:13px}
+.fm-arr{position:absolute;left:calc(100% + 6px);top:calc(50% - 6px);width:36px;height:12px;color:var(--blue);opacity:.75}
+.fm-card{min-width:0;background:#fff;border-radius:12px;box-shadow:0 34px 70px -44px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.08);padding:18px 20px 8px;color:var(--ink);font-size:14px;line-height:1.35}
+.fm-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.fm-logo{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#12808A,#0B4F6C);color:#fff;font-size:16px;font-weight:700}
+.fm-job{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fm-job b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.fm-job span{font-size:13px;color:var(--ink-2)}
+.fm-lab{font-size:13px;font-weight:700;margin:14px 0 2px}
+.fm-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line-soft)}
+.fm-lab+.fm-row{border-top:0}
+.fm-row img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover}
+.fm-who{flex:1;min-width:0;display:flex;flex-direction:column}
+.fm-who b{font-size:14.5px;font-weight:600;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-who span{font-size:12.5px;color:var(--ink-2)}
+.fm-time{flex:none;display:inline-flex;align-items:center;gap:6px;width:88px;font-size:14px;font-weight:600}
+.fm-time svg{width:15px;height:15px;color:var(--ink-2)}
+.fm-btn{flex:none;padding:7px 16px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+/* computers: the words and the picture side by side from 1360 px (the picture a little wider), the picture under the words below that,
+   as before; phones: the home page's moving picture, unchanged */
+@media (min-width:761px){body .f-hero .f-flow{display:none}}
+@media (min-width:1360px){body .f-hero:has(.f-match){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+@media (min-width:761px) and (max-width:1359px){body .f-hero:has(.f-match){grid-template-columns:1fr;gap:40px}body .f-hero .f-match{justify-self:start;width:100%;max-width:738px}}
+@media (max-width:760px){.f-match{display:none}}
+</style>
+<style>/* 9 Dec 2026, version 213: in the Features menu each group's grey line sits inside its coloured bar, under the title, so everything under the bars is a link (build/menu_lines_dec9.py) */
+@media (min-width:761px){
+  html body header.top .menu .m-head .m-ht{display:flex;flex-direction:column;gap:2px;min-width:0}
+  html body header.top .menu .m-head .g-l{display:block;margin:0;padding:0;border:0;font-size:15px;font-weight:400;line-height:1.4;color:var(--ink-2)}
+}
+</style>
+<style>/* 12 Dec 2026, version 220, the menu behind the menu button: the computer menus' coloured bands, and "View all upcoming hiring events" as a blue link (build/phone_menu_dec12.py) */
+.pmenu .pm-list .pm-band{display:flex;align-items:center;gap:12px;margin:14px calc(-1 * var(--gut-r)) 6px calc(-1 * var(--gut));
+  padding:11px var(--gut-r) 11px var(--gut);background:var(--pt);border-top:3px solid var(--pc);color:var(--ph);
+  font-size:16px;font-weight:600;line-height:1.3;letter-spacing:0;text-transform:none}
+.pmenu .pm-list .pm-band:first-child{margin-top:2px}
+.pmenu .pm-list a.pm-all{color:var(--blue);font-weight:600}
+.pmenu .pm-c1{--pc:#0044B3;--pt:#EAF1FD;--ph:#00245B}
+.pmenu .pm-c2{--pc:#15803D;--pt:#E6F4EA;--ph:#14532D}
+.pmenu .pm-c3{--pc:#6D28D9;--pt:#F0EBFC;--ph:#4C1D95}
+.pmenu .pm-tile{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--pc);color:#fff}
+.pmenu .pm-tile svg{width:18px;height:18px}
+.pmenu .pm-bt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pmenu .pm-bl{font-size:14px;font-weight:400;line-height:1.4;color:var(--ink-2);text-wrap:balance}
+.pmenu .pm-list .pm-lead{margin:2px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2);text-wrap:balance}
+</style>
+<style id="events-menu-six">
+/* 14 Dec 2026, version 255 (build/events_menu_six_dec14.py): the Hiring events menu is one group of six choices, "All upcoming hiring events" first, no button inside */
+html body header.top .menu.ev6 .menu-in{grid-template-columns:minmax(0,1fr)}
+html body header.top .menu.ev6 .m-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+html body header.top .menu.ev6 .m-item.ev-all b{color:var(--blue);font-weight:600}
+</style>
+<style id="match-dec14">
+/* 14 Dec 2026, version 262: the AI candidate matching page after the feature pages review (build/match_page_dec14.py) */
+/* each app picture opens full size */
+.f-shot .f-zoom{display:block;cursor:zoom-in}
+/* phones: the computer's top picture, stacked; the home page's moving picture is not shown on this page any more */
+body .f-hero .f-flow{display:none}
+@media (max-width:760px){
+  .f-match{display:grid;grid-template-columns:1fr;row-gap:34px;padding:14px;border-radius:20px}
+  .fm-src{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:10px}
+  .fm-tile{padding:12px 10px 11px}
+  .fm-tile b{font-size:13.5px}
+  .fm-faces img{width:26px;height:26px}
+  .fm-ic{width:26px;height:26px}
+  .fm-logos{gap:4px}
+  .fm-arr{left:calc(50% - 18px);top:calc(100% + 11px);transform:rotate(90deg)}
+  .fm-card{padding:14px 14px 6px}
+  .fm-job b{font-size:16px}
+  .fm-row{gap:9px}
+  .fm-time{width:auto;font-size:13.5px}
+  .fm-time svg{display:none}
+  .fm-btn{padding:7px 11px}
+}
+</style><!-- 15 Dec 2026, version 263: recruiting words (build/feature_words_dec15.py) --><style>
+.fpage .x-sec{padding-block:104px 0}
+.x-h{font-size:40px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.x-t h3{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.012em;margin:0;text-wrap:balance}
+.x-t p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.x-t .f-more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.x-shot{display:block;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -48px rgba(0,36,91,.55),0 0 0 1px rgba(0,36,91,.1)}
+.x-shot img{display:block;width:100%;height:auto}
+.crumbs{position:relative;z-index:2}
+@media (max-width:1020px){.x-h{font-size:30px}.x-t h3{font-size:23px}.x-t p{font-size:17px}.fpage .x-sec{padding-block:72px 0}}
+
+.m-top{background:radial-gradient(1100px 700px at 78% 42%,#0B4CC0 0%,#003A9B 38%,#00245B 100%);color:#fff;overflow:hidden}
+.m-top .crumbs,.m-top .crumbs a,.m-top .crumbs li{color:#C9D8F5!important}
+.m-top .crumbs li[aria-current]{color:#fff!important}
+.m-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:40px;align-items:center;min-height:580px;padding-bottom:24px}
+.m-in .label{display:block;font-size:20px;line-height:1.2;color:#A9C6FF;margin-bottom:14px}
+.m-in h1{line-height:1.07;margin:0;text-wrap:balance}
+.fpage .m-top .m-in h1 .grad{background:none!important;color:#A9C6FF!important;-webkit-text-fill-color:#A9C6FF!important}
+.m-in .lead{margin-top:20px;font-size:20px;line-height:1.5;color:#DCE6F8;max-width:34ch}
+.m-in .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.m-in .btn{background:#fff;color:var(--navy);box-shadow:none}
+.m-in .btn:hover{background:#E8EEF9}
+.m-in .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.m-in .btn-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.orb{position:relative;width:100%;max-width:640px;aspect-ratio:640/540;justify-self:end}
+.orb svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.orb-job{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:43%;background:#fff;color:var(--ink);border-radius:20px;padding:22px 20px 20px;box-shadow:0 40px 80px -30px rgba(0,10,40,.75);text-align:center}
+.orb-job .lg{display:grid;place-items:center;margin:0 auto 10px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#12808A,#0B4F6C);color:#fff;font-size:19px;font-weight:700}
+.orb-job b{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.orb-job span{display:block;font-size:14.5px;line-height:1.4;color:var(--ink-2);margin-top:3px}
+.orb-job .ai{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 13px 6px 10px;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
+.orb-job .ai svg{width:15px;height:15px}
+.who{position:absolute;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 20px 40px -18px rgba(0,10,40,.7);transform:translate(-50%,-50%);white-space:nowrap;width:max-content}
+.who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:15.5px;line-height:1.25;font-weight:600}
+.who span span{display:block;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:44px;position:relative}
+.step{display:flex;flex-direction:column;min-width:0}
+.step .num{position:relative;display:flex;align-items:center;margin-bottom:24px}
+.step .num i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font:600 19px/1 var(--f)}
+.step .num::after{content:"";height:2px;background:#B9CBEA;position:absolute;left:58px;right:-32px;top:22px}
+.step:last-child .num::after{display:none}
+.pic{height:378px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 34px 70px -46px rgba(0,36,91,.55),0 0 0 1px rgba(0,36,91,.12);margin-bottom:26px;padding:22px}
+.pic-r{display:block;padding:0}
+.pic-r img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.pic .jd-job{padding-bottom:14px}.pic .jd-boards{margin-top:14px;gap:8px}.pic .jd-boards li{min-height:54px;font-size:14.5px;padding:6px 10px;gap:9px}
+.pic .jd-ic{width:30px;height:30px}.pic .jd-ic img{width:16px;height:16px}
+.pic .jd-boards .jd-more{background:var(--blue);color:#fff;font-size:13.5px;white-space:nowrap;gap:4px;justify-content:center;padding:6px}.pic .jd-more b{color:#fff;font-size:14.5px}
+.req h4{font-size:17px;font-weight:700;margin:0 0 4px}
+.req .fm-row{padding:17px 0}.req .fm-row img{width:38px;height:38px}.req .fm-who b{font-size:15px}.req .fm-time{width:auto;font-size:14px}.req .fm-btn{padding:8px 14px}
+.step .x-t h3{font-size:22px}.step .x-t p{font-size:17px}
+.late{background:#F3F5F8;margin-top:104px;overflow:hidden}
+.late-in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:72px;align-items:center;padding-block:80px 0}
+.late .x-t{padding-bottom:80px}
+.late .x-t h3{font-size:34px;line-height:1.18;font-weight:500;letter-spacing:-.02em}
+.late .x-shot{border-radius:16px 16px 0 0;align-self:end;max-height:520px}
+@media (max-width:1180px) and (min-width:1021px){.steps{gap:28px}.pic{padding:16px}.who b{font-size:14px}.req .fm-time svg{display:none}.req .fm-row{gap:9px}}
+@media (min-width:561px) and (max-width:1020px){.step .pic{width:100%;max-width:480px}}
+@media (max-width:1020px){
+ .m-in{grid-template-columns:minmax(0,1fr);gap:28px;min-height:0;padding-bottom:44px}.m-in .lead{font-size:17px;max-width:none}.orb{justify-self:center;max-width:560px}
+ .steps{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:32px}.step .num::after{right:0}.step .num{margin-bottom:18px}
+ .pic{height:auto;min-height:0;margin-bottom:20px}.pic-r{height:auto}.pic-r img{height:auto}
+ .late{margin-top:72px}.late-in{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:56px}.late .x-t{padding-bottom:0}.late .x-t h3{font-size:28px}}
+@media (max-width:560px){.m-in .btns .btn{width:100%}
+ .orb{aspect-ratio:342/400}.orb-job{width:60%;padding:16px 12px 14px}.orb-job b{font-size:17px}.orb-job span{font-size:13px}.orb-job .ai{font-size:13px;margin-top:10px}.orb-job .lg{width:38px;height:38px;font-size:16px;margin-bottom:8px}
+ .who{padding:5px 12px 5px 5px;gap:7px}.who img{width:34px;height:34px}.who b{font-size:13.5px}.who span span{font-size:12px}
+ .pic{padding:16px}.pic-r{padding:0}.pic .jd-boards{grid-template-columns:1fr 1fr}.pic .jd-boards li{font-size:13.5px;padding:6px 8px;gap:7px}
+ .req .fm-row{gap:8px}.req .fm-btn{padding:8px 9px}.req .fm-row img{width:34px;height:34px}.req .fm-who b{font-size:14px}.req .fm-time{font-size:13px}
+ .late .x-shot img{width:200%;max-width:none}}
+
+.reg .rg-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.reg h4{font-size:17px;font-weight:700;margin:0}.reg .rg-e{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.rg-r{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line-soft)}.rg-h+.rg-r{border-top:0}
+.rg-r img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+.rg-n{flex:1;min-width:0}.rg-n b{display:block;font-size:15px;font-weight:600}.rg-n span{display:block;font-size:13.5px;color:var(--ink-2)}
+.rg-m{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 8px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:600}.rg-m svg{width:13px;height:13px}
+.late-in{grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:64px;padding-block:96px 0}.late .x-t{padding-bottom:96px}.late .x-shot{max-height:none;aspect-ratio:1600/1204}
+@media (min-width:1021px){.orb-job{z-index:2}}
+@media (prefers-reduced-motion:no-preference){
+ .who{animation:who-in .6s cubic-bezier(.2,.8,.3,1) both,who-drift 7s ease-in-out infinite alternate}
+ .who:nth-of-type(2){animation-delay:.35s,1s}.who:nth-of-type(3){animation-delay:.7s,1.4s}.who:nth-of-type(4){animation-delay:1.05s,1.8s}.who:nth-of-type(5){animation-delay:1.4s,2.2s}
+ .orb .lines path{animation:dash 2.4s linear infinite}
+ @keyframes who-in{from{opacity:0;scale:.86}to{opacity:1;scale:1}}@keyframes who-drift{from{translate:0 0}to{translate:0 -9px}}@keyframes dash{to{stroke-dashoffset:-20}}}
+@media (max-width:1180px) and (min-width:1021px){.rg-r{gap:9px}.rg-r img{width:36px;height:36px}.rg-n b{font-size:14px}.rg-n span{font-size:12.5px}}
+@media (max-width:1020px){.late-in{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:56px}.late .x-t{padding-bottom:0}}
+
+@media (min-width:561px){.pic .jd-boards.wide-more li{min-height:116px;justify-content:center}}
+
+@media (max-width:560px){main h1 .grad{display:inline!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+
+@media (max-width:560px){main h1:not(.mock .hero h1){text-wrap:balance!important}}
+
+.steps{gap:36px}.step .x-t{padding-bottom:26px}.step .pic{margin-top:auto;margin-bottom:0}.step .num{margin-bottom:20px}
+.step .x-t h3{font-size:20px}
+.late-in{padding-block:72px}.late .x-t{padding-bottom:0}.late .x-shot{align-self:center;border-radius:16px;aspect-ratio:1600/718}
+@media (max-width:1180px) and (min-width:1021px){.steps{gap:28px}}
+@media (max-width:1020px){.steps{gap:56px}.step .x-t h3{font-size:22px}.step .x-t{padding-bottom:20px}.late-in{padding-block:56px}}
+@media (max-width:560px){.late .x-shot{aspect-ratio:800/718}}
+
+.ap-ph{display:none}.ap-ph h4{font-size:17px;font-weight:700;margin:0 0 6px}.ap-ph .rg-n b{color:var(--blue)}.ap-b{flex:none;padding:9px 12px;border:1.5px solid var(--blue);border-radius:10px;color:var(--blue);font-size:13.5px;font-weight:600;white-space:nowrap}
+.step .rg-n span span{display:inline}
+@media (max-width:560px){.late .x-shot{display:none}.ap-ph{display:block;margin:0}.rg-j{display:none!important}}
+
+.sw{background:none}.sw svg{width:17px;height:17px;flex:none}.sw h5{font-size:13.5px;font-weight:600;margin:0}
+.sw-c{display:flex;align-items:center;gap:20px;background:#fff;border-radius:14px;padding:13px 22px;margin-bottom:14px;box-shadow:0 0 0 1px rgba(0,36,91,.1)}.sw-c .rg-n b{font-size:16px}.sw-d{flex:none;font-size:14.5px;color:var(--ink-2);margin-right:10px}
+.sw-w{background:#fff;border-radius:18px;box-shadow:0 34px 70px -34px rgba(0,20,60,.42),0 0 0 1px rgba(0,36,91,.1);overflow:hidden}
+.sw-h{display:flex;align-items:center;gap:10px;padding:13px 22px;border-bottom:1px solid var(--line-soft);font-size:16px}.sw-h b{flex:1;font-weight:600}.sw-h svg{color:var(--ink-2)}
+.sw-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.sw-b>div{padding:18px 22px 20px}.sw-1{display:flex;flex-direction:column;border-right:1px solid var(--line-soft)}
+.sw-p{display:flex;gap:8px;margin:9px 0 18px}.sw-p span,.sw-e span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;box-shadow:inset 0 0 0 1px #C9D2E0;font-size:14px;font-weight:600;white-space:nowrap}.sw .sw-p .on,.sw .sw-e .on{background:var(--blue);color:#fff;box-shadow:none}
+.sw-m{flex:1;margin:9px 0 0;padding:11px 13px;min-height:78px;border-radius:10px;box-shadow:inset 0 0 0 1px #C9D2E0;font-size:14.5px;line-height:1.5}
+.sw-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sw-f+.sw-f{margin-top:10px}
+.sw-f span{display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 13px;border-radius:10px;box-shadow:inset 0 0 0 1px #C9D2E0;font-size:14.5px}.sw-f svg{width:16px;height:16px;color:var(--ink-2)}
+.sw-e{display:flex;justify-content:flex-end;gap:9px;padding:12px 22px;border-top:1px solid var(--line-soft)}.sw-e span{padding:9px 20px}
+.late{margin-top:72px}.late-in{padding-block:60px}
+@media (min-width:1021px){
+ .fpage .x-sec{padding-top:56px}.steps{gap:32px;margin-top:28px}
+ .step{position:relative}.step .num{position:absolute;left:0;top:0;margin:0}.step .num::after{display:none}.step .num i{width:32px;height:32px;font-size:15px}
+ .step .x-t{padding-bottom:20px}.step .x-t h3{font-size:18px;line-height:1.3;padding:4px 0 0 42px;letter-spacing:-.015em}.step .x-t p{font-size:16px;line-height:1.5;margin-top:10px}.step .x-t .f-more{margin-top:8px;font-size:16px}
+ .pic{height:242px;padding:16px 20px}.rg-r{padding:7px 0}.reg .rg-h{margin-bottom:2px}
+ .req .fm-row{padding:9px 0}.pic .jd-job{padding-bottom:10px}.pic .jd-boards{margin-top:10px;gap:7px}.pic .jd-boards li{min-height:42px;padding:4px 10px}.pic .jd-boards.wide-more li{min-height:66px}}
+
+@media (min-width:1021px){.late-in{padding-block:48px}.step .rg-r img{width:38px;height:38px}.step .rg-r{padding:8px 0 7px}.reg .rg-n span{line-height:1.35}.reg .rg-n b{line-height:1.3}.reg .rg-e{margin-top:1px}.reg .rg-h{margin-bottom:0}}
+
+@media (min-width:1021px) and (max-width:1300px){.pic .jd-boards li{font-size:13px;gap:6px;padding:4px 8px;white-space:nowrap}.pic .jd-boards .jd-more{font-size:12.5px}.pic .jd-ic{width:26px;height:26px}}
+@media (max-width:1020px){.step{position:relative}.step .num{position:absolute;left:0;top:0;margin:0}.step .num::after{display:none}.step .num i{width:34px;height:34px;font-size:16px}.step .x-t h3{padding:3px 0 0 46px}}
+
+.step .num i{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.rg-m{background:none;color:var(--ink);padding:0;font-size:14px;gap:6px}.rg-m svg{width:16px;height:16px;color:var(--blue)}
+.pic .jd-boards .jd-more{background:#fff;color:var(--ink)}.pic .jd-more b{color:var(--ink)}
+.req .fm-who b{color:var(--ink)}.req .fm-time{margin-left:auto}
+.rq-b{display:flex;gap:8px;padding:0 0 10px 50px}.rq-b span{flex:1;text-align:center;padding:7px 10px;border-radius:9px;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px #C9D2E0;color:var(--ink)}.rq-b .on{background:var(--blue);color:#fff;box-shadow:none}
+@media (min-width:1021px){.req h4{margin-bottom:2px}.req .fm-row{padding:6px 0}.rq-b{padding-bottom:9px}}
+@media (max-width:1180px) and (min-width:1021px){.sw-c,.sw-h,.sw-e{padding-left:18px;padding-right:18px}.sw-b>div{padding-left:18px;padding-right:18px}.sw-p{gap:6px}.sw-p span{padding:8px 9px;font-size:13.5px;gap:5px}}
+@media (max-width:1020px){.sw{max-width:780px}}
+@media (max-width:700px){.sw-c{flex-wrap:wrap;gap:4px 12px;padding:14px 16px}.sw-c .rg-n{flex:1}.sw-d{order:3;width:100%;margin:0;font-size:14px}.sw-b{grid-template-columns:minmax(0,1fr)}.sw-b>div,.sw-h,.sw-e{padding-left:16px;padding-right:16px}.sw-1{border-right:0;padding-bottom:0!important}}
+@media (max-width:400px){.sw-p{gap:6px}.sw-p span{padding:8px 10px;font-size:13.5px;gap:5px}}
+
+.pic .jd-boards .jd-more{border:0;box-shadow:inset 0 0 0 1px var(--line-soft)}.sw-m{text-wrap:pretty}
+@media (min-width:1021px){.step .pic{height:250px}.step .req{padding-top:14px;padding-bottom:10px}.req .fm-row img{width:34px;height:34px}.req .fm-who{line-height:1.3}.req .fm-who b,.req .fm-who span{line-height:1.3;margin:0}.rq-b{padding:0 0 8px 46px}.rq-b span{padding:6px 10px}.fpage .x-sec{padding-top:52px}.steps{margin-top:24px}}
+</style>
+<style id="footer-dec16">
+/* 16 Dec 2026: the footer's titles are bold and dark, the support strip is for employers (build/footer_dec16.py) */
+body .jfx-foot .jf-map h3{font-size:16px;font-weight:700;color:#162033!important;letter-spacing:-.005em;margin-bottom:14px}
+body .jfx-foot .jf-help h2{font-size:24px;letter-spacing:-.01em}
+@media (max-width:560px){body .jfx-foot .jf-help h2{font-size:21px;text-wrap:balance}body .jfx-foot .jf-map h3{font-size:15px;letter-spacing:-.015em;text-wrap:balance}body .jfx-foot .jf-map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body .jfx-foot .jf-country{flex-wrap:nowrap}}
+</style>
+<style id="events-menu-icons">
+/* 17 Dec 2026, version 274 (build/events_menu_icons_dec17.py): one small blue icon beside each choice in the Hiring events menu, the same look as Find support in Resources */
+html body header.top .menu.ev6 .m-grid{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+html body header.top .menu.ev6 .m-item.m-ico{position:relative;padding-left:48px}
+html body header.top .menu.ev6 .m-item.m-ico>svg{position:absolute;left:12px;top:12px;width:24px;height:24px;color:var(--blue)}
+.pmenu .pm-list a.pm-i{display:flex;align-items:center;gap:16px}
+.pmenu .pm-list a.pm-i>svg{flex:none;width:24px;height:24px;margin-left:4px;color:var(--blue)}
+</style>
+<style>/* 18 Dec 2026, even spacing between sections: 112 on computers and tablets, 72 on phones (build/even_spacing_dec18.py) */
+@media (min-width:761px) and (max-width:1020px){
+ html body main > :nth-child(2){padding-top:112px!important}
+ html body main > :nth-child(3){margin-top:112px!important}
+}
+@media (min-width:1021px){
+ html body main > :nth-child(2){padding-top:112px!important}
+ html body main > :nth-child(3){margin-top:112px!important}
+}
+</style>
+<style id="scrolled-topbar-dec19">
+/* 19 Dec 2026, version 289: once scrolled, the top bar shows only the logo, Sign in and Register for an event (build/scrolled_topbar_dec19.py) */
+@media (min-width:761px){html body header.top.is-scrolled .nav,html body header.top.is-scrolled .bar-right .seek,html body header.top.is-scrolled .bar-right .burger[aria-expanded="false"]{display:none!important}html body header.top.is-scrolled .bar-right{margin-left:auto!important}}
+</style>
+<style id="demo-section-dec19">
+/* 19 Dec 2026, version 290: the "See JobFairX in action" section with the demo video (build/demo_section_dec19.py) */
+.demo-sec .demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.demo-sec .demo-tx p{margin-top:20px;font-size:20px;line-height:1.5;color:var(--ink-2,#334155);max-width:30em;text-wrap:pretty}
+.demo-sec .dv{position:relative;display:block;width:100%;max-width:690px;justify-self:end;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#00245B;box-shadow:0 0 0 1px #D5DEEA,0 24px 48px -20px rgba(0,36,91,.32)}
+.demo-sec .dv-open{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+.demo-sec .dv-open img{display:block;width:100%;height:100%;object-fit:cover}
+.demo-sec .dv-play{position:absolute;left:50%;top:50%;width:76px;transform:translate(-50%,-50%);transition:transform .15s}.demo-sec .dv-play svg{display:block;width:100%;height:auto}
+.demo-sec .dv-open:hover .dv-play{transform:translate(-50%,-50%) scale(1.06)}.demo-sec .dv-open:focus-visible{outline:3px solid #2563EB;outline-offset:-6px;border-radius:20px}
+.demo-sec .dv video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#00245B}
+@media (max-width:1100px){.demo-sec .demo-grid{grid-template-columns:1fr;gap:40px}.demo-sec .dv{justify-self:start}}
+@media (max-width:640px){.demo-sec .demo-grid{gap:32px}.demo-sec .dv,.demo-sec .dv-open:focus-visible{border-radius:14px}.demo-sec .dv-play{width:60px}.demo-sec .demo-tx p{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.demo-sec .dv-play{transition:none}}
+</style>
+<style id="footer-dec20">
+/* 20 Dec 2026, version 293 (build/footer_dec20.py): the enterprise footer, no help strip; five columns on computers, three on tablets, tap to open on phones */
+html body .jfx-foot .jf-map.jf-cols5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+html body .jfx-foot .jf-cols5 .jf-stack>.jf-col+.jf-col{margin-top:32px}
+html body .jfx-foot .jf-cols5 h3{margin:0 0 16px}
+html body .jfx-foot .jf-cols5 .jf-acc{all:unset;display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;color:inherit;cursor:default}
+html body .jfx-foot .jf-cols5 .jf-acc svg{display:none;width:18px;height:18px;flex:none;transition:transform .15s}
+html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
+@media (min-width:761px) and (max-width:1100px){html body .jfx-foot .jf-map.jf-cols5{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}}
+@media (max-width:760px){
+  html body .jfx-foot .jf-map.jf-cols5{grid-template-columns:1fr;gap:0}
+  html body .jfx-foot .jf-cols5 .jf-col{border-bottom:1px solid #E4EAF2}
+  html body .jfx-foot .jf-cols5 .jf-stack>.jf-col+.jf-col{margin-top:0}
+  html body .jfx-foot .jf-cols5 h3{margin:0}
+  html body .jfx-foot .jf-cols5 .jf-acc{cursor:pointer;padding:18px 0;min-height:24px}
+  html body .jfx-foot .jf-cols5 .jf-acc:focus-visible{outline:2px solid #0044B3;outline-offset:2px;border-radius:4px}
+  html body .jfx-foot .jf-cols5 .jf-acc svg{display:block}
+  html body .jfx-foot .jf-cols5 .jf-col.open .jf-acc svg{transform:rotate(180deg)}
+  html body .jfx-foot .jf-cols5 .jf-col ul{display:none;padding:0 0 18px}
+  html body .jfx-foot .jf-cols5 .jf-col.open ul{display:block}
+  html body .jfx-foot .jf-cols5 .jf-where{padding:24px 0 0}
+  html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:0}
+}
+</style>
+<style id="menu-all-same-dec23">
+/* 23 Dec 2026, version 296: "All upcoming hiring events" looks like the other five choices (build/menu_all_same_dec23.py) */
+html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
+html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
+</style>
+<style id="am26-css">
+/* 26 Dec 2026, version 300: AI candidate matching, one job on a path of six cards (build/ai_matching_dec26.py) */
+.jp-ctl{position:relative;z-index:1;height:0}
+.jp-pz{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 15px 0 12px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-family:inherit;font-size:13.5px;line-height:1;font-weight:500;color:var(--ink-2);cursor:pointer;transition:color .2s ease,box-shadow .2s ease}
+.jp-pz[hidden]{display:none}
+.jp-pz:hover{color:var(--blue);box-shadow:inset 0 0 0 1px rgba(0,68,179,.4)}
+.jp-pz:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.jp-pz svg{width:14px;height:14px}.jp-pz .pz-b{display:none}.jp-pz.is-off .pz-a{display:none}.jp-pz.is-off .pz-b{display:block}
+.jp-c.jp-lit{background:#F7FAFF;box-shadow:0 26px 54px -38px rgba(0,36,91,.5),0 0 0 1.5px rgba(0,68,179,.6)}
+.jp-edge.jp-lit{box-shadow:inset 0 3px 0 var(--blue),0 26px 54px -38px rgba(0,36,91,.5),0 0 0 1.5px rgba(0,68,179,.6)}
+.jp-l{transition:color .25s ease}.jp-c.jp-lit .jp-l{color:var(--blue)}
+.fpage .jp-sec{padding-top:112px}
+.jp-head{text-align:center;max-width:760px;margin:0 auto}
+.jp-head p{margin:14px 0 0;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.jp{position:relative;height:470px;margin-top:44px}
+.jp-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.jp-p{fill:none;stroke:rgba(0,68,179,.4);stroke-width:1.5;stroke-linecap:round}
+.jp-dot{fill:var(--blue);opacity:0}
+.jp-c{position:absolute;background:#fff;border-radius:18px;padding:16px 18px 18px;box-shadow:0 26px 54px -38px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.12);transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+.jp-c:hover{transform:translateY(-4px);background:#F7FAFF;box-shadow:0 30px 60px -32px rgba(0,68,179,.5),0 0 0 1px rgba(0,68,179,.4)}
+.jp-edge{box-shadow:inset 0 3px 0 var(--blue),0 26px 54px -38px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.12)}
+.jp-edge:hover{box-shadow:inset 0 3px 0 var(--blue),0 30px 60px -32px rgba(0,68,179,.5),0 0 0 1px rgba(0,68,179,.4)}
+.jp-c1{left:0;top:146px;width:21%}
+.jp-c2{left:26%;top:0;width:24%}
+.jp-c3{left:26%;top:262px;width:24%}
+.jp-c6{right:0;top:214px;width:23%}
+.jp-c4{left:54.4%;top:120px;width:19.6%}
+.jp-c5{right:1%;top:14px;width:21%}
+.jp-l{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.3;font-weight:500;letter-spacing:.01em;color:var(--ink-2);margin-bottom:14px}
+.jp-l i{font-style:normal;color:var(--blue);font-variant-numeric:tabular-nums;padding-right:8px;border-right:1px solid rgba(0,68,179,.4)}
+.jp-w{display:flex;align-items:center;gap:10px;min-width:0}
+.jp-w+.jp-w{margin-top:10px}
+.jp-w img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.jp-w>span,.jp-job>span:last-child{display:grid;min-width:0}
+.jp-w b,.jp-rq b{font-size:15px;line-height:1.3;font-weight:500;color:var(--ink)}
+.jp-w span span,.jp-rq span{font-size:13.5px;line-height:1.35;color:var(--ink-2)}
+.jp-job{display:flex;align-items:center;gap:11px}
+.jp-job .lg{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#12808A,#0B4F6C);color:#fff;font-size:16px;font-weight:600;flex:none}
+.jp-job b{font-size:16.5px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.jp-job span span{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.jp-ev{display:grid;gap:1px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.jp-ev span:first-child{color:var(--ink)}
+.jp-rq{display:grid;gap:1px}
+.jp-act{display:flex;margin-top:14px;border-radius:9px;box-shadow:inset 0 0 0 1px #CFD6E1;overflow:hidden;width:max-content;max-width:100%}
+.jp-act span{font-size:13.5px;line-height:1;font-weight:500;color:var(--ink);padding:10px 12px;border-left:1px solid #CFD6E1}
+.jp-act span:first-child{border-left:0}
+.jp-act .jp-on{background:var(--blue);color:#fff;font-weight:600}
+.jp-iv{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.jp-ivt{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.jp-tab{font-size:13px;font-weight:500;color:var(--ink);padding-bottom:5px;border-bottom:2px solid var(--ink)}
+.jp-w>.jp-ok,.jp-w>.jp-t{margin-left:auto;flex:none}
+.jp-w>span.jp-ok{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:1;color:var(--ink)}
+.jp-ok svg{width:14px;height:14px;color:var(--blue)}
+.jp-t{font-size:13.5px;line-height:1.3;color:var(--ink);white-space:nowrap}
+.jp-rows .jp-w img{width:30px;height:30px}.jp-rows .jp-w+.jp-w{margin-top:9px}
+.jp-hd{display:flex;justify-content:space-between;font-size:12px;line-height:1.3;color:var(--ink-2);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.jp-rows .jp-iv{margin-bottom:10px}
+.jp-bd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jp-bd li{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line-soft);font-size:13.5px;line-height:1.2;font-weight:500;color:var(--ink);white-space:nowrap}
+.jp-bd .jd-ic{display:grid;place-items:center;width:20px;height:20px;flex:none}.jp-bd .jd-ic img{width:20px;height:20px;object-fit:contain;display:block}
+.jp-bd .jp-bm{grid-column:1/-1;justify-content:center;background:rgba(0,68,179,.07);box-shadow:none;color:var(--ink)}
+.jp-ra,.jp-rb{fill:none;stroke:none}
+@media (prefers-reduced-motion:no-preference){
+.jp.jp-wait .jp-c{opacity:0;transform:translateY(16px)}
+.jp-line{transition:opacity .3s ease}.jp.jp-wait .jp-line{opacity:0}
+.jp:not(.jp-done) .jp-c{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*.24s)}
+.jp-p{transition:stroke-dashoffset 1.9s ease .1s}
+}
+/* new top */
+.m-in.mh{display:block;position:relative;min-height:0;padding:88px 0 112px;text-align:center}
+.mh-c{position:relative;z-index:2;max-width:770px;margin:0 auto}
+.m-in.mh .lead{max-width:50ch;margin-inline:auto}
+.m-in.mh .btns{justify-content:center}
+.mh-rings{position:absolute;left:50%;top:50%;width:1200px;height:760px;margin:-380px 0 0 -600px;pointer-events:none}
+.mh-ppl{position:absolute;inset:0;z-index:1}
+.mc{position:absolute;top:var(--y);display:flex;align-items:center;gap:10px;padding:7px 20px 7px 7px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 20px 40px -18px rgba(0,10,40,.7);white-space:nowrap;text-align:left;transition:transform .25s ease,box-shadow .25s ease}
+.mc-l{left:var(--x)}.mc-r{right:var(--x)}
+.mc img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.mc>span{display:block}
+.mc b{display:block;font-size:15.5px;line-height:1.25;font-weight:500}
+.mc span span{display:block;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.mc-s{padding:6px 16px 6px 6px;gap:8px}.mc-s img{width:38px;height:38px}.mc-s b{font-size:14px}.mc-s span span{font-size:12.5px}
+.mc:hover{transform:translateY(-3px);box-shadow:0 26px 46px -18px rgba(0,10,40,.8)}
+@media (prefers-reduced-motion:no-preference){.mc{animation:mc-in .6s cubic-bezier(.2,.8,.3,1) both,mc-drift 7s ease-in-out infinite alternate;animation-delay:calc(var(--d)*.13s),calc(var(--d)*.4s)}@keyframes mc-in{from{opacity:0;scale:.86}to{opacity:1;scale:1}}@keyframes mc-drift{from{translate:0 -4px}to{translate:0 5px}}}
+@media (max-width:1240px) and (min-width:1101px){.mc-s{display:none}.mc{--x:0px!important}}
+@media (max-width:1100px){.m-in.mh{padding:40px 0 56px}.mh-rings{display:none}.mh-ppl{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}.mc{position:static}}
+/* quotes */
+.fpage .tq-sec{padding-top:112px}
+.fpage .et-sec{padding-top:0}
+.close-in.cl-ring p{max-width:47em}
+.et-head p{margin:14px 0 0;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.et{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.et li{position:relative;display:grid;grid-template-columns:330px 1fr 24px;align-items:center;gap:28px;padding:20px 16px 20px 8px;border-bottom:1px solid var(--line-soft);transition:background-color .2s ease}
+.et li:hover{background:#F7FAFF}
+.et-n{display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.3;font-weight:500;color:var(--ink);text-decoration:none}
+.et-n::after{content:"";position:absolute;inset:0}
+.et li:hover .et-n{color:var(--blue)}
+.et-ic{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:rgba(0,68,179,.07);color:var(--blue)}
+.et-ic svg{width:22px;height:22px}
+.et-t{display:flex;flex-wrap:wrap;gap:4px 0;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.et-t span+span::before{content:"\00B7";margin:0 12px;color:var(--line)}
+.et-go{display:grid;place-items:center;color:var(--blue);transition:transform .2s ease}.et-go svg{width:22px;height:22px}
+.et li:hover .et-go{transform:translateX(4px)}
+@media (max-width:1100px){.et li{grid-template-columns:270px 1fr 24px;gap:20px}}
+@media (max-width:760px){.fpage .et-sec{padding-top:72px}.et li{grid-template-columns:1fr 24px;gap:10px 12px;padding:18px 4px}.et-t{grid-column:1/-1;grid-row:2;font-size:15px}.et-n{font-size:17px}}
+.tq-r{display:grid;gap:16px}
+.tq-ev{font-size:14px;line-height:1.3;font-weight:500;color:var(--blue)}
+.tq-n{margin:0;display:flex;gap:36px}.tq-n div{display:grid;gap:4px}
+.tq-n dt{font-size:34px;line-height:1;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.tq-n dd{margin:0;font-size:14px;line-height:1.3;color:var(--ink-2)}
+.tq-c.tq-big{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;column-gap:32px;row-gap:22px}
+.tq-big .tq-r{display:contents}
+.tq-big .tq-ev{grid-column:1/-1;grid-row:1;font-size:15px}
+.tq-big blockquote{grid-column:1/-1;grid-row:2;align-self:start}
+.tq-big figcaption{grid-column:1;grid-row:3;align-self:end}
+.tq-big .tq-n{grid-column:2;grid-row:3;align-self:end;gap:44px}.tq-big .tq-n dt{font-size:48px}.tq-big .tq-n dd{font-size:15px}
+@media (max-width:760px){.tq-c.tq-big{grid-template-columns:1fr}.tq-big .tq-n{grid-column:1;grid-row:3;gap:28px}.tq-big .tq-n dt{font-size:36px}.tq-big figcaption{grid-row:4}}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.faq-grid .x-h{margin:0;text-align:left}
+.faq{border-top:1px solid var(--line-soft)}
+details.qa{border-bottom:1px solid var(--line-soft)}
+details.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 0;font-size:17px;font-weight:600;line-height:1.35;list-style:none;cursor:pointer}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary i{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(0,68,179,.07)}
+details.qa summary i::before,details.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--blue);transition:transform .2s}
+details.qa summary i::after{transform:rotate(90deg)}
+details.qa[open] summary i::after{transform:rotate(0)}
+details.qa summary:hover span{color:var(--blue)}
+details.qa p{margin:0 0 18px;max-width:68ch;font-size:16px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:1100px){.faq-grid{grid-template-columns:1fr;gap:20px}}
+@media (max-width:760px){details.qa summary{font-size:16px}details.qa p{font-size:15px}.tq-n{gap:28px}}
+.tq{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:auto auto;gap:24px;margin-top:36px}
+.tq-c{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:30px 32px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,36,91,.14);transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+.tq-c:hover{transform:translateY(-4px);background:#F7FAFF;box-shadow:inset 0 0 0 1px rgba(0,68,179,.4),0 26px 50px -34px rgba(0,68,179,.5)}
+.tq-c blockquote{margin:0;font-size:18px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.tq-c figcaption{display:grid;gap:2px}
+.tq-c figcaption b{font-size:15.5px;line-height:1.3;font-weight:500;color:var(--ink)}
+.tq-c figcaption span{font-size:14.5px;line-height:1.3;color:var(--ink-2)}
+.tq-big{grid-row:1 / span 2;background:rgba(0,68,179,.07);box-shadow:none;padding:44px 44px 40px}
+.tq-big:hover{background:rgba(0,68,179,.1);box-shadow:0 26px 50px -34px rgba(0,68,179,.5)}
+.tq-big blockquote{font-size:30px;line-height:1.36;letter-spacing:-.015em}
+@media (max-width:1100px){.tq{grid-template-columns:1fr}.tq-big{grid-row:auto;padding:32px}.tq-big blockquote{font-size:23px}}
+@media (max-width:760px){.fpage .tq-sec{padding-top:72px}}
+/* closing band with rings */
+.close-in.cl-ring::before,.close-in.cl-ring::after{display:none}
+.cl-rings{position:absolute;right:-150px;top:50%;width:600px;height:600px;margin-top:-300px;transition:transform .5s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+.cl-glow{position:absolute;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.14),rgba(255,255,255,0));opacity:0;transition:opacity .3s;pointer-events:none}
+.close-in.cl-ring>div{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){.cl-rings circle{transform-origin:300px 300px;animation:cl-breathe 6s ease-in-out infinite alternate}.cl-rings circle:nth-child(2){animation-delay:.6s}.cl-rings circle:nth-child(3){animation-delay:1.2s}.cl-rings circle:nth-child(4){animation-delay:1.8s}@keyframes cl-breathe{from{transform:scale(1)}to{transform:scale(1.045)}}}
+@media (max-width:1100px){
+.jp{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.jp-line{display:none}.jp-c{position:static;width:auto!important}.jp-ctl{display:none}
+.fpage .jp-sec{padding-top:0}
+}
+@media (max-width:760px){.jp{grid-template-columns:1fr}.fpage .jp-sec{padding-top:72px}.cl-rings{right:-320px}}
+/* small laptops, tablets and phones */
+@media (min-width:1101px) and (max-width:1199px){
+.jp{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.jp-line{display:none}.jp .jp-c{position:static;width:auto!important}.jp-ctl{display:none}
+.jp.jp-wait .jp-c{opacity:1;transform:none}
+}
+@media (max-width:1100px){
+.mh-ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:880px;margin:36px auto 0}
+.mc,.mc-s{padding:8px 12px 8px 8px;gap:9px;border-radius:16px;white-space:normal}
+.mc img,.mc-s img{width:38px;height:38px}
+.mc b,.mc-s b{font-size:14px}.mc span span,.mc-s span span{font-size:12.5px}
+.jp.jp-wait .jp-c{opacity:1;transform:none}
+.et li{grid-template-columns:minmax(0,1fr) 24px;gap:8px 16px}
+.et-n{grid-column:1;grid-row:1}
+.et-t{grid-column:1;grid-row:2;display:block;padding-left:58px}
+.et-t span{display:inline-block;margin-right:.4em}
+.et-t span+span::before{content:none}
+.et-t span:not(:last-child)::after{content:","}
+.et-go{grid-column:2;grid-row:1/span 2}
+}
+@media (max-width:1100px) and (prefers-reduced-motion:no-preference){.mc{animation:mc-in .6s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--d)*.08s)}}
+@media (max-width:760px){
+.mh-ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
+.mc,.mc-s{padding:7px 10px 7px 7px;gap:8px;border-radius:14px}
+.mc img,.mc-s img{width:34px;height:34px}
+.mc b,.mc-s b{font-size:13.5px}.mc span span,.mc-s span span{font-size:12px}
+.et-t{padding-left:0}
+.et-t span{display:inline;margin-right:0}
+.et-t span:not(:last-child)::after{content:", "}
+.jp .jp-c{position:relative;inset:auto}
+.jp .jp-c+.jp-c::before{content:"";position:absolute;left:50%;top:-20px;height:20px;border-left:1.5px solid rgba(0,68,179,.4)}
+}
+</style>
+<style id="how-it-works-dec26">
+
+/* How it works drawing, 26 Dec 2026 */
+html{scroll-behavior:smooth}
+/* top: the feature page frame, with the demo video as its picture */
+.hw-top{overflow-x:clip}
+.hw-top .label{display:block;font-size:20px;line-height:1.2;color:var(--blue);margin-bottom:14px}
+.hw-top h1{line-height:1.07;margin:0;text-wrap:balance}
+.hw-top .lead{margin-top:20px;font-size:20px;line-height:1.5;color:var(--ink-2);max-width:37ch}
+.hw-top .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hw-top-in{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:20px}
+.hw-top .dv{position:relative;display:block;width:100%;justify-self:end;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#00245B;box-shadow:0 0 0 1px #D5DEEA,0 24px 48px -20px rgba(0,36,91,.32)}
+.hw-top .dv-open{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+.hw-top .dv-open img{display:block;width:100%;height:100%;object-fit:cover}
+.hw-top .dv-play{position:absolute;left:50%;top:50%;width:76px;transform:translate(-50%,-50%);transition:transform .15s}
+.hw-top .dv-play svg{display:block;width:100%;height:auto}
+.hw-top .dv-open:hover .dv-play{transform:translate(-50%,-50%) scale(1.06)}
+.hw-top .dv-open:focus-visible{outline:3px solid #2563EB;outline-offset:-6px;border-radius:20px}
+.hw-top .dv video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#00245B}
+
+/* the steps: a short list at the side, three parts, words left and a screen right */
+.fpage .hw-body{padding-top:112px}
+.hw-grid{display:grid;grid-template-columns:208px minmax(0,1fr);gap:40px;align-items:start}
+.hw-toc{position:sticky;top:92px;font-size:13.5px;line-height:1.3}
+.hw-toc-h{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.hw-toc-g{margin:18px 0 6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.hw-toc ol{list-style:none;margin:0;padding:0;border-left:1.5px solid rgba(0,68,179,.16)}
+.hw-toc a{display:flex;gap:9px;margin-left:-1.5px;padding:5px 0 5px 12px;border-left:1.5px solid transparent;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.hw-toc a i{flex:none;width:15px;font-style:normal;font-variant-numeric:tabular-nums;color:#8A95A8}
+.hw-toc a:hover{color:var(--blue)}
+.hw-toc a.on{color:var(--blue);font-weight:500;border-left-color:var(--blue)}
+.hw-toc a.on i{color:var(--blue)}
+.hw-part+.hw-part{margin-top:112px}
+.hw-part{scroll-margin-top:92px}
+.hw-k{display:block;font-size:15px;line-height:1.2;font-weight:500;color:var(--blue);margin-bottom:12px}
+.hw-part-h h2{font-size:40px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0;text-align:left}
+body .hw-body .hw-part-h p{margin:12px 0 0;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.hw-steps{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:72px}
+.hw-st{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,624px);gap:56px;align-items:center;scroll-margin-top:108px}
+.hw-n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,68,179,.4);color:var(--blue);font-size:15px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+.hw-tx h3{margin:16px 0 0;font-size:28px;line-height:1.22;font-weight:500;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+body .hw-body .hw-tx p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.hw-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:16px;font-weight:500;color:var(--blue);text-decoration:none}
+.hw-more:hover{text-decoration:underline;text-underline-offset:4px}
+.hw-more svg{width:16px;height:16px}
+.hw-pic{min-width:0;display:flex;align-items:center;justify-content:center;gap:20px;min-height:300px;padding:28px;border-radius:24px;background:#F3F5F8}
+.hw-pic.hw-own{padding:0;background:none;min-height:0}
+.hw-pic.hw-col{flex-direction:column;gap:16px}
+.hw-pic img{display:block;max-width:100%;height:auto;min-width:0;flex:0 1 auto}
+.hw-pic img.hw-cd{border-radius:18px;background:#fff;box-shadow:0 30px 60px -44px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.1)}
+.hw-pic img.hw-ph{border-radius:22px}
+.hw-pic.hw-photo{padding:0;background:none;min-height:0}
+.hw-pic.hw-photo img{width:100%;border-radius:24px;box-shadow:0 0 0 1px rgba(0,36,91,.1)}
+.hw-arrow{flex:none;width:22px;height:22px;color:rgba(0,68,179,.55)}
+@media (prefers-reduced-motion:no-preference){
+.hw-pic{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.hw-st.hw-wait .hw-pic{opacity:0;transform:translateY(20px)}
+}
+.fpage .tq-sec{padding-top:0}
+.tq-sec .tq{margin-top:36px}
+.faq-grid .x-h{margin:0;text-align:left;white-space:normal}
+.faq .qa p a{color:var(--blue);font-weight:500;white-space:nowrap}
+.hw-nw{white-space:nowrap}
+.hw-sm{display:none}
+/* 26 Dec: the On this page list stays beside the steps on smaller computer screens; the picture side gives up the room */
+@media (min-width:1180px) and (max-width:1339px){
+.hw-grid{grid-template-columns:208px minmax(0,1fr);gap:32px}
+.hw-st{grid-template-columns:minmax(280px,1fr) minmax(0,526px);gap:40px}
+.hw-pic{padding:24px}
+}
+.hw-jump{display:none}
+/* tablets, phones and the narrowest computer screens: the same list in one bar that stays under the top bar */
+@media (max-width:1179px){
+.hw-grid{grid-template-columns:minmax(0,1fr)}
+.hw-toc{display:none}
+.fpage .hw-body{padding-top:0}
+.hw-jump{display:block;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 73px);z-index:30;margin:0 calc(-1*var(--gut-r)) 16px calc(-1*var(--gut));background:#fff;box-shadow:0 -1px 0 var(--line-soft),0 1px 0 var(--line-soft)}
+.hw-jump summary{display:flex;align-items:center;gap:12px;height:52px;padding:0 var(--gut-r) 0 var(--gut);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.hw-jump summary::-webkit-details-marker{display:none}
+.hw-jump summary:focus-visible{outline:3px solid #2563EB;outline-offset:-4px}
+.hw-jump-l{flex:none;font-size:14px;line-height:1.2;color:var(--ink-2);padding-right:12px;border-right:1px solid var(--line-soft)}
+.hw-jump-c{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:1.2;color:var(--ink)}
+.hw-jump-c i{flex:none;font-style:normal;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums}
+.hw-jump-c b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-jump-v{flex:none;width:20px;height:20px;color:var(--ink-2);transition:transform .15s}
+.hw-jump[open] .hw-jump-v{transform:rotate(180deg)}
+.hw-jump-list{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;padding:8px var(--gut-r) 24px var(--gut);background:#fff;border-top:1px solid var(--line-soft);box-shadow:0 18px 40px rgba(16,30,60,.14);max-height:calc(100vh - 140px);overflow-y:auto;overscroll-behavior:contain}
+.hw-jump-g{margin:16px 0 6px;font-size:14px;line-height:1.3;font-weight:600;color:var(--ink)}
+.hw-jump-list ol{list-style:none;margin:0;padding:0}
+.hw-jump-list a{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15.5px;line-height:1.25;color:var(--ink-2);text-decoration:none}
+.hw-jump-list a i{flex:none;width:20px;font-style:normal;font-variant-numeric:tabular-nums;color:#8A95A8}
+.hw-jump-list a:hover{color:var(--blue)}
+.hw-jump-list a.on{color:var(--blue);font-weight:500}
+.hw-jump-list a.on i{color:var(--blue)}
+.hw-part{scroll-margin-top:141px}
+.hw-st{scroll-margin-top:149px}
+}
+@media (max-width:1100px){
+.hw-top-in{grid-template-columns:minmax(0,1fr);gap:30px}
+.hw-top .lead{font-size:17px;max-width:none}
+.hw-top .dv{justify-self:start}
+.hw-st{grid-template-columns:minmax(0,1fr);gap:24px}
+.hw-steps{gap:64px;margin-top:44px}
+.hw-own img{width:100%!important}
+.hw-pic.hw-photo img{max-width:none}
+}
+@media (max-width:760px){
+.fpage .hw-body{padding-top:40px}
+.hw-jump{margin-bottom:0}
+.hw-jump summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "c v";align-content:center;align-items:center;gap:3px 12px;height:58px}
+.hw-jump-l{grid-area:l;font-size:12.5px;padding:0;border:0}
+.hw-jump-c{grid-area:c}
+.hw-jump-v{grid-area:v}
+.hw-jump-list{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0;padding-bottom:16px;max-height:calc(100vh - 146px)}
+.hw-jump-g{margin:14px 0 4px}
+.hw-jump-list a{min-height:38px}
+.hw-part{scroll-margin-top:147px}
+.hw-st{scroll-margin-top:155px}
+.hw-top .btns .btn{width:100%}
+.hw-part+.hw-part{margin-top:72px}
+.hw-k{font-size:14px;margin-bottom:10px}
+.hw-part-h h2{font-size:30px}
+body .hw-body .hw-part-h p{font-size:17px;margin-top:10px}
+.hw-steps{gap:56px;margin-top:36px}
+.hw-st{gap:20px}
+.hw-n{width:32px;height:32px;font-size:14px}
+.hw-tx h3{font-size:23px;margin-top:12px}
+body .hw-body .hw-tx p{font-size:17px;margin-top:10px}
+.hw-more{margin-top:12px}
+.hw-big{display:none}
+.hw-pic.hw-sm{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0;background:none;min-height:0;border-radius:0}
+.hw-pic.hw-sm{max-width:440px}
+.hw-sm img{width:100%;max-width:none}
+.hw-sm img.hw-cd{border-radius:18px;box-shadow:0 24px 48px -36px rgba(0,36,91,.5),0 0 0 1px rgba(0,36,91,.1)}
+.hw-sm img.hw-ph2{border-radius:18px;box-shadow:0 0 0 1px rgba(0,36,91,.1)}
+.hw-arrow.hw-down{align-self:center}
+.fpage .tq-sec{padding-top:72px}
+}
+@media (min-width:761px) and (max-width:1100px){
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="148" height="30"></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="m-events">Hiring events <svg class="ico"><use href="#i-down"/></svg></button>
+      <a class="nav-btn" href="how-it-works.html">How it works</a>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="m-resources">Resources <svg class="ico"><use href="#i-down"/></svg></button>
+      <a class="nav-btn" href="hiring-event-pricing.html">Pricing</a>
+    </nav>
+    <div class="bar-right">
+      <a class="btn btn-line btn-in" href="https://virtual.jobfairx.com/login/#/" target="_blank" rel="noopener">Sign in</a>
+      <a class="btn btn-reg" href="hiring-event-calendar.html">Register<span class="rg-x">&nbsp;for an event</span></a>
+      <a class="seek" href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">For job seekers</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="pmenu" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+
+  <div class="menu menu-events ev6" id="m-events" hidden>
+    <div class="wrap menu-in">
+      <div>
+        <h6 class="m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Find the right hiring event</h6>
+        <div class="m-grid">
+          <a class="m-item m-ico ev-all" href="hiring-event-calendar.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.7 4.7"/></svg><b>All upcoming hiring events</b><span>See every upcoming event and search by city or type</span></a>
+          <a class="m-item m-ico" href="healthcare-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 3.8h5.6v5.4h5.4v5.6h-5.4v5.4H9.2v-5.4H3.8V9.2h5.4z"/></svg><b>Healthcare hiring events</b><span>Hire for any healthcare role, at any level</span></a>
+          <a class="m-item m-ico" href="entry-level-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20H8v-4.700h4.500v-4.700H17V6h3.500"/><path d="M4 10.500 10.500 4M6.500 4h4v4"/></svg><b>Entry-Level hiring events</b><span>Hire for any entry-level role, in any industry</span></a>
+          <a class="m-item m-ico" href="veteran-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z"/></svg><b>Veteran hiring events</b><span>Hire veterans and military spouses for any role</span></a>
+          <a class="m-item m-ico" href="technology-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/></svg><b>Technology hiring events</b><span>Hire for any tech role, at any level</span></a>
+          <a class="m-item m-ico" href="diversity-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3"/><path d="M6.8 19c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2"/><path d="M6.6 5.8a2.4 2.4 0 0 0-.6 4.6M2.8 16.6c.1-1.9 1.3-3.3 2.9-3.9M17.4 5.8a2.4 2.4 0 0 1 .6 4.6M21.2 16.6c-.1-1.9-1.3-3.3-2.9-3.9"/></svg><b>Diversity hiring events</b><span>Hire diverse candidates for any role</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu menu-resources" id="m-resources" hidden>
+    <div class="wrap menu-in">
+      <div>
+        <p class="r-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>Find resources</p>
+        <div class="m-grid">
+          <a class="m-item" href="help-hiring-event-best-practices.html"><b>Hiring event best practices</b><span>Setting up, before the event, event day and after, with a checklist</span><img class="m-pic" src="img/stand-in/best-practices.jpg" alt="" width="1200" height="675" loading="lazy"></a>
+          <a class="m-item" href="help-running-your-event-day.html"><b>Running your event day</b><span>Opening your lobby, interviewing candidates and following up after the event</span><img class="m-pic" src="img/stand-in/interviewers.jpg" alt="" width="1200" height="675" loading="lazy"></a>
+        </div>
+      </div>
+      <div>
+        <p class="r-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></svg></span>Find support</p><div class="m-body">
+        <a class="m-item m-ico" href="help.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-5.5A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Help Center</b><span>Help for employers and job seekers</span></a>
+        <a class="m-item m-ico" href="hiring-event-faq.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4.3a8 8 0 1 1 15.1-4.2z"/><path d="M10 9.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2"/><path d="M12.2 16.3h.01"/></svg><b>Hiring event FAQs</b><span>Answers to the questions employers ask first</span></a>
+        <a class="m-item m-ico" href="contact.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><b>Contact us</b><span>We reply within one business day</span></a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="pmenu" id="pmenu" hidden>
+  <div class="pm-sec">
+    <button type="button" aria-expanded="false">Hiring events <svg class="ico"><use href="#i-down"/></svg></button>
+    <div class="pm-list" hidden>
+      <h6 class="pm-band pm-c1"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="pm-bt"><span class="pm-tt">Find the right hiring event</span></span></h6><a class="pm-i pm-all" href="hiring-event-calendar.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.7 4.7"/></svg>All upcoming hiring events</a>
+      <a class="pm-i" href="healthcare-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 3.8h5.6v5.4h5.4v5.6h-5.4v5.4H9.2v-5.4H3.8V9.2h5.4z"/></svg>Healthcare hiring events</a>
+      <a class="pm-i" href="entry-level-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20H8v-4.700h4.500v-4.700H17V6h3.500"/><path d="M4 10.500 10.500 4M6.500 4h4v4"/></svg>Entry-Level hiring events</a>
+      <a class="pm-i" href="veteran-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z"/></svg>Veteran hiring events</a>
+      <a class="pm-i" href="technology-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/></svg>Technology hiring events</a>
+      <a class="pm-i" href="diversity-hiring.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3"/><path d="M6.8 19c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2"/><path d="M6.6 5.8a2.4 2.4 0 0 0-.6 4.6M2.8 16.6c.1-1.9 1.3-3.3 2.9-3.9M17.4 5.8a2.4 2.4 0 0 1 .6 4.6M21.2 16.6c-.1-1.9-1.3-3.3-2.9-3.9"/></svg>Diversity hiring events</a>
+    </div>
+  </div>
+  <div class="pm-sec"><a class="pm-link" href="how-it-works.html" data-close>How it works</a></div>
+  <div class="pm-sec">
+    <button type="button" aria-expanded="false">Resources <svg class="ico"><use href="#i-down"/></svg></button>
+    <div class="pm-list" hidden>
+      <h6 class="pm-band pm-c1"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="pm-bt"><span class="pm-tt">Find resources</span></span></h6>
+      <a href="help-hiring-event-best-practices.html">Hiring event best practices</a>
+      <a href="help-running-your-event-day.html">Running your event day</a>
+      <h6 class="pm-band pm-c2"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></svg></span><span class="pm-bt"><span class="pm-tt">Find support</span></span></h6>
+      <a href="help.html">Help Center</a>
+      <a href="hiring-event-faq.html">Hiring event FAQs</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </div>
+  <div class="pm-sec"><a class="pm-link" href="hiring-event-pricing.html" data-close>Pricing</a></div>
+  <div class="pm-cta">
+    <a class="btn" href="hiring-event-calendar.html" data-close>Register for an event</a>
+    <a class="btn btn-line pm-signin" href="https://virtual.jobfairx.com/login/#/" target="_blank" rel="noopener">Sign in</a>
+    <a class="btn btn-line" href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">For job seekers</a>
+  </div>
+</div>
+
+<main class="fpage">
+<!-- 26 Dec 2026: How it works, one page with the 14 steps (build/how_it_works_dec26.py) --><section class="hw-top"><div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li aria-current="page">How it works</li></ol></nav><div class="hw-top-in"><div><span class="label">How it works</span> <h1>Add your jobs. <span class="grad">JobFairX fills your interview&nbsp;schedule.</span></h1> <p class="lead">AI matches candidates to your jobs, we share your jobs on 100+ job boards, and candidates request interviews in person, by video, or by phone.</p> <div class="btns"><a class="btn" href="hiring-event-calendar.html">Register for an event</a><a class="btn btn-line" href="hiring-event-calendar.html">See upcoming hiring events</a></div></div><div class="dv" data-video="8I4XrdiJH88" data-src="img/help/video/how-to-run-your-hiring-event-on-jobfairx.mp4"><button class="dv-open" type="button" aria-label="Play the demo video: How to Run Your Hiring Event on JobFairX"><img src="img/demo-video-cover.jpg" width="1280" height="720" alt=""><span class="dv-play"><svg viewBox="0 0 68 48" aria-hidden="true"><path fill="#f03" d="M66.5 7.7a8 8 0 0 0-5.6-5.7C55.8.6 34 .6 34 .6S12.2.6 7.1 2A8 8 0 0 0 1.5 7.7C.2 12.8.2 24 .2 24s0 11.2 1.3 16.3A8 8 0 0 0 7.1 46c5.1 1.4 26.9 1.4 26.9 1.4s21.8 0 26.9-1.4a8 8 0 0 0 5.6-5.7C67.8 35.2 67.8 24 67.8 24s0-11.2-1.3-16.3z"/><path fill="#fff" d="M27 34.5 45 24 27 13.5z"/></svg></span></button></div></div></div></section><section class="hw-body"><div class="wrap hw-grid"><nav class="hw-toc" aria-label="On this page"><p class="hw-toc-h">On this page</p><p class="hw-toc-g">Fill your interview schedule</p><ol><li><a href="#add-your-jobs"><i>1</i>Register and add jobs</a></li><li><a href="#match-candidates"><i>2</i>Match candidates with AI</a></li><li><a href="#share-jobs"><i>3</i>Reach more candidates</a></li><li><a href="#screening-questions"><i>4</i>Ask screening questions</a></li><li><a href="#schedule-interviews"><i>5</i>Schedule interviews</a></li></ol><p class="hw-toc-g">Run your event day</p><ol><li><a href="#interview-location"><i>6</i>In person, video, or phone</a></li><li><a href="#check-in"><i>7</i>See who has arrived</a></li><li><a href="#lobby"><i>8</i>Interview from your lobby</a></li><li><a href="#interviewers"><i>9</i>Add interviewers</a></li><li><a href="#ai-notes"><i>10</i>Get AI notes</a></li></ol><p class="hw-toc-g">Follow up and measure</p><ol><li><a href="#follow-up-interviews"><i>11</i>Follow-up interviews</a></li><li><a href="#message-candidates"><i>12</i>Message candidates</a></li><li><a href="#event-results"><i>13</i>Review event results</a></li><li><a href="#track-results"><i>14</i>Track results by event</a></li></ol></nav><details class="hw-jump"><summary><span class="hw-jump-l">On this page</span><span class="hw-jump-c"><i>1</i><b>Register and add jobs</b></span><svg class="hw-jump-v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav class="hw-jump-list" aria-label="On this page"><div><p class="hw-jump-g">Fill your interview schedule</p><ol><li><a href="#add-your-jobs"><i>1</i><span>Register and add jobs</span></a></li><li><a href="#match-candidates"><i>2</i><span>Match candidates with AI</span></a></li><li><a href="#share-jobs"><i>3</i><span>Reach more candidates</span></a></li><li><a href="#screening-questions"><i>4</i><span>Ask screening questions</span></a></li><li><a href="#schedule-interviews"><i>5</i><span>Schedule interviews</span></a></li></ol></div><div><p class="hw-jump-g">Run your event day</p><ol><li><a href="#interview-location"><i>6</i><span>In person, video, or phone</span></a></li><li><a href="#check-in"><i>7</i><span>See who has arrived</span></a></li><li><a href="#lobby"><i>8</i><span>Interview from your lobby</span></a></li><li><a href="#interviewers"><i>9</i><span>Add interviewers</span></a></li><li><a href="#ai-notes"><i>10</i><span>Get AI notes</span></a></li></ol></div><div><p class="hw-jump-g">Follow up and measure</p><ol><li><a href="#follow-up-interviews"><i>11</i><span>Follow-up interviews</span></a></li><li><a href="#message-candidates"><i>12</i><span>Message candidates</span></a></li><li><a href="#event-results"><i>13</i><span>Review event results</span></a></li><li><a href="#track-results"><i>14</i><span>Track results by event</span></a></li></ol></div></nav></details><div class="hw-parts"><div class="hw-part" id="fill-your-interview-schedule"><div class="hw-part-h"><span class="hw-k">Steps 1 to 5</span><h2>Fill your interview schedule</h2><p>Candidates are matched to your jobs, answer your screening questions, and request interviews with your team.</p></div><ol class="hw-steps"><li class="hw-st" id="add-your-jobs"><div class="hw-tx"><span class="hw-n" aria-hidden="true">1</span><h3>Register for an event and add your jobs</h3><p>Choose an event in your city and a package, then add the jobs you’re hiring for.</p></div><div class="hw-pic hw-big" role="img" aria-label="Your hiring event: Dallas Healthcare Event, January 20, 11:00 AM to 3:00 PM, Registered. Your jobs: Registered Nurse and Medical Assistant at Northwind Co. in Dallas, each marked Added"><img class="hw-cd" src="img/hiw/s01-job.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="Your hiring event: Dallas Healthcare Event, January 20, 11:00 AM to 3:00 PM, Registered. Your jobs: Registered Nurse and Medical Assistant at Northwind Co. in Dallas, each marked Added"><img class="hw-cd" src="img/hiw/m01-job.png" alt=""></div></li><li class="hw-st" id="match-candidates"><div class="hw-tx"><span class="hw-n" aria-hidden="true">2</span><h3>Match candidates with AI</h3><p>AI matches candidates registered for the event to your jobs. Matched candidates live within 25 miles of the event city and can request an interview.</p></div><div class="hw-pic hw-big" role="img" aria-label="AI matches candidates to your job, Registered Nurse at Northwind Co.: Priya Patel in Garland, Keisha Brown in Arlington and Daniel Ortiz in Irving are each marked Matched"><img class="hw-cd" src="img/hiw/s02-matched.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="AI matches candidates to your job, Registered Nurse at Northwind Co.: Priya Patel in Garland, Keisha Brown in Arlington and Daniel Ortiz in Irving are each marked Matched"><img class="hw-cd" src="img/hiw/m02-matched.png" alt=""></div></li><li class="hw-st" id="share-jobs"><div class="hw-tx"><span class="hw-n" aria-hidden="true">3</span><h3>Reach more candidates on 100+ job boards</h3><p>We share your jobs for you. Candidates who can make your interview hours request an interview. Candidates who can’t apply to your job.</p></div><div class="hw-pic hw-big" role="img" aria-label="We share your job on 100+ job boards: ZipRecruiter, LinkedIn, Monster and Google for Jobs. Candidates from job boards: Andre Lewis requested 11:00 AM, Maria Santos requested 1:00 PM and David Kim applied"><img class="hw-cd" src="img/hiw/s03-share.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="We share your job on 100+ job boards: ZipRecruiter, LinkedIn, Monster and Google for Jobs. Candidates from job boards: Andre Lewis requested 11:00 AM, Maria Santos requested 1:00 PM and David Kim applied"><img class="hw-cd" src="img/hiw/m03-share.png" alt=""></div></li><li class="hw-st" id="screening-questions"><div class="hw-tx"><span class="hw-n" aria-hidden="true">4</span><h3>Ask screening questions</h3><p>Add your must-have questions to each job. Only candidates who meet your requirements can request an interview.</p></div><div class="hw-pic hw-big" role="img" aria-label="Your must-haves: 3 years of clinical experience, Current BLS (CPR) certification, Available to work weekends. Interview requests: Jasmine Carter, Ethan Walker and Samuel Greene each meet your requirements"><img class="hw-cd" src="img/hiw/s04-musthaves.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="Your must-haves: 3 years of clinical experience, Current BLS (CPR) certification, Available to work weekends. Interview requests: Jasmine Carter, Ethan Walker and Samuel Greene each meet your requirements"><img class="hw-cd" src="img/hiw/m04-musthaves.png" alt=""></div></li><li class="hw-st" id="schedule-interviews"><div class="hw-tx"><span class="hw-n" aria-hidden="true">5</span><h3>Schedule interviews</h3><p>Accept interview requests, or turn on <span class="hw-nw">auto-accept</span> to fill your interview schedule automatically. Schedule interviews with candidates who applied.</p></div><div class="hw-pic hw-big" role="img" aria-label="Interview requests: Mateo Rivera requested 11:30 AM and Linda Tran requested 1:30 PM, each with Accept. Candidates who applied: Isaac Reed, with Schedule interview"><img class="hw-cd" src="img/hiw/s05-schedule.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="Interview requests: Mateo Rivera requested 11:30 AM and Linda Tran requested 1:30 PM, each with Accept. Candidates who applied: Isaac Reed, with Schedule interview"><img class="hw-cd" src="img/hiw/m05-schedule.png" alt=""></div></li></ol></div><div class="hw-part" id="run-your-event-day"><div class="hw-part-h"><span class="hw-k">Steps 6 to 10</span><h2>Run your event day</h2><p>Your team interviews in person, by video, or by phone, and starts every interview from one screen.</p></div><ol class="hw-steps"><li class="hw-st" id="interview-location"><div class="hw-tx"><span class="hw-n" aria-hidden="true">6</span><h3>Interview in person, by video, or by phone</h3><p>Choose where your team interviews. JobFairX tells each candidate where to go or how to join.</p></div><div class="hw-pic hw-big" role="img" aria-label="Choose where you interview. In person: candidates get your address and arrival instructions. Video: you and the candidate get a secure video link. Phone: you get the candidate’s phone number"><img class="hw-cd" src="img/hiw/s06-ways.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="Choose where you interview. In person: candidates get your address and arrival instructions. Video: you and the candidate get a secure video link. Phone: you get the candidate’s phone number"><img class="hw-cd" src="img/hiw/m06-ways.png" alt=""></div></li><li class="hw-st" id="check-in"><div class="hw-tx"><span class="hw-n" aria-hidden="true">7</span><h3>See who has arrived at <span class="hw-nw">in-person</span> events</h3><p>At in-person events, candidates scan the QR code at your door, and your team sees who has arrived.</p></div><div class="hw-pic hw-big" role="img" aria-label="The check-in sign for Northwind Co. with a QR code, and a candidate’s phone that says You’re checked in, Tamara"><img class="hw-cd" src="img/hiw/s07-sign.png" style="width:284px;border-radius:14px" alt=""><img class="hw-ph" src="img/hiw/s07-phone.png" style="width:262px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="The check-in sign for Northwind Co. with a QR code, and a candidate’s phone that says You’re checked in, Tamara"><img src="img/hiw/m07-phone.png" alt=""></div></li><li class="hw-st" id="lobby"><div class="hw-tx"><span class="hw-n" aria-hidden="true">8</span><h3>Run interviews from your lobby</h3><p>See which candidates are waiting to interview, interviewing, or interviewed. Start each interview beside the candidate’s name.</p></div><div class="hw-pic hw-big" role="img" aria-label="The Dallas Healthcare Event Lobby: 3 waiting to interview, 2 interviewing and 11 interviewed. Elena Ruiz, Robert Hayes and Nia Jackson are waiting to interview, each with Start interview"><img class="hw-cd" src="img/hiw/s08-waiting.png" style="width:470px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="The Dallas Healthcare Event Lobby: 3 waiting to interview, 2 interviewing and 11 interviewed. Elena Ruiz, Robert Hayes and Nia Jackson are waiting to interview, each with Start interview"><img class="hw-cd" src="img/hiw/m08-waiting.png" alt=""></div></li><li class="hw-st" id="interviewers"><div class="hw-tx"><span class="hw-n" aria-hidden="true">9</span><h3>Add interviewers and run panel interviews</h3><p>Add teammates as interviewers so your team interviews more candidates during the event. In a panel interview, your recruiter and hiring manager interview one candidate together on a JobFairX video call.</p></div><div class="hw-pic hw-big hw-photo" role="img" aria-label="A panel interview: one candidate and three interviewers on the same video call"><img src="img/app/ip2-call.jpg" width="1600" height="860" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="A panel interview: one candidate and three interviewers on the same video call"><img class="hw-ph2" src="img/app/ip2-call.jpg" width="1600" height="860" alt=""></div></li><li class="hw-st" id="ai-notes"><div class="hw-tx"><span class="hw-n" aria-hidden="true">10</span><h3>Get AI notes on video interviews</h3><p>The AI note taker writes notes during video interviews, so your interviewers can focus on the candidate.</p></div><div class="hw-pic hw-big" role="img" aria-label="AI notes for one candidate: at a glance and the next step"><img class="hw-cd" src="img/app/nt3-summary.jpg" style="width:568px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="AI notes for one candidate: at a glance and the next step"><img class="hw-cd" src="img/app/nt3-summary.jpg" alt=""></div></li></ol></div><div class="hw-part" id="follow-up-and-measure"><div class="hw-part-h"><span class="hw-k">Steps 11 to 14</span><h2>Follow up and measure</h2><p>Keep hiring after the event</p></div><ol class="hw-steps"><li class="hw-st" id="follow-up-interviews"><div class="hw-tx"><span class="hw-n" aria-hidden="true">11</span><h3>Schedule follow&#8209;up interviews</h3><p>Bring your top candidates back for the next interview in person, by video, or by phone.</p></div><div class="hw-pic hw-big" role="img" aria-label="The Schedule follow-up with Marcus Thompson window: the interview location is In-Person, with the interview address"><img class="hw-cd" src="img/hiw/s11-followup.png" style="width:500px;border-radius:20px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="The Schedule follow-up with Marcus Thompson window: the interview location is In-Person, with the interview address"><img class="hw-cd" src="img/hiw/m11-followup.png" alt=""></div></li><li class="hw-st" id="message-candidates"><div class="hw-tx"><span class="hw-n" aria-hidden="true">12</span><h3>Message candidates</h3><p>Answer questions, confirm times, and follow up after the event in one inbox.</p></div><div class="hw-pic hw-big" role="img" aria-label="One conversation with the candidate Priya Patel before the event, on event day and after the event, with the recruiter’s replies"><img class="hw-cd" src="img/hiw/s12-messages.png" style="width:540px;border-radius:20px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="One conversation with the candidate Priya Patel before the event, on event day and after the event, with the recruiter’s replies"><img class="hw-cd" src="img/hiw/m12-messages.png" alt=""></div></li><li class="hw-st" id="event-results"><div class="hw-tx"><span class="hw-n" aria-hidden="true">13</span><h3>Review your event results</h3><p>See your hiring team’s feedback on every candidate, and decide who moves forward.</p></div><div class="hw-pic hw-big" role="img" aria-label="Dallas Healthcare Event, 43 candidates interviewed: 22 yes, 10 maybe, 8 no, 3 need review"><img class="hw-cd" src="img/hiw/s13-results.png" style="width:540px;border-radius:20px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="Dallas Healthcare Event, 43 candidates interviewed: 22 yes, 10 maybe, 8 no, 3 need review"><img class="hw-cd" src="img/hiw/m13-results.png" alt=""></div></li><li class="hw-st" id="track-results"><div class="hw-tx"><span class="hw-n" aria-hidden="true">14</span><h3>Track results across events</h3><p>Compare interviews scheduled, attendance, and candidates marked yes from event to event.</p></div><div class="hw-pic hw-big hw-col" role="img" aria-label="Analytics for all events: 124 interviews scheduled, 88% attendance rate, 53 marked yes. Three events compared by interview requests, interviews scheduled, interviews completed and candidates marked yes"><img class="hw-cd" src="img/hiw/s14-numbers.png" style="width:540px;border-radius:18px" alt=""><img class="hw-cd" src="img/hiw/s14-events.png" style="width:540px;border-radius:18px" alt=""></div><div class="hw-pic hw-sm" role="img" aria-label="Analytics for all events: 124 interviews scheduled, 88% attendance rate, 53 marked yes. Three events compared by interview requests, interviews scheduled, interviews completed and candidates marked yes"><img class="hw-cd" src="img/hiw/m14-events.png" alt=""></div></li></ol></div></div></div></section><section class="x-sec tq-sec"><div class="wrap"><h2 class="x-h">What employers say</h2><div class="tq"><figure class="tq-c tq-big"><div class="tq-r"><span class="tq-ev">Veteran hiring event</span><dl class="tq-n"><div><dt>51</dt><dd>Interviews conducted</dd></div><div><dt>14</dt><dd>Candidates marked yes</dd></div></dl></div><blockquote>"We've used JobFairX for three veterans events now. The candidates came prepared and were all qualified for the roles we were hiring for. We hired 14 engineers across those three events."</blockquote><figcaption><b>Recruiter</b><span>Tesla</span></figcaption></figure><figure class="tq-c"><div class="tq-r"><span class="tq-ev">Healthcare hiring event</span><dl class="tq-n"><div><dt>36</dt><dd>Interviews conducted</dd></div><div><dt>7</dt><dd>Candidates marked yes</dd></div></dl></div><blockquote>"My team hired two LPNs, three RNs, and two MAs at the hiring event. What a great way to meet candidates and move quickly through interviews."</blockquote><figcaption><b>Director of Talent Acquisition</b><span>Western Regional Medical Center</span></figcaption></figure><figure class="tq-c"><div class="tq-r"><span class="tq-ev">Entry-Level hiring event</span><dl class="tq-n"><div><dt>92</dt><dd>Interviews conducted</dd></div><div><dt>19</dt><dd>Candidates marked yes</dd></div></dl></div><blockquote>"This was our second event and we interviewed over 90 candidates in one day. The pre-scheduled interview times kept everything moving. We've already registered for the next one."</blockquote><figcaption><b>Senior Recruiter</b><span>Target</span></figcaption></figure></div></div></section><section class="sec aq-sec" aria-labelledby="t-aq"><div class="wrap faq-grid"><h2 class="x-h" id="t-aq">Questions about hiring events</h2><div class="faq"><details class="qa" open><summary><span>Do I need a booth or table?</span><i aria-hidden="true"></i></summary><p>No. There is no venue, booth, or table. You interview candidates in person at your address, on JobFairX video, or by phone.</p></details><details class="qa"><summary><span>What happens after I register?</span><i aria-hidden="true"></i></summary><p>You post your jobs, then choose your interview location, interview length, and interviewers. Candidate matching starts once your jobs are posted.</p></details><details class="qa"><summary><span>How many candidates can I expect?</span><i aria-hidden="true"></i></summary><p>It depends on your package. Starter (1 job) brings 20+ qualified candidates, Growth (up to 3 jobs) 60+, and Pro (up to 6 jobs) 100+. That counts candidates who request an interview and candidates who apply for your jobs. You choose who to interview. <a href="hiring-event-pricing.html">View packages</a></p></details><details class="qa"><summary><span>Are candidates local to the city where the event is held?</span><i aria-hidden="true"></i></summary><p>Yes, candidates are verified to be within 25 miles of the event city, so you’re connecting with local, relevant talent.</p></details><details class="qa"><summary><span>How do I register, and when should I sign up?</span><i aria-hidden="true"></i></summary><p>Open <a href="hiring-event-calendar.html">Upcoming hiring events</a>, select an event, and reserve your spot. Register at least one week ahead, so you have time to add interviewers and receive interview requests. If you’re buying a single event, registering more than 30 days before it saves $50.</p></details></div></div></section>
+<section class="closing" aria-labelledby="t-close">
+    <div class="wrap">
+      <div class="close-in cl-ring"><svg class="cl-rings" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="90" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/><circle cx="300" cy="300" r="160" stroke="#fff" stroke-opacity=".24" stroke-width="1.5"/><circle cx="300" cy="300" r="230" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><circle cx="300" cy="300" r="298" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/></svg><span class="cl-glow" aria-hidden="true"></span>
+        <div>
+          <h2 id="t-close">Find a hiring event in your&nbsp;city</h2>
+          <p>Register for an event, add your jobs, and AI starts matching candidates.</p>
+        </div>
+        <a class="btn btn-white" href="hiring-event-calendar.html">Explore upcoming hiring events</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="jfx-foot">
+  <div class="wrap jf-frame jf-map jf-groups jf-cols5">
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-product">Product<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-product"><li><a href="home.html">Hiring event platform</a></li><li><a href="hiring-event-calendar.html">Hiring event calendar</a></li><li><a href="hiring-event-pricing.html">Hiring event pricing</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-features">How it works<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-features"><li><a href="#match-candidates">AI candidate matching</a></li><li><a href="#schedule-interviews">Interview scheduling</a></li><li><a href="#lobby">Interview lobby</a></li><li><a href="#ai-notes">AI note taker</a></li><li><a href="#track-results">Analytics</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-events">Hiring events<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-events"><li><a href="healthcare-hiring.html">Healthcare</a></li><li><a href="entry-level-hiring.html">Entry-Level</a></li><li><a href="veteran-hiring.html">Veteran</a></li><li><a href="technology-hiring.html">Technology</a></li><li><a href="diversity-hiring.html">Diversity</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-resources">Resources<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-resources"><li><a href="help-center.html">Help Center</a></li><li><a href="hiring-event-faq.html">Hiring event FAQs</a></li></ul></div><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-company">Company<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-company"><li><a href="about-us.html">About us</a></li><li><a href="contact.html">Contact us</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-seekers">Job seekers<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-seekers"><li><a href="https://jobfairx.com/job-fairs-near-me" target="_blank" rel="noopener">Job fairs near me</a></li><li><a href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">Job fair calendar</a></li><li><a href="https://jobfairx.com/jobs" target="_blank" rel="noopener">Search jobs</a></li><li><a href="https://jobfairx.com/job-seeker-faqs" target="_blank" rel="noopener">FAQs</a></li><li><a href="help.html">Help Center</a></li></ul></div><div class="jf-where"><div class="jf-country" role="group" aria-label="Country"><a class="on" href="home.html" aria-current="true" data-country="us"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#B22234"/><path d="M0,0h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.47h60V42H0z" fill="#fff"/><rect width="24" height="22.62" fill="#3C3B6E"/><g fill="#fff"><circle cx="4" cy="3.77" r="1.2"/><circle cx="8" cy="3.77" r="1.2"/><circle cx="12" cy="3.77" r="1.2"/><circle cx="16" cy="3.77" r="1.2"/><circle cx="20" cy="3.77" r="1.2"/><circle cx="6" cy="7.08" r="1.2"/><circle cx="10" cy="7.08" r="1.2"/><circle cx="14" cy="7.08" r="1.2"/><circle cx="18" cy="7.08" r="1.2"/><circle cx="4" cy="10.39" r="1.2"/><circle cx="8" cy="10.39" r="1.2"/><circle cx="12" cy="10.39" r="1.2"/><circle cx="16" cy="10.39" r="1.2"/><circle cx="20" cy="10.39" r="1.2"/><circle cx="6" cy="13.7" r="1.2"/><circle cx="10" cy="13.7" r="1.2"/><circle cx="14" cy="13.7" r="1.2"/><circle cx="18" cy="13.7" r="1.2"/><circle cx="4" cy="17.01" r="1.2"/><circle cx="8" cy="17.01" r="1.2"/><circle cx="12" cy="17.01" r="1.2"/><circle cx="16" cy="17.01" r="1.2"/><circle cx="20" cy="17.01" r="1.2"/></g></svg>US</a><a href="ca/home.html" data-country="ca"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#fff"/><rect width="15" height="42" fill="#FF0000"/><rect x="45" width="15" height="42" fill="#FF0000"/><path d="M30 8l-2 4-4.5-.5 3 3.5-1 4.5L30 17l4.5 2.5-1-4.5 3-3.5-4.5.5z" fill="#FF0000"/><path d="M30 8l1.5 3h-3z" fill="#FF0000"/></svg>Canada</a></div><script>/* 2 Dec 2026: Canada opens this page on the Canada site; an event page opens the Canada calendar (build/country_switch.py) */(function(){var c=document.querySelector('.jf-country a[data-country="ca"]'),u=document.querySelector('.jf-country a[data-country="us"]');if(!c||!u)return;var f=location.pathname.split('/').pop();if(!/\.html$/.test(f)||f==='index.html')f='home.html';u.href=f;c.href='ca/'+(/^event-(technology|healthcare|entry-level|diversity|veteran)-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.html$/.test(f)?'hiring-event-calendar.html':f);})();</script></div></div>
+  <script>/* 20 Dec 2026: on phones each footer heading opens its links (build/footer_dec20.py) */(function(){var bs=document.querySelectorAll('.jfx-foot .jf-acc');function set(){var p=innerWidth<=760;bs.forEach(function(b){var c=b.closest('.jf-col');if(p){b.tabIndex=0;b.setAttribute('aria-expanded',c.classList.contains('open')?'true':'false')}else{b.tabIndex=-1;b.removeAttribute('aria-expanded')}})}bs.forEach(function(b){b.addEventListener('click',function(){if(innerWidth>760)return;b.closest('.jf-col').classList.toggle('open');set()})});set();addEventListener('resize',set)})();</script>
+  </div>
+  <div class="jf-legal">
+    <div class="wrap jf-frame jf-legal-in">
+      <span>Copyright 2026 JobFairX All Rights Reserved</span>
+      <span class="legal-links">
+        <a href="https://jobfairx.com/employer/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://jobfairx.com/employer/terms-and-conditions" target="_blank" rel="noopener">Terms and Conditions</a>
+        <button type="button" class="pc-open" aria-haspopup="dialog">Your Privacy Choices</button>
+      </span>
+      <span class="social">
+        <a href="https://www.linkedin.com/company/jobfairx.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-in"/></svg></a>
+        <a href="https://www.facebook.com/jobfairx" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* links to pages that are not part of this design stay put */
+  document.querySelectorAll('a.soon').forEach(function(a){
+    a.title = 'Not in this design yet';
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+
+  /* menus under the top bar: open on click, close on Escape, outside click, or a second click */
+  var navBtns = [].slice.call(document.querySelectorAll('.nav-btn[aria-controls]'));
+  function closeMenus(except){
+    navBtns.forEach(function(b){
+      if (b === except) return;
+      b.setAttribute('aria-expanded','false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+    });
+  }
+  navBtns.forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeMenus(b);
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.menu')) closeMenus(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ closeMenus(); setPhone(false); } });
+
+  /* phone menu */
+  var burger = document.querySelector('.burger'), pm = document.getElementById('pmenu');
+  function setPhone(on){
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+    burger.querySelector('use').setAttribute('href', on ? '#i-close' : '#i-menu');
+    pm.hidden = !on;
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setPhone(pm.hidden); });
+  pm.querySelectorAll('.pm-sec > button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var list = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true'); list.hidden = open;
+    });
+  });
+  pm.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click', function(){ setPhone(false); }); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1100 && !pm.hidden) setPhone(false); });
+
+  /* sliding rows: arrows and a count, shown only while the row is wider than the screen */
+  document.querySelectorAll('[data-slider]').forEach(function(row){
+    var ctl = row.nextElementSibling, prev = ctl.querySelector('[data-prev]'), next = ctl.querySelector('[data-next]'), count = ctl.querySelector('[data-count]');
+    var cards = row.children, n = cards.length;
+    function step(){ return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : row.clientWidth; }
+    function update(){
+      var i = Math.min(n, Math.round(row.scrollLeft / Math.max(1, step())) + 1);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) i = n;
+      count.textContent = i + '/' + n;
+      prev.disabled = row.scrollLeft <= 4;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    }
+    prev.addEventListener('click', function(){ row.scrollBy({left:-step(), behavior:'smooth'}); });
+    next.addEventListener('click', function(){ row.scrollBy({left:step(), behavior:'smooth'}); });
+    row.addEventListener('scroll', function(){ window.requestAnimationFrame(update); }, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+</script>
+<script>/* 2 Dec 2026, visual audit step 2, round 3: feature page top picture fits the words (build/spacing_dec2.py) */
+(function(){
+  function fit(){
+    var two = matchMedia('(min-width:1021px)').matches;
+    document.querySelectorAll('.f-hero .f-shot img').forEach(function(img){
+      img.style.width = '';
+      if (!two) return;
+      var p = img.parentElement, cs = getComputedStyle(p),
+          room = p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+          ar = img.naturalWidth ? img.naturalWidth / img.naturalHeight : img.getAttribute('width') / img.getAttribute('height'),
+          w = img.offsetWidth, h = w / ar;
+      if (h > room && room / h >= 0.8) img.style.width = Math.floor(room * ar) + 'px';
+    });
+  }
+  document.querySelectorAll('.f-hero .f-shot img').forEach(function(img){ img.addEventListener('load', fit); });
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
+<style id="privacy-choices-css">
+/* 17 Dec 2026, version 276, website audit (build/audit_fixes_dec17.py): Your Privacy Choices, the live site's pop-up in this design's style */
+html body .legal-links .pc-open{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:var(--ink-2);text-align:left;cursor:pointer}
+.legal-links .pc-open:hover{text-decoration:underline;text-underline-offset:3px}
+html.pcw-on{overflow:hidden}
+.pcw{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:24px;font-family:var(--f)}
+.pcw[hidden]{display:none}
+.pcw-back{position:absolute;inset:0;background:rgba(10,22,45,.55)}
+.pcw-box{position:relative;width:min(480px,100%);max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;padding:32px;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,20,60,.55)}
+html body #privacy-choices #pcw-title{margin:0;padding-right:48px;font-size:24px !important;line-height:1.3;font-weight:700 !important;letter-spacing:-.01em;color:var(--ink)}
+.pcw-box p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.pcw-x{position:absolute;right:20px;top:24px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:#F2F5FA;color:var(--ink);cursor:pointer}
+.pcw-x:hover{background:#E6ECF5}
+.pcw-x svg{width:20px;height:20px}
+.pcw-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.pcw-row b{font-size:16px;line-height:1.5;font-weight:600}
+.pcw-row .btn{flex:none;min-height:48px}
+@media (max-width:760px){.pcw{padding:16px}.pcw-box{padding:24px}.pcw-x{right:14px;top:16px}html body #privacy-choices #pcw-title{font-size:22px !important}}
+</style>
+<div class="pcw" id="privacy-choices" hidden><div class="pcw-back" data-pc-close></div><div class="pcw-box" role="dialog" aria-modal="true" aria-labelledby="pcw-title"><button type="button" class="pcw-x" data-pc-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><h2 id="pcw-title">Your Privacy Choices</h2><p>We use cookies and similar technologies to understand how visitors use our site and to follow up about our services. You can opt out at any time.</p><div class="pcw-row"><b role="status">Tracking is on</b><button type="button" class="btn">Opt out</button></div></div></div>
+<script>(function(){
+/* the design only shows the two states; on the real site this is the live site's own switch */
+var w=document.getElementById('privacy-choices'),st=w.querySelector('.pcw-row b'),sw=w.querySelector('.pcw-row .btn'),x=w.querySelector('.pcw-x'),root=document.documentElement,from=null,off=false,K='jfx-design-tracking-off';
+try{off=localStorage.getItem(K)==='1'}catch(e){}
+function draw(){st.textContent=off?'Tracking is off':'Tracking is on';sw.textContent=off?'Allow tracking':'Opt out'}
+function close(){w.hidden=true;root.classList.remove('pcw-on');if(from)from.focus()}
+document.querySelectorAll('.pc-open').forEach(function(b){b.addEventListener('click',function(){from=b;draw();w.hidden=false;root.classList.add('pcw-on');x.focus()})});
+w.querySelectorAll('[data-pc-close]').forEach(function(b){b.addEventListener('click',close)});
+sw.addEventListener('click',function(){off=!off;try{off?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(e){}draw()});
+document.addEventListener('keydown',function(e){if(w.hidden)return;if(e.key==='Escape'){close()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===x?sw:x).focus()}});
+})();</script>
+<style id="audit-cards-dec17">
+/* 17 Dec 2026, version 276, website audit (build/audit_fixes_dec17.py) */
+/* cards on tablets: packages three across, job title boxes two per line, matching steps with the picture beside the words */
+@media (min-width:761px) and (max-width:900px){
+  html body .cards.packs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:14px}
+  html body .packs .pack .card-body{padding:22px 18px}
+  html body .packs .pack .btn{padding-inline:8px;font-size:15px;white-space:nowrap}
+  html body .packs .pack.pop .tag{top:19px;right:12px;padding:3px 9px;font-size:12px;line-height:1.5}
+  html body .tseek .jcols3,html body .tseek .jcols3.searching{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+}
+@media (min-width:761px) and (max-width:1020px){
+  html body .steps:not(.cards){gap:44px}
+  html body .steps:not(.cards) .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);grid-template-rows:1fr auto auto 1fr;column-gap:36px}
+  html body .steps:not(.cards) .step .x-t{grid-column:1;grid-row:3;padding:0}
+  html body .steps:not(.cards) .step .x-t h3{padding:0}
+  html body .steps:not(.cards) .step .num{position:static;grid-column:1;grid-row:2;margin:0 0 14px}
+  html body .steps:not(.cards) .step .pic{grid-column:2;grid-row:1 / -1;align-self:center;max-width:none;margin:0}
+}
+@media (min-width:901px) and (max-width:1000px){html body .packs .pack .btn{padding-inline:8px;white-space:nowrap}}
+</style>
+<style id="audit-topbar-dec17">
+/* 17 Dec 2026, version 276, website audit (build/audit_fixes_dec17.py) */
+html body header.top .bar-right .btn-reg{gap:0}
+/* top bar, 1100 and narrower: Register stays in view; on phones Sign in moves into the menu */
+@media (max-width:1100px){html body header.top .bar-right .btn-reg{display:inline-flex}}
+@media (max-width:760px){
+  html body header.top .bar-right .btn-in{display:none}
+  html body header.top .bar-right .btn-reg{min-height:40px;padding:6px 18px;font-size:15px}
+  html body header.top .bar-right .btn-reg .rg-x{display:none}
+}
+.pmenu .pm-cta .pm-signin{display:none}
+@media (max-width:760px){.pmenu .pm-cta .pm-signin{display:inline-flex}}
+</style>
+<style id="audit-band-dec17">@media (max-width:760px){.closing .btn{padding-inline:16px!important;white-space:nowrap;gap:8px}}</style>
+<style id="audit-corners-dec17">@media (max-width:760px){
+html body .steps .card,html body .f-shot,html body .a-founder .pic,html body .ev-card{border-radius:24px}
+html body .hc-row,html body .hw-step,html body .qa details,html body .a-toc,html body .a-prose .hx-next li,html body .plogos li,html body .ev-row,html body .ev-row.tv-row,html body .tseek .jg{border-radius:16px}
+html body .f-shot img,html body .hc-pic,html body .bundle .tile,html body .ct-ico,html body .jf-country a{border-radius:12px}
+html body .shot img,html body .rcard .shot img{border-radius:12px 12px 0 0}
+}</style>
+<script id="scrolled-topbar-dec19-js">/* 19 Dec 2026, version 289 (build/scrolled_topbar_dec19.py) */(function(){var h=document.querySelector("header.top");if(!h||getComputedStyle(h).position!=="sticky")return;var on=null;function set(){var s=(window.scrollY||document.documentElement.scrollTop)>80;if(s===on)return;on=s;if(s){h.querySelectorAll(".nav .nav-btn[aria-expanded=\"true\"]").forEach(function(b){b.click()});}h.classList.toggle("is-scrolled",s);}window.addEventListener("scroll",set,{passive:true});window.addEventListener("resize",set);set();})();</script>
+<script id="demo-section-dec19-js">/* 19 Dec 2026, version 290 (build/demo_section_dec19.py): the demo plays in place; review copies play the design's own file, jobfairx.com plays the YouTube video named in data-video */(function(){var h=document.querySelector(".demo-sec .dv"),b=h&&h.querySelector(".dv-open");if(!b)return;b.addEventListener("click",function(){var v=document.createElement("video");v.src=h.getAttribute("data-src");v.controls=true;v.playsInline=true;v.setAttribute("controlslist","nodownload");v.setAttribute("aria-label","JobFairX demo video");h.replaceChildren(v);v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){})})})();</script>
+<script id="am26-js">
+(function(){var jp=document.getElementById('jp');if(!jp)return;var cs=[].slice.call(jp.querySelectorAll('.jp-c')),p=jp.querySelector('.jp-p'),ra=jp.querySelector('.jp-ra'),rb=jp.querySelector('.jp-rb'),da=jp.querySelector('.jp-da'),db=jp.querySelector('.jp-db'),svg=jp.querySelector('.jp-line');
+function mk(){var e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class','jp-ra');svg.appendChild(e);return e}
+var SA=[mk(),mk(),mk(),mk()],SB=[mk(),mk()];
+var S=1,ctl=document.querySelector('.jp-ctl');
+function fit(){var g=getComputedStyle(jp).display==='grid',W=(!g&&ctl)?ctl.getBoundingClientRect().width:0;S=(W&&W<1314)?W/1314:1;if(S<1){jp.style.width='1314px';jp.style.transformOrigin='0 0';jp.style.transform='scale('+S+')';jp.style.marginBottom=(jp.offsetHeight*(S-1))+'px'}else{jp.style.width='';jp.style.transform='';jp.style.marginBottom=''}}
+function R(e){var b=jp.getBoundingClientRect(),r=e.getBoundingClientRect();return{l:(r.left-b.left)/S,r:(r.right-b.left)/S,t:(r.top-b.top)/S,b:(r.bottom-b.top)/S,cx:((r.left+r.right)/2-b.left)/S,cy:((r.top+r.bottom)/2-b.top)/S}}
+function h(a,b){var dx=(b.l-a.r)/2;return'M'+a.r+' '+a.cy+' C'+(a.r+dx)+' '+a.cy+' '+(b.l-dx)+' '+b.cy+' '+b.l+' '+b.cy}
+function draw(){fit();if(getComputedStyle(jp).display==='grid')return;var keep=cs.map(function(c){var t=c.style.transform;c.style.transition='none';c.style.transform='none';return t});var r=cs.map(R);cs.forEach(function(c,i){c.style.transform=keep[i];c.offsetWidth;c.style.transition=''});
+function v(a,b){var dy=(b.t-a.b)/2;return'M'+a.cx+' '+a.b+' C'+a.cx+' '+(a.b+dy)+' '+b.cx+' '+(b.t-dy)+' '+b.cx+' '+b.t}
+var sa=[h(r[0],r[1]),h(r[1],r[3]),h(r[3],r[4]),v(r[4],r[5])],sb=[h(r[0],r[2]),h(r[2],r[3])];
+sa.forEach(function(d,i){SA[i].setAttribute('d',d)});sb.forEach(function(d,i){SB[i].setAttribute('d',d)});
+var d=sa.join(' ')+' '+sb.join(' ');
+p.setAttribute('d',d);return p.getTotalLength()}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tm,gen=0,on=false,seen=false,paused=false,hov=false,T=0,last=null,V=.15,DW=520,REST=2000;
+function steps(segs,stops,endDw){var a=[],t=0;stops.forEach(function(c,i){var d=(i===stops.length-1)?endDw:DW;a.push({c:c,a:t,b:t+d});t+=d;if(segs[i]){var L=segs[i].getTotalLength(),du=L/V;a.push({s:segs[i],L:L,a:t,b:t+du});t+=du}});a.T=t;return a}
+function stopLoop(){gen++;cs.forEach(function(c){c.classList.remove('jp-lit')});da.style.opacity=0;db.style.opacity=0}
+function startLoop(){if(rm)return;var L=draw();if(!L)return;var g=++gen,A=steps(SA,[0,1,3,4,5],DW*1.8),B=steps(SB,[0,2,3],DW),cyc=Math.max(A.T,B.T)+REST;last=null;
+requestAnimationFrame(function fr(t){if(g!==gen)return;if(last!==null&&!paused&&!hov)T+=Math.min(100,t-last);last=t;var x=T%cyc,lit={};
+[[A,da],[B,db]].forEach(function(q){var st=q[0],dot=q[1],shown=false;for(var i=0;i<st.length;i++){var e=st[i];if(x>=e.a&&x<e.b){if(e.s){var pt=e.s.getPointAtLength(e.L*(x-e.a)/(e.b-e.a));dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);shown=true}else lit[e.c]=1}}dot.style.opacity=shown?1:0});
+cs.forEach(function(c,i){c.classList.toggle('jp-lit',!!lit[i])});requestAnimationFrame(fr)})}
+function first(){seen=true;jp.classList.remove('jp-wait');var L=draw();if(L){p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='';p.style.strokeDashoffset=0}
+clearTimeout(tm);tm=setTimeout(function(){jp.classList.add('jp-done');p.style.strokeDasharray='';p.style.strokeDashoffset='';if(on){T=0;startLoop()}},2800)}
+draw();window.addEventListener('resize',function(){draw();if(on&&jp.classList.contains('jp-done')&&!rm){stopLoop();startLoop()}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if('IntersectionObserver'in window&&!rm){jp.classList.add('jp-wait');
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!on){on=true;if(!seen)first();else if(jp.classList.contains('jp-done'))startLoop()}})},{threshold:.3}).observe(jp);
+new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&on){on=false;stopLoop()}})},{threshold:0}).observe(jp);
+cs.forEach(function(c){c.addEventListener('mouseenter',function(){hov=true});c.addEventListener('mouseleave',function(){hov=false})});
+var bt=document.getElementById('jp-pz');if(bt){bt.hidden=false;bt.addEventListener('click',function(){paused=!paused;bt.setAttribute('aria-pressed',paused?'true':'false');bt.classList.toggle('is-off',paused);bt.querySelector('span').textContent=paused?'Play':'Pause'})}
+}else{jp.classList.add('jp-done')}
+var cl=document.querySelector('.close-in.cl-ring');if(cl&&!rm){var rg=cl.querySelector('.cl-rings'),gl=cl.querySelector('.cl-glow');cl.addEventListener('mousemove',function(e){var b=cl.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;rg.style.transform='translate('+((x/b.width-.5)*46)+'px,'+((y/b.height-.5)*30)+'px)';gl.style.opacity=1;gl.style.transform='translate('+x+'px,'+y+'px)'});cl.addEventListener('mouseleave',function(){rg.style.transform='';gl.style.opacity=0})}
+})();
+</script>
+<script id="how-it-works-dec26-js">
+(function(){
+  var dv=document.querySelector('.hw-top .dv'),db=dv&&dv.querySelector('.dv-open');
+  if(db)db.addEventListener('click',function(){var v=document.createElement('video');v.src=dv.getAttribute('data-src');v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('aria-label','How to Run Your Hiring Event on JobFairX');dv.innerHTML='';dv.appendChild(v);v.focus()});
+  var links=[].slice.call(document.querySelectorAll('.hw-toc a, .hw-jump-list a'));
+  var jump=document.querySelector('.hw-jump'),jn=jump&&jump.querySelector('.hw-jump-c i'),jt=jump&&jump.querySelector('.hw-jump-c b');
+  var steps=[].slice.call(document.querySelectorAll('.hw-st'));
+  if(!steps.length)return;
+  function mark(){
+    var y=window.innerHeight*.42,cur=steps[0];
+    steps.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s});
+    links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);
+      if(on&&jt&&a.parentNode.parentNode.parentNode.parentNode.className==='hw-jump-list'){jn.textContent=a.querySelector('i').textContent;jt.textContent=a.querySelector('span').textContent}});
+  }
+  /* the small-screen list: a tap on a step closes it; so does a tap outside it, or Escape */
+  if(jump){
+    jump.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.hw-jump-list a'))jump.open=false});
+    document.addEventListener('click',function(e){if(jump.open&&!jump.contains(e.target))jump.open=false});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&jump.open){jump.open=false;jump.querySelector('summary').focus()}});
+  }
+  var t=false;
+  window.addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){t=false;mark()})},{passive:true});
+  mark();
+  /* the How it works menu: each link opens its step, then the menu closes */
+  var menu=document.getElementById('m-features');
+  if(menu){menu.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.m-item');if(!a)return;
+    menu.hidden=true;var b=document.querySelector('[aria-controls="m-features"]');if(b)b.setAttribute('aria-expanded','false');
+  })}
+  /* the phone and tablet menu: a link opens its step and the menu closes */
+  var pm=document.getElementById('pmenu'),bg=document.querySelector('.burger');
+  if(pm&&bg){pm.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;
+    if(bg.getAttribute('aria-expanded')==='true')bg.click();
+  })}
+  /* each picture rises once as its step arrives */
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm||!('IntersectionObserver' in window))return;
+  steps.forEach(function(s){if(s.getBoundingClientRect().top>window.innerHeight*.9)s.classList.add('hw-wait')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('hw-wait');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  steps.forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
