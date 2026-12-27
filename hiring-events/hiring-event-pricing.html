@@ -1092,6 +1092,80 @@ html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
 html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </style>
+<style>/* 27 Dec 2026, the Contact us form under the blue band (build/contact_form_pages_dec27.py) */
+#contact-us{
+  --cp-ink:#0F172A; --cp-ink2:#334155; --cp-muted:#64748B; --cp-faint:#94A3B8;
+  --cp-line:#E2E8F0; --cp-line2:#CBD5E1; --cp-field:#F8FAFC; --cp-hover:#F1F5F9;
+  --cp-blue:#2563EB; --cp-blue-hover:#3B82F6; --cp-focus:#3B82F6; --cp-ring:rgba(59,130,246,.4);
+  --cp-red:#F87171; --cp-brand:#0044B3; --cp-white:#FFFFFF;
+  --cp-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06);
+}
+#contact-us .cp{position:relative}
+#contact-us .cp-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:46px;padding:8px 16px;
+  border:1px solid var(--cp-line);border-radius:12px;background:var(--cp-field);cursor:text;
+  transition:border-color .15s ease,box-shadow .15s ease}
+#contact-us .cp-box.has-tags{padding-left:8px}
+#contact-us .cp-box:focus-within{border-color:var(--cp-focus);box-shadow:0 0 0 2px var(--cp-ring)}
+#contact-us .cp.is-error .cp-box{border-color:var(--cp-red)}
+#contact-us .cp-tags{display:contents;list-style:none;margin:0;padding:0}
+#contact-us .cp-tag{display:inline-flex;align-items:center;gap:2px;height:28px;max-width:100%;padding:0 3px 0 10px;
+  border:1px solid var(--cp-line2);border-radius:8px;background:var(--cp-white);color:#1E293B;
+  font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+#contact-us .cp-tag span{overflow:hidden;text-overflow:ellipsis}
+#contact-us .cp-x{display:grid;place-items:center;flex:none;width:22px;height:22px;padding:0;border:0;border-radius:6px;
+  background:transparent;color:var(--cp-muted);cursor:pointer}
+#contact-us .cp-x svg{width:12px;height:12px}
+#contact-us .cp-x:hover{background:var(--cp-hover);color:var(--cp-ink)}
+#contact-us .cp-x:focus-visible{outline:2px solid var(--cp-focus);outline-offset:1px}
+#contact-us input.cp-input{flex:1 1 150px;min-width:150px;height:28px;margin:0;padding:0;border:0;border-radius:0;outline:0;
+  background:transparent;box-shadow:none;font:inherit;font-size:14px;line-height:28px;color:var(--cp-ink)}
+#contact-us input.cp-input:focus{border:0;outline:0;box-shadow:none}
+#contact-us input.cp-input::placeholder{color:var(--cp-faint);opacity:1}
+#contact-us .cp-menu{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;
+  background:var(--cp-white);border:1px solid var(--cp-line);border-radius:12px;box-shadow:var(--cp-shadow);
+  max-height:296px;overflow:auto;overscroll-behavior:contain}
+#contact-us .cp-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:8px;
+  font-size:14px;color:var(--cp-ink2);cursor:pointer;user-select:none}
+#contact-us .cp-opt b{font-weight:600;color:var(--cp-ink)}
+#contact-us .cp-opt.is-active{background:var(--cp-hover)}
+#contact-us .cp-opt[aria-selected="true"]{color:var(--cp-ink);font-weight:500}
+#contact-us .cp-check{display:block;flex:none;width:16px;height:16px;color:var(--cp-blue);visibility:hidden}
+#contact-us .cp-opt[aria-selected="true"] .cp-check{visibility:visible}
+#contact-us .cp-empty{padding:10px 12px;font-size:14px;color:var(--cp-muted)}
+#contact-us .cp.is-error .cp3-row select:invalid,#contact-us .cp.is-error .cp3-row select.is-empty{border-color:var(--cp-red)}
+#contact-us .ct-card{padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--bg);box-shadow:0 34px 70px -48px rgba(0,36,91,.45);scroll-margin-top:96px}
+#contact-us .ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+#contact-us .fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+#contact-us .fld.full{grid-column:1 / -1}
+#contact-us .fld label{font-size:15px;font-weight:600;color:var(--ink)}
+#contact-us .fld label i{font-style:normal;color:#C62828}
+#contact-us .fld input:not(.cp-input),#contact-us .fld select,#contact-us .fld textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--f)}
+#contact-us .fld select{appearance:none;-webkit-appearance:none;padding-right:40px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%235B6478' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink-2)}
+#contact-us .fld select:valid{color:var(--ink)}
+#contact-us .fld textarea{min-height:120px;resize:vertical}
+#contact-us .fld input:not(.cp-input):focus,#contact-us .fld select:focus,#contact-us .fld textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,68,179,.15)}
+#contact-us .fld.is-error input,#contact-us .fld.is-error select{border-color:#E5484D}
+#contact-us .fld-err{margin:0;font-size:13px;color:#C62828}
+#contact-us .fld .btn{width:100%;min-height:52px;margin-top:6px}
+#contact-us .ct-legal{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+#contact-us .ct-legal a{color:var(--ink-2)}
+#contact-us .ct-done{display:grid;justify-items:start;gap:12px;padding:24px 8px}
+#contact-us .ct-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#E7F6EE;color:#0B7A4B}
+#contact-us .ct-ok svg{width:28px;height:28px}
+#contact-us .ct-done h2{font-size:28px;font-weight:700}
+#contact-us .ct-done p{font-size:17px;color:var(--ink-2)}
+#contact-us .cpage .cp-box{min-height:50px;padding:6px 14px;border-color:var(--line);border-radius:12px;background:var(--bg)}
+#contact-us .cpage .cp-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,68,179,.15)}
+#contact-us .cpage .cp.is-error .cp-box{border-color:#E5484D}
+#contact-us .cpage .cp-input{font:400 16px/1.4 var(--f);color:var(--ink)}
+@media (max-width:760px){#contact-us .ct-card{padding:22px 18px}#contact-us .ct-form{grid-template-columns:1fr}#contact-us .ct-card{order:2}}
+@media (min-width:761px){body #contact-us .fld .btn{ min-height:48px }body #contact-us .ct-card,body #contact-us .hw-step.on,body #contact-us .a-photo,body #contact-us .ev-card,body #contact-us .a-prose img,body #contact-us .shot img,body #contact-us .rcard .shot img{ box-shadow:0 34px 70px -44px rgba(0,36,91,.5) }body #contact-us .e-price .e-off,body #contact-us .ev-card .ev-price .e-off,body #contact-us .psave,body #contact-us .ep-facts .ico,body #contact-us .ct-ok,body #contact-us .sm .ct-ok,body #contact-us .ep-badge{ color:#146C43 }body #contact-us .ct-ok,body #contact-us .sm .ct-ok,body #contact-us .ep-badge{ background:#E7F5EC }}
+#contact-us [hidden]{display:none!important}
+.ev-ct-p{margin-top:16px;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:420px}
+@media (min-width:761px){#contact-us{padding-bottom:40px}}
+@media (min-width:761px){#contact-us{padding-top:112px}}
+@media (max-width:760px){#contact-us{padding-top:72px}}
+</style>
 </head>
 <body id="top">
 
@@ -1214,6 +1288,9 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
     </div>
   </section>
 <section class="closing" aria-labelledby="t-close"><div class="wrap"><div class="close-in"><div><h2 id="t-close">Ready to start hiring?</h2><p>Join 4,000+ employers interviewing candidates at our hiring events.</p></div><a class="btn btn-white" href="hiring-event-calendar.html">See upcoming hiring events <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
+<!-- 27 Dec 2026, the Contact us form under the blue band (build/contact_form_pages_dec27.py) -->
+<section class="sec ev-ct" id="contact-us" aria-labelledby="t-ct"><div class="wrap faq-grid"><div><h2 class="h-big" id="t-ct">Contact us</h2><p class="ev-ct-p">Tell us about yourself so we can get you started with the right resource. We&#39;ll be in touch soon to discuss your hiring goals.</p></div><div class="ct-card"><form class="ct-form" novalidate><div class="fld"><label for="fn">First name <i aria-hidden="true">*</i></label><input id="fn" type="text" autocomplete="given-name" required data-msg="First name is required"><p class="fld-err" hidden>First name is required</p></div><div class="fld"><label for="ln">Last name <i aria-hidden="true">*</i></label><input id="ln" type="text" autocomplete="family-name" required data-msg="Last name is required"><p class="fld-err" hidden>Last name is required</p></div><div class="fld"><label for="em">Business email <i aria-hidden="true">*</i></label><input id="em" type="email" autocomplete="email" required data-msg="Business email is required"><p class="fld-err" hidden>Business email is required</p></div><div class="fld"><label for="co">Company name <i aria-hidden="true">*</i></label><input id="co" type="text" autocomplete="organization" required data-msg="Company name is required"><p class="fld-err" hidden>Company name is required</p></div><div class="fld full"><label for="ct-cityInput" id="ct-cityLabel">What cities are you interested in attending a hiring event? <i aria-hidden="true">*</i></label><div class="cp" data-variant="tags"><div class="cp-box"><ul class="cp-tags" aria-label="Cities you picked"></ul><input id="ct-cityInput" class="cp-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ct-cityList" autocomplete="off" spellcheck="false" placeholder="Search by city (e.g. Dallas, TX)"></div><ul id="ct-cityList" class="cp-menu" role="listbox" aria-multiselectable="true" aria-labelledby="ct-cityLabel" hidden></ul><p class="cp-error fld-err" hidden>Select at least one city</p></div></div><div class="fld full"><label for="ms">How can we help you?</label><textarea id="ms" rows="5"></textarea></div><div class="fld full"><button class="btn" type="submit">Send message</button><p class="ct-legal">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p></div></form><div class="ct-done" hidden><span class="ct-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>Message received</h2><p>Thank you for reaching out. We reply within one business day.</p><button class="btn btn-line" type="button">Send another message</button></div></div></div></section>
+<!-- /27 Dec 2026 Contact us form -->
 <script>(function(){var D={"starter": {"one": 495, "rows": {"5": {"per": 470, "total": 2350, "save": 125}, "10": {"per": 445, "total": 4450, "save": 500}, "15": {"per": 420, "total": 6300, "save": 1125}, "25": {"per": 395, "total": 9875, "save": 2500}, "40": {"per": 365, "total": 14600, "save": 5200}, "50": {"per": 345, "total": 17250, "save": 7500}, "75": {"per": 320, "total": 24000, "save": 13125}, "100": {"per": 297, "total": 29700, "save": 19800}}}, "growth": {"one": 895, "rows": {"5": {"per": 850, "total": 4250, "save": 225}, "10": {"per": 805, "total": 8050, "save": 900}, "15": {"per": 760, "total": 11400, "save": 2025}, "25": {"per": 715, "total": 17875, "save": 4500}, "40": {"per": 655, "total": 26200, "save": 9600}, "50": {"per": 620, "total": 31000, "save": 13750}, "75": {"per": 575, "total": 43125, "save": 24000}, "100": {"per": 537, "total": 53700, "save": 35800}}}, "pro": {"one": 1495, "rows": {"5": {"per": 1420, "total": 7100, "save": 375}, "10": {"per": 1345, "total": 13450, "save": 1500}, "15": {"per": 1270, "total": 19050, "save": 3375}, "25": {"per": 1195, "total": 29875, "save": 7500}, "40": {"per": 1095, "total": 43800, "save": 16000}, "50": {"per": 1045, "total": 52250, "save": 22500}, "75": {"per": 970, "total": 72750, "save": 39375}, "100": {"per": 897, "total": 89700, "save": 59800}}}};var seg=document.querySelector('.ep-seg');
 function m(n){return '$'+n.toLocaleString('en-US')}
 function set(n){seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.n===n))});
@@ -1764,5 +1841,19 @@ html body .f-shot img,html body .hc-pic,html body .bundle .tile,html body .ct-ic
 html body .shot img,html body .rcard .shot img{border-radius:12px 12px 0 0}
 }</style>
 <script id="scrolled-topbar-dec19-js">/* 19 Dec 2026, version 289 (build/scrolled_topbar_dec19.py) */(function(){var h=document.querySelector("header.top");if(!h||getComputedStyle(h).position!=="sticky")return;var on=null;function set(){var s=(window.scrollY||document.documentElement.scrollTop)>80;if(s===on)return;on=s;if(s){h.querySelectorAll(".nav .nav-btn[aria-expanded=\"true\"]").forEach(function(b){b.click()});}h.classList.toggle("is-scrolled",s);}window.addEventListener("scroll",set,{passive:true});window.addEventListener("resize",set);set();})();</script>
+<!-- 27 Dec 2026, Contact us form scripts (build/contact_form_pages_dec27.py) -->
+<script>(function(){var c=document.querySelector('.ct-card'),f=c.querySelector('form'),d=c.querySelector('.ct-done'),cp=f.querySelector('.cp');
+function err(el,msg){var w=el.closest('.fld'),p=w.querySelector('.fld-err');w.classList.toggle('is-error',!!msg);if(p){p.hidden=!msg;if(msg)p.textContent=msg}}
+function check(el){var v=(el.value||'').trim();if(!v)return el.dataset.msg;if(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return 'Enter a valid business email';return ''}
+f.querySelectorAll('[data-msg]').forEach(function(el){el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){if(el.closest('.fld').classList.contains('is-error'))err(el,check(el))})});
+f.addEventListener('citieschange',function(){if(+(cp.dataset.count||0)>0){cp.classList.remove('is-error');cp.querySelector('.cp-error').hidden=true}});
+f.addEventListener('submit',function(e){e.preventDefault();var first=null;
+f.querySelectorAll('[data-msg]').forEach(function(el){var m=check(el);err(el,m);if(m&&!first)first=el});
+var noCity=!(+(cp.dataset.count||0)>0);cp.classList.toggle('is-error',noCity);cp.querySelector('.cp-error').hidden=!noCity;if(noCity&&!first)first=cp.querySelector('.cp-input');
+if(first){first.focus();return}f.hidden=true;d.hidden=false;c.scrollIntoView({block:'start',behavior:'smooth'})});
+d.querySelector('button').addEventListener('click',function(){f.reset();cp.querySelectorAll('.cp-x').forEach(function(x){x.click()});
+f.querySelectorAll('.fld').forEach(function(w){w.classList.remove('is-error');var p=w.querySelector('.fld-err');if(p&&!p.classList.contains('cp-error'))p.hidden=true});
+cp.classList.remove('is-error');cp.querySelector('.cp-error').hidden=true;d.hidden=true;f.hidden=false})})();</script>
+<!-- /27 Dec 2026 Contact us form scripts -->
 </body>
 </html>
