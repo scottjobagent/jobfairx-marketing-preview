@@ -1646,7 +1646,9 @@ body .hw-body .hw-tx p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(
 .hw-pic{padding:24px}
 }
 .hw-jump{display:none}
-/* tablets, phones and the narrowest computer screens: the same list in one bar that stays under the top bar */
+/* tablets and the narrowest computer screens (761 to 1,179): the same list in one bar that stays under the top bar.
+   The bar is one line: the step's number and name, then the arrow. The words "On this page" are not shown; screen readers still hear them.
+   Phones (760 and narrower) have no bar: see the 760 block. Scott approved both on 26 December 2026. */
 @media (max-width:1179px){
 .hw-grid{grid-template-columns:minmax(0,1fr)}
 .hw-toc{display:none}
@@ -1655,7 +1657,7 @@ body .hw-body .hw-tx p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(
 .hw-jump summary{display:flex;align-items:center;gap:12px;height:52px;padding:0 var(--gut-r) 0 var(--gut);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .hw-jump summary::-webkit-details-marker{display:none}
 .hw-jump summary:focus-visible{outline:3px solid #2563EB;outline-offset:-4px}
-.hw-jump-l{flex:none;font-size:14px;line-height:1.2;color:var(--ink-2);padding-right:12px;border-right:1px solid var(--line-soft)}
+.hw-jump-l{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hw-jump-c{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:1.2;color:var(--ink)}
 .hw-jump-c i{flex:none;font-style:normal;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums}
 .hw-jump-c b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1682,17 +1684,10 @@ body .hw-body .hw-tx p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(
 .hw-pic.hw-photo img{max-width:none}
 }
 @media (max-width:760px){
-.fpage .hw-body{padding-top:40px}
-.hw-jump{margin-bottom:0}
-.hw-jump summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "c v";align-content:center;align-items:center;gap:3px 12px;height:58px}
-.hw-jump-l{grid-area:l;font-size:12.5px;padding:0;border:0}
-.hw-jump-c{grid-area:c}
-.hw-jump-v{grid-area:v}
-.hw-jump-list{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0;padding-bottom:16px;max-height:calc(100vh - 146px)}
-.hw-jump-g{margin:14px 0 4px}
-.hw-jump-list a{min-height:38px}
-.hw-part{scroll-margin-top:147px}
-.hw-st{scroll-margin-top:155px}
+.fpage .hw-body{padding-top:72px}
+.hw-jump{display:none}
+.hw-part{scroll-margin-top:89px}
+.hw-st{scroll-margin-top:97px}
 .hw-top .btns .btn{width:100%}
 .hw-part+.hw-part{margin-top:72px}
 .hw-k{font-size:14px;margin-bottom:10px}
