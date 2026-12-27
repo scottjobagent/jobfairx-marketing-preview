@@ -883,11 +883,11 @@ html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
 html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </style>
 <style>/* 27 Dec 2026: the section buttons lock under the top bar and mark the section being read (build/help_after_event_dec27.py) */
-@media (min-width:761px){body .hc-bar{position:sticky;top:73px;z-index:30}
+@media all{body .hc-bar{position:sticky;top:73px;z-index:30}
 body .h-sec{scroll-margin-top:158px}
 body .hc-bar .hc-chips a.on{border-color:var(--blue);background:#E8F0FE;color:var(--blue)}
 body .hc-bar .hc-chips a.on i{background:#fff}}
-@media (min-width:761px) and (max-width:1100px){body .hc-bar{padding:14px 0}
+@media (max-width:1100px){body .hc-bar{padding:14px 0}
 body .hc-bar .hc-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 body .hc-bar .hc-chips::-webkit-scrollbar{display:none}
 body .hc-bar .hc-chips a{white-space:nowrap}
@@ -1159,7 +1159,7 @@ html body .shot img,html body .rcard .shot img{border-radius:12px 12px 0 0}
 <script>/* 27 Dec 2026: marks the section being read on the locked buttons (build/help_after_event_dec27.py) */
 (function(){var bar=document.querySelector('.hc-bar');if(!bar)return;var row=bar.querySelector('.hc-chips');
 var links=[].slice.call(row.querySelectorAll('a[href^="#"]'));var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
-var mq=window.matchMedia('(min-width:761px)'),cur=-2,wait=0;
+var mq={matches:true},cur=-2,wait=0;
 function mark(){wait=0;var on=-1;if(mq.matches){on=0;var line=Math.max(bar.getBoundingClientRect().bottom+8,window.innerHeight*.35);
 for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<=line)on=i}
 if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-2)on=secs.length-1}
