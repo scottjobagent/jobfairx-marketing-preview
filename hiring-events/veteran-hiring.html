@@ -1756,6 +1756,85 @@ html body .sk-pic.shot img{width:calc(100% - 72px);max-height:calc(100% - 72px)}
 @media (min-width:761px){#contact-us{padding-top:112px}}
 @media (max-width:760px){#contact-us{padding-top:72px}}
 </style>
+<style id="type-cards-dec28">
+/* 28 Dec 2026: five cards in How it works' order, words at the top left, no numbers (build/type_cards_dec28.py) */
+.sk-card.sk-w{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:28px 32px 26px}
+.sk-wh{display:flex;align-items:center;gap:16px;flex:none}
+.sk-wh .step-label{display:block;margin-bottom:2px}
+.sk-w3{flex:1;min-height:0;container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;align-content:center;column-gap:24px;row-gap:14px}
+.sk-wt{position:relative;height:200px;border-radius:18px;overflow:hidden;background:var(--navy)}
+.sk-wt>img.sk-ph{display:block;width:100%;height:100%;object-fit:cover}
+.sk-wv>img.sk-ph{object-position:50% 20%}
+.sk-wp>img.sk-ph{object-position:40% 40%}
+.sk-wt .sk-me{position:absolute;right:14px;bottom:14px;width:76px;height:76px;border-radius:14px;object-fit:cover;border:3px solid #fff}
+.sk-call{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,calc(100% - 40px));background:#fff;border-radius:16px;padding:14px 16px;color:var(--ink)}
+.sk-call-r{display:flex;align-items:center;gap:12px}
+.sk-call-r img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.sk-call-r b{display:block;font-size:16px;line-height:1.25;font-weight:600}
+.sk-call-r span{display:block;font-size:14.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap}
+.sk-call-g{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:999px;background:#1B7F4F;color:#fff;font-size:15px;font-weight:600}
+.sk-call-g svg{width:17px;height:17px}
+.sk-wc b{display:block;font-size:19px;line-height:1.3;font-weight:600;color:var(--ink)}
+.sk-wc span{display:block;margin-top:2px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+@media (min-width:1101px){.sk-wt{height:min(calc(var(--sk-h) - 226px),calc((100cqw - 48px) / 3.36))}}
+@media (max-width:760px){.sk-card.sk-w{padding:16px 16px 22px;gap:16px}.sk-w3{column-gap:10px;row-gap:8px}.sk-wt{height:120px;border-radius:12px}.sk-wt .sk-me,.sk-call-g,.sk-call-r div{display:none}.sk-call{width:auto;padding:8px;border-radius:50%}.sk-wc b{font-size:15px}.sk-wc span{font-size:13px;line-height:1.4}}
+.sk-card:nth-child(5) .sk-pic.shot{background-color:#2563EB}
+.sk-card:nth-child(5){--sk-c:#2563EB}
+@media (min-width:1101px){.sk-sec .sk{--sk-step:40px}}
+/* the two How it works pictures are always shown whole, never trimmed */
+@media (min-width:761px){html body .sk-pic.shot.sk-pw img{width:auto;max-width:calc(100% - 48px);object-fit:contain;aspect-ratio:auto}}
+@media (min-width:1101px){html body .sk-pic.shot.sk-pw img{max-width:calc(100% - 72px)}}
+@media (min-width:1101px){
+  .sk-sec .sk{--sk-h:clamp(480px,calc(100vh - 200px),600px)}
+  .sk-sec .sk-card:not(.sk-w){grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:24px 24px 24px 32px}
+  .sk-sec .sk-card:not(.sk-w) .sk-tx{order:1;align-self:start;padding-top:4px}
+  .sk-sec .sk-card:not(.sk-w) .sk-pic{order:2}
+  .sk-sec .sk-tx .step-label{margin-bottom:-8px}
+}
+.sk-sec .sk-card:not(.sk-w) .sk-tx{order:1}
+.sk-sec .sk-card:not(.sk-w) .sk-pic{order:2}
+@media (min-width:761px) and (max-width:1100px){
+  /* tablet: every card the same height, so a card always covers the one under it */
+  .sk-sec .sk{--sk-h:460px}
+  .sk-sec .sk-card{height:var(--sk-h)}
+  .sk-sec .sk-card:not(.sk-w){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:20px 20px 20px 28px}
+  .sk-sec .sk-card:not(.sk-w) .sk-tx{align-self:start;padding-top:6px}
+  .sk-sec .sk-tx .step-label{margin-bottom:-8px}
+  .sk-sec .sk-pic.shot{height:calc(var(--sk-h) - 40px)}
+  .sk-card.sk-w{padding:26px 28px 22px;gap:18px}
+  .sk-w3{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;column-gap:16px;row-gap:12px}
+  .sk-wt{height:auto;min-height:0}
+  .sk-wp>img.sk-ph{object-position:31% 40%}
+  .sk-call{width:calc(100% - 24px);padding:12px 10px;text-align:center}
+  .sk-call-r{flex-direction:column;gap:6px}
+  .sk-call-r img{width:44px;height:44px}
+  .sk-call-r b{font-size:15px}.sk-call-r span{font-size:14px}
+  .sk-call-g{margin-top:10px;padding:8px 6px;font-size:14px;gap:6px}
+  .sk-wc b{font-size:17px}.sk-wc span{font-size:15px;line-height:1.45}
+}
+@media (max-width:760px){
+  /* phone: card 1 becomes three rows, a small picture with its words beside it */
+  .sk-card.sk-w{padding:20px 16px 22px;gap:16px}
+  .sk-wh{padding:0 8px}
+  .sk-w3{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto;column-gap:14px;row-gap:14px;align-items:center;padding:0 8px}
+  .sk-w3>.sk-wt:nth-child(1){grid-area:1/1}.sk-w3>.sk-wt:nth-child(2){grid-area:2/1}.sk-w3>.sk-wt:nth-child(3){grid-area:3/1}
+  .sk-w3>.sk-wc:nth-child(4){grid-area:1/2}.sk-w3>.sk-wc:nth-child(5){grid-area:2/2}.sk-w3>.sk-wc:nth-child(6){grid-area:3/2}
+  .sk-wt{height:88px;border-radius:12px}
+  .sk-wt .sk-me{display:block;width:30px;height:30px;right:6px;bottom:6px;border-width:2px;border-radius:8px}
+  .sk-call{display:flex;align-items:center;gap:8px;width:auto;padding:6px;border-radius:999px}
+  .sk-call-r img{width:34px;height:34px}
+  .sk-call-r div{display:none}
+  .sk-call-g{display:flex;margin:0;padding:0;width:34px;height:34px;font-size:0;gap:0}
+  .sk-wc b{font-size:17px}.sk-wc span{font-size:15px;line-height:1.45}
+  .sk-sec .sk-tx .step-label{margin-bottom:-6px}
+  .sk-card.sk-w{padding-top:16px}
+  .sk-wh .step-label{margin-bottom:4px}
+  /* phone: every picture is shown whole inside its colored block */
+  .sk-sec .sk-pic.shot{height:auto;padding:20px}
+  html body .sk-sec .sk-pic.shot img{position:static;display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:10px}
+  html body .sk-sec .sk-pic.shot img[src*="-lobby"],html body .sk-sec .sk-pic.shot img[src*="-results"]{aspect-ratio:1400/924;object-fit:cover;object-position:top}
+}
+</style>
 </head>
 <body id="top">
 
@@ -1916,7 +1995,7 @@ html body .sk-pic.shot img{width:calc(100% - 72px);max-height:calc(100% - 72px)}
 
   <section class="sec sk-sec" aria-labelledby="t-how">
     <div class="wrap"><div class="sec-head"><h2 class="h-big" id="t-how">Hiring events built around interviews</h2></div>
-      <ol class="sk"><li class="sk-card" style="--i:0"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Confirm interview requests</span><span class="sk-bl">Matched candidates</span></div><div class="shot sk-pic"><img src="img/how-veteran-lobby.png" alt="Candidates awaiting your response in the lobby: each candidate&#x27;s job and requested time, with Accept and Decline"></div><div class="sk-tx"><span class="sk-n" aria-hidden="true">1</span><span class="step-label">Matched candidates</span><h3 class="sk-t">Confirm interview requests</h3><p>Registered candidates matched to your open roles request interviews. Accept each request, or turn on auto-accept.</p><a class="go" href="interview-scheduling.html" aria-label="Learn more: Confirm interview requests">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></li><li class="sk-card" style="--i:1"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Schedule interviews with applicants</span><span class="sk-bl">Applicants</span></div><div class="shot sk-pic"><img src="img/help/schedule-window.png" alt="Schedule with a candidate: choose video, phone or in person, then set the interview date and time"></div><div class="sk-tx"><span class="sk-n" aria-hidden="true">2</span><span class="step-label">Applicants</span><h3 class="sk-t">Schedule interviews with applicants</h3><p>Candidates who can’t make your interview hours apply instead. Review each applicant and choose who to interview.</p><a class="go" href="interview-scheduling.html#applicants" aria-label="Learn more: Schedule interviews with applicants">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></li><li class="sk-card" style="--i:2"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Interview in person, video, or phone</span><span class="sk-bl">Interview location</span></div><div class="shot sk-pic"><img src="img/how-format.png" alt="How do you want to interview candidates? Video, In-Person, or Phone"></div><div class="sk-tx"><span class="sk-n" aria-hidden="true">3</span><span class="step-label">Interview location</span><h3 class="sk-t">Interview in person, video, or phone</h3><p>Meet candidates in person at your location, by video on JobFairX, through your own meeting link like Microsoft Teams, or by phone.</p><a class="go" href="interview-formats.html" aria-label="Learn more: Interview in person, video, or phone">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></li><li class="sk-card" style="--i:3"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Event performance summary</span><span class="sk-bl">After the event</span></div><div class="shot sk-pic"><img src="img/how-veteran-results.png" alt="Analytics for one event: interviews scheduled, attendance rate, couldn’t make it, and marked yes, then interviews by time on the event day"></div><div class="sk-tx"><span class="sk-n" aria-hidden="true">4</span><span class="step-label">After the event</span><h3 class="sk-t">Event performance summary</h3><p>See who interviewed each candidate, the yes, maybe, and no results, and any candidates who couldn’t make their interview. Then message candidates or schedule follow-up interviews.</p><a class="go" href="event-performance-summary.html" aria-label="Learn more: Event Performance Summary">Learn more <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></li></ol>
+      <ol class="sk"><li class="sk-card sk-w" style="--i:0"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Set your interview location</span><span class="sk-bl">Before the event</span></div><div class="sk-wh"><div><span class="step-label">Before the event</span><h3 class="sk-t">Set your interview location</h3></div></div><div class="sk-w3"><div class="sk-wt sk-wv"><img class="sk-ph" src="img/candidate-1.jpg" alt="A candidate on a JobFairX video call"><img class="sk-me" src="img/candidate-3.jpg" alt="The interviewer"></div><div class="sk-wt sk-wp"><img class="sk-ph" src="img/stand-in/event-day-in-person.jpg" alt="An interviewer and a candidate talking across a table"></div><div class="sk-wt" role="img" aria-label="A phone interview: the candidate’s name and number with a Call candidate button"><div class="sk-call"><div class="sk-call-r"><img src="img/faces/face-2.jpg" alt=""><div><b>Tamara Williams</b><span>(312) 555-0183</span></div></div><div class="sk-call-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.900.7 2.800a1.500 1.500 0 0 1-.4 1.600L8.200 10a14 14 0 0 0 5.800 5.800l1.300-1.200a1.500 1.500 0 0 1 1.600-.4c.9.3 1.800.6 2.800.7a1.500 1.500 0 0 1 1.300 1.500z"/></svg>Call candidate</div></div></div><div class="sk-wc"><b>Video</b><span>On JobFairX, or through your own meeting link like Microsoft Teams.</span></div><div class="sk-wc"><b>In person</b><span>Meet candidates at your location.</span></div><div class="sk-wc"><b>Phone</b><span>Call each candidate at the scheduled time.</span></div></div></li><li class="sk-card" style="--i:1"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Interview only qualified candidates</span><span class="sk-bl">Before the event</span></div><div class="sk-tx"><span class="step-label">Before the event</span><h3 class="sk-t">Interview only qualified candidates</h3><p>Add your must-have questions to each job. Only candidates who meet your requirements can request an interview.</p></div><div class="shot sk-pic sk-pw"><img src="img/how-veteran-musthaves.png" alt="Your must-haves for a job, and three interview requests that each show Meets requirements"></div></li><li class="sk-card" style="--i:2"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Schedule interviews</span><span class="sk-bl">Before the event</span></div><div class="sk-tx"><span class="step-label">Before the event</span><h3 class="sk-t">Schedule interviews</h3><p>Fill your schedule by accepting interview requests individually or turning on auto-accept. Candidates who can’t attend the event can still apply, and you can schedule interviews with each one outside event hours.</p></div><div class="shot sk-pic"><img src="img/how-veteran-lobby.png" alt="Candidates awaiting your response in the lobby: each candidate&#x27;s job and requested time, with Accept and Decline"></div></li><li class="sk-card" style="--i:3"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Run interviews from your lobby</span><span class="sk-bl">Event day</span></div><div class="sk-tx"><span class="step-label">Event day</span><h3 class="sk-t">Run interviews from your lobby</h3><p>See which candidates are waiting to interview, interviewing, or interviewed. Start each interview beside the candidate’s name.</p></div><div class="shot sk-pic sk-pw"><img src="img/how-veteran-waiting.png" alt="The event lobby: three candidates waiting to interview, each with a Start interview button"></div></li><li class="sk-card" style="--i:4"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Track event performance</span><span class="sk-bl">After the event</span></div><div class="sk-tx"><span class="step-label">After the event</span><h3 class="sk-t">Track event performance</h3><p>Compare scheduled interviews, attendance, and the number of candidates your team marked yes across events.</p></div><div class="shot sk-pic"><img src="img/how-veteran-results.png" alt="Analytics for one event: interviews scheduled, attendance rate, couldn’t make it, and marked yes, then interviews by time on the event day"></div></li></ol>
       <p class="t-reg"><a class="btn btn-line" href="hiring-event-calendar.html">Register for an event <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></p>
     </div>
   </section>
