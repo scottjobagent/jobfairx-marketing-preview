@@ -1825,6 +1825,50 @@ html body .sk-pic.shot img{width:calc(100% - 72px);max-height:calc(100% - 72px)}
   .sk-sec.ev-sk .sk-card{top:calc(24px + var(--i)*var(--sk-step))}
 }
 </style>
+<style id="flow-fill-dec28">
+/* 28 Dec 2026 drawing: one 5 s round; at 3.0 s the button turns to "Interview scheduled" and all four faces land 0.1 s apart; held to 4.94 s */
+@media (prefers-reduced-motion:no-preference){
+@keyframes fl11-go{0%{transform:translateX(-22px);opacity:0}1.2%,15.2%{opacity:1}17%{transform:translateX(100px);opacity:0}100%{transform:translateX(100px);opacity:0}}
+@keyframes fl11-back{0%,42%{transform:translateX(100px);opacity:0}43.2%,57.6%{opacity:1}59%{transform:translateX(-22px);opacity:0}100%{transform:translateX(-22px);opacity:0}}
+@keyframes flp11-go{0%{transform:translateX(-30px);opacity:0}1.2%,15.2%{opacity:1}17%{transform:translateX(40px);opacity:0}100%{transform:translateX(40px);opacity:0}}
+@keyframes flp11-back{0%,42%{transform:translateX(26px);opacity:0}43.2%,57.6%{opacity:1}59%{transform:translateX(-40px);opacity:0}100%{transform:translateX(-40px);opacity:0}}
+@keyframes fl11-sq1{0%,5%{transform:scale(1)}8%{transform:scale(1.14)}11%,100%{transform:scale(1)}}
+@keyframes fl11-sq2{0%,47.2%{transform:scale(1)}50.4%{transform:scale(1.14)}53.6%,100%{transform:scale(1)}}
+@keyframes fl11-face{0%,17%{transform:translateY(0)}20%{transform:translateY(-6px)}23%,100%{transform:translateY(0)}}
+@keyframes fl11-drop{0%,28%{transform:translateY(0);opacity:1}28.8%{transform:translateY(-12px);opacity:.35}32%{transform:translateY(0);opacity:1}33.2%{transform:translateY(-3px)}34.4%,100%{transform:translateY(0);opacity:1}}
+@keyframes fl11-pop100{0%,40%{transform:scale(1);background-color:rgba(0,68,179,0)}43%{transform:scale(1.3);background-color:rgba(0,68,179,.14)}46.4%{transform:scale(1);background-color:rgba(0,68,179,.14)}52%,100%{transform:scale(1);background-color:rgba(0,68,179,0)}}
+@keyframes fl11-btn{0%,59%{background-color:#0044B3;box-shadow:inset 0 0 0 1.5px #0044B3}60%,98.75%{background-color:#fff;box-shadow:inset 0 0 0 1.5px #0044B3}100%{background-color:#0044B3;box-shadow:inset 0 0 0 1.5px #0044B3}}
+@keyframes fl11-b1{0%,59%{opacity:1}60%,98.75%{opacity:0}100%{opacity:1}}
+@keyframes fl11-b2{0%,59%{opacity:0}60%,98.75%{opacity:1}100%{opacity:0}}
+@keyframes fl11-pop{0%,59.6%{scale:1}61.6%{scale:1.13}64.8%,100%{scale:1}}
+@keyframes fl11-ring{0%,59.9%{outline-color:rgba(22,163,74,0);outline-offset:0}60.2%{outline-color:rgba(22,163,74,.75);outline-offset:0}68.8%,100%{outline-color:rgba(22,163,74,0);outline-offset:11px}}
+@keyframes fl11-c1{0%,60%{opacity:0;transform:scale(.3)}62.4%{opacity:1;transform:scale(1.2)}65.4%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+@keyframes fl11-c2{0%,62%{opacity:0;transform:scale(.3)}64.4%{opacity:1;transform:scale(1.2)}67.4%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+@keyframes fl11-c3{0%,64%{opacity:0;transform:scale(.3)}66.4%{opacity:1;transform:scale(1.2)}69.4%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+@keyframes fl11-c4{0%,66%{opacity:0;transform:scale(.3)}68.4%{opacity:1;transform:scale(1.2)}71.4%,98.8%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-arrow::after{animation-name:fl11-go;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-arrow.back::after{animation-name:fl11-back}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-line .fl-dot{animation-name:flp11-go;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-arrow.back .fl-line .fl-dot{animation-name:flp11-back}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-arrow .fl-sq{animation-name:fl11-sq1;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-arrow.back .fl-sq{animation-name:fl11-sq2}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-faces img{animation-name:fl11-face;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-ic{animation-name:fl11-drop;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-100{animation-name:fl11-pop100;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-btn>.fl-b1{animation-name:fl11-b1;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-btn>.fl-b2{animation-name:fl11-b2;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-act>.fl-btn{animation-name:fl11-btn,fl11-pop,fl11-ring;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-sched>img:nth-child(1){animation-name:fl11-c1;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-sched>img:nth-child(2){animation-name:fl11-c2;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-sched>img:nth-child(3){animation-name:fl11-c3;animation-duration:5s}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-sched>img:nth-child(4){animation-name:fl11-c4;animation-duration:5s}
+}
+/* narrowest phones: four faces must stay inside the card (at 360 wide the fourth stood 4 px outside) */
+@media (max-width:389px){
+html body .flow.flow.flow.flow.flow.flow.flow .fl-sched>img{width:24px;height:24px}
+html body .flow.flow.flow.flow.flow.flow.flow .fl-sched>img+img{margin-left:-8px}
+}
+</style>
 </head>
 <body id="top">
 
