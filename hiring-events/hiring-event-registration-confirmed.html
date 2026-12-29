@@ -159,6 +159,18 @@ h1{margin-top:24px;font-size:34px;line-height:1.12}.back+h1{margin-top:6px}.lead
 .sel2{display:inline-block}.sel2 select{width:auto;height:40px;padding:0 36px 0 16px;font-size:15px}.sel2 svg{right:12px;top:11px;width:18px;height:18px}
 }
 @media(max-width:359px){.steps{font-size:13px;gap:4px}.steps li+li::before{display:none}}
+
+/* 29 Dec 2026: the savings in the order box. One event more than 30 days away: $50 off early registration.
+   5 or more events: the Pricing page's price per event, and the line says what this order gets. 2 to 4 events: the regular price.
+   Choose your package: one small line names the next step. */
+.s dl div:not(.tot){padding:4px 0}
+.s dl div:not(.tot):first-child{padding-top:11px}
+.s dl .sav dt,.s dl .sav dd{color:#146C43;font-weight:500}
+.s dl .sav dd{white-space:nowrap}
+.s dl div:not(.tot)+.tot{margin-top:7px;border-top:1px solid var(--soft)}
+.s .nxt{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--ink-2);text-align:left}
+.s .nxt[hidden]{display:none}
+@media(max-width:359px){.s dl .sav dt,.s dl .sav dd{font-size:14px;letter-spacing:-.01em}}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><a href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="119" height="24"></a></div></header>
@@ -180,7 +192,21 @@ function pk(o, i){ return o.x[i] || o.p; }
 function mixed(o){ return Object.keys(o.x).length > 0; }
 function money(n){ return '$' + n.toLocaleString('en-US'); }
 function tail(o){ var x = Object.keys(o.x).map(function(k){ return k + '.' + o.x[k]; }); return '#e=' + o.e.join(',') + '&p=' + o.p + (x.length ? '&x=' + x.join(',') : ''); }
-function sum(o){ return o.e.reduce(function(s, i){ return s + D[pk(o, i)].one; }, 0); }
+var EARLY = [37, 38, 39, 40, 41, 42, 43, 44, 45], TIERS = [[100, 40, {"growth": 537, "pro": 897, "starter": 297}], [75, 35, {"growth": 575, "pro": 970, "starter": 320}], [50, 30, {"growth": 620, "pro": 1045, "starter": 345}], [40, 26, {"growth": 655, "pro": 1095, "starter": 365}], [25, 20, {"growth": 715, "pro": 1195, "starter": 395}], [15, 15, {"growth": 760, "pro": 1270, "starter": 420}], [10, 10, {"growth": 805, "pro": 1345, "starter": 445}], [5, 5, {"growth": 850, "pro": 1420, "starter": 470}]];
+function reg(o){ return o.e.reduce(function(s, i){ return s + D[pk(o, i)].one; }, 0); }
+/* the saving on this order, if any */
+function deal(o){ var n = o.e.length, t = null, i;
+  if (n === 1 && EARLY.indexOf(o.e[0]) >= 0) return {label: 'Early registration', off: 50, sub: false};
+  for (i = 0; i < TIERS.length; i++) if (n >= TIERS[i][0]){ t = TIERS[i]; break; }
+  if (!t) return null;
+  return {label: t[1] + '% off for ' + n + ' events', sub: true, off: o.e.reduce(function(s, j){ var k = pk(o, j); return s + D[k].one - t[2][k]; }, 0)}; }
+/* the next step up, for an order of 2 or more events: "Add 4 more events to save 10%." */
+function next(o){ var n = o.e.length, t = null, i, k;
+  if (n < 2) return '';
+  for (i = 0; i < TIERS.length; i++) if (TIERS[i][0] > n) t = TIERS[i];
+  if (!t || t[0] > E.length) return '';
+  k = t[0] - n; return 'Add ' + k + ' more event' + (k === 1 ? '' : 's') + ' to save ' + t[1] + '%.'; }
+function sum(o){ var d = deal(o); return reg(o) - (d ? d.off : 0); }
 /* one row per event: the event, its package, its price. Several events on the Package step: the package is a menu. */
 function summary(o, onpick){ var n = o.e.length, many = n > 1, ul = document.getElementById('evs'); ul.innerHTML = '';
   o.e.forEach(function(i){ var li = document.createElement('li'), k = pk(o, i); li.innerHTML = '<div class="w"><b></b><span class="c"></span><span class="t"></span></div><div class="pk"></div><em class="pr"></em>';
@@ -192,6 +218,11 @@ function summary(o, onpick){ var n = o.e.length, many = n > 1, ul = document.get
     else { d.innerHTML = '<em class="nm"></em>'; d.querySelector('.nm').textContent = D[k].name; }
     li.querySelector('.pr').textContent = money(D[k].one); ul.appendChild(li); });
   document.getElementById('evh').textContent = many ? 'Events (' + n + ')' : 'Event';
+  var dl = document.getElementById('dl'), tot = dl.querySelector('.tot'), dd = deal(o), mo = document.getElementById('nxt');
+  [].slice.call(dl.querySelectorAll('div:not(.tot)')).forEach(function(x){ dl.removeChild(x); });
+  function line(c, a, b){ var r = document.createElement('div'); r.className = c; r.innerHTML = '<dt></dt><dd></dd>'; r.firstChild.textContent = a; r.lastChild.textContent = b; dl.insertBefore(r, tot); }
+  if (dd){ if (dd.sub) line('sub', 'Subtotal', money(reg(o))); line('sav', dd.label, '\u2212' + money(dd.off)); }
+  if (mo){ mo.textContent = next(o); mo.hidden = !mo.textContent; }
   document.getElementById('total').textContent = money(sum(o)); var t2 = document.getElementById('total2'); if (t2) t2.textContent = money(sum(o));
   [].forEach.call(document.querySelectorAll('[data-go]'), function(a){ a.setAttribute('href', a.getAttribute('data-go') + tail(o)); }); }
 var o = st(); summary(o); if (o.e.length > 1){ document.getElementById('ld').textContent = 'Next, post your jobs for each event.'; document.getElementById('end').textContent = 'The app opens here, on the jobs for your first event. It isn’t part of this design.'; }

@@ -160,6 +160,30 @@ h1{margin-top:24px;font-size:34px;line-height:1.12}.back+h1{margin-top:6px}.lead
 }
 @media(max-width:359px){.steps{font-size:13px;gap:4px}.steps li+li::before{display:none}}
 
+/* 29 Dec 2026: the savings in the order box. One event more than 30 days away: $50 off early registration.
+   5 or more events: the Pricing page's price per event, and the line says what this order gets. 2 to 4 events: the regular price.
+   Choose your package: one small line names the next step. */
+.s dl div:not(.tot){padding:4px 0}
+.s dl div:not(.tot):first-child{padding-top:11px}
+.s dl .sav dt,.s dl .sav dd{color:#146C43;font-weight:500}
+.s dl .sav dd{white-space:nowrap}
+.s dl div:not(.tot)+.tot{margin-top:7px;border-top:1px solid var(--soft)}
+.s .nxt{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--ink-2);text-align:left}
+.s .nxt[hidden]{display:none}
+@media(max-width:359px){.s dl .sav dt,.s dl .sav dd{font-size:14px;letter-spacing:-.01em}}
+
+/* 29 Dec 2026: on computers every event shows (nothing scrolls inside the order box); while the box's own button is off the
+   screen, the total and the button are pinned along the bottom of the window */
+@media(min-width:1101px){
+.g.up .side .s{max-height:none}
+.g.up .evs{overflow:visible;min-height:0;margin-right:0;padding-right:0}
+.bar.on{display:flex;align-items:center;justify-content:flex-end;gap:28px;position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px max(24px,calc((100vw - 1362px)/2 + 24px));background:#fff;border-top:1px solid var(--soft);box-shadow:0 -6px 20px rgba(22,32,51,.07)}
+.bar.on .tot2{display:flex;flex-direction:column;align-items:flex-end;margin:0;line-height:1.2}
+.bar.on .tot2 span{font-size:14px;color:var(--ink-2)}
+.bar.on .tot2 b{font-size:22px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.bar.on .btn{flex:0 0 auto;width:auto;min-width:280px;margin:0;text-decoration:none}
+}
+
 /* build, 29 Dec 2026: long dates and the Pro price stay on one line at 1,101 to 1,280 */
 @media(max-width:1280px) and (min-width:1101px){.g.tight{grid-template-columns:minmax(0,1fr) 372px}.pack .price{gap:6px}.pack .price b{font-size:25px}}
 </style></head>
@@ -169,7 +193,7 @@ h1{margin-top:24px;font-size:34px;line-height:1.12}.back+h1{margin-top:6px}.lead
 <h1>Choose your package</h1>
 <p class="lead" id="ld">One flat rate per event, with no per-candidate fees.</p>
 <div class="packs" role="radiogroup" aria-label="Package"><label class="pack"><input type="radio" name="p" value="starter"><span class="dot" aria-hidden="true"></span><h3>Starter</h3><p class="for">For small teams</p><p class="price"><b>$495</b><span>per event</span></p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Promote 1 job</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>20+ qualified candidates</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose between video, in-person, and phone interviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>2 interviewers</span></li></ul></label><label class="pack pop"><span class="tag">Popular</span><input type="radio" name="p" value="growth"><span class="dot" aria-hidden="true"></span><h3>Growth</h3><p class="for">For growing teams</p><p class="price"><b>$895</b><span>per event</span></p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Promote up to 3 jobs</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>60+ qualified candidates</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose between video, in-person, and phone interviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Up to 5 interviewers</span></li></ul></label><label class="pack"><input type="radio" name="p" value="pro"><span class="dot" aria-hidden="true"></span><h3>Pro</h3><p class="for">For large teams</p><p class="price"><b>$1,495</b><span>per event</span></p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Promote up to 6 jobs</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>100+ qualified candidates</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose between video, in-person, and phone interviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited interviewers</span></li></ul></label></div></div>
-<div class="side"><section class="s" aria-labelledby="sl" aria-live="polite"><div class="sh"><h2 id="sl">Your order</h2><a data-go="hiring-event-registration.html" href="hiring-event-registration.html">Change events</a></div><div class="cols"><span id="evh">Events</span><span>Package</span><span>Price</span></div><ul class="evs" id="evs"></ul><dl id="dl"><div class="tot"><dt>Total</dt><dd id="total"></dd></div></dl><a class="btn" data-go="hiring-event-registration-checkout.html" href="hiring-event-registration-checkout.html">Continue to checkout</a></section></div></div>
+<div class="side"><section class="s" aria-labelledby="sl" aria-live="polite"><div class="sh"><h2 id="sl">Your order</h2><a data-go="hiring-event-registration.html" href="hiring-event-registration.html">Change events</a></div><div class="cols"><span id="evh">Events</span><span>Package</span><span>Price</span></div><ul class="evs" id="evs"></ul><dl id="dl"><div class="tot"><dt>Total</dt><dd id="total"></dd></div></dl><p class="nxt" id="nxt" hidden></p><a class="btn" data-go="hiring-event-registration-checkout.html" href="hiring-event-registration-checkout.html">Continue to checkout</a></section></div></div>
 <div class="bar"><p class="tot2"><span>Total</span><b id="total2"></b></p><a class="btn" data-go="hiring-event-registration-checkout.html" href="hiring-event-registration-checkout.html">Continue to checkout</a></div></main>
 <script>(function(){
 var E = [["2026-12-01", "December 1, 2026", "Abbeville, AL", "Veteran"], ["2026-12-01", "December 1, 2026", "Chattanooga, TN", "Veteran"], ["2026-12-01", "December 1, 2026", "Honolulu, HI", "Veteran"], ["2026-12-01", "December 1, 2026", "Miami Gardens, FL", "Veteran"], ["2026-12-01", "December 1, 2026", "Pueblo, CO", "Veteran"], ["2026-12-01", "December 1, 2026", "Wichita, KS", "Veteran"], ["2026-12-01", "December 1, 2026", "Yonkers, NY", "Veteran"], ["2026-12-02", "December 2, 2026", "Arlington, TX", "Diversity"], ["2026-12-02", "December 2, 2026", "Bellevue, WA", "Diversity"], ["2026-12-02", "December 2, 2026", "Corona, CA", "Diversity"], ["2026-12-02", "December 2, 2026", "Louisville, KY", "Healthcare"], ["2026-12-02", "December 2, 2026", "Nashville, TN", "Diversity"], ["2026-12-02", "December 2, 2026", "Waterbury, CT", "Healthcare"], ["2026-12-02", "December 2, 2026", "West Valley City, UT", "Diversity"], ["2026-12-03", "December 3, 2026", "Antioch, CA", "Technology"], ["2026-12-03", "December 3, 2026", "Fort Collins, CO", "Technology"], ["2026-12-03", "December 3, 2026", "Fresno, CA", "Technology"], ["2026-12-03", "December 3, 2026", "Gainesville, FL", "Technology"], ["2026-12-03", "December 3, 2026", "Pittsburgh, PA", "Technology"], ["2026-12-03", "December 3, 2026", "Roseville, CA", "Technology"], ["2026-12-03", "December 3, 2026", "St. Louis, MO", "Technology"], ["2026-12-04", "December 4, 2026", "Alexandria, VA", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Aurora, IL", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Eastern Region, US", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Fort Myers, FL", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Lakeland, FL", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Phoenix, AZ", "Healthcare"], ["2026-12-04", "December 4, 2026", "Surprise, AZ", "Entry-Level"], ["2026-12-04", "December 4, 2026", "West Palm Beach, FL", "Entry-Level"], ["2026-12-15", "December 15, 2026", "Chicago, IL", "Healthcare"], ["2026-12-15", "December 15, 2026", "Phoenix, AZ", "Diversity"], ["2026-12-17", "December 17, 2026", "Atlanta, GA", "Diversity"], ["2026-12-17", "December 17, 2026", "Dallas, TX", "Diversity"], ["2026-12-17", "December 17, 2026", "Denver, CO", "Diversity"], ["2026-12-17", "December 17, 2026", "Los Angeles, CA", "Diversity"], ["2026-12-17", "December 17, 2026", "Miami Gardens, FL", "Diversity"], ["2026-12-18", "December 18, 2026", "Houston, TX", "Entry-Level"], ["2027-01-12", "January 12, 2027", "New York City, NY", "Healthcare"], ["2027-01-12", "January 12, 2027", "Phoenix, AZ", "Healthcare"], ["2027-01-13", "January 13, 2027", "Dallas, TX", "Healthcare"], ["2027-01-13", "January 13, 2027", "Miami Gardens, FL", "Healthcare"], ["2027-01-13", "January 13, 2027", "Seattle, WA", "Healthcare"], ["2027-01-14", "January 14, 2027", "Atlanta, GA", "Healthcare"], ["2027-01-14", "January 14, 2027", "Chicago, IL", "Healthcare"], ["2027-01-26", "January 26, 2027", "New York City, NY", "Diversity"], ["2027-01-28", "January 28, 2027", "Miami, FL", "Diversity"]], D = {"starter": {"name": "Starter", "for": "For small teams", "one": 495, "list": ["Promote 1 job", "20+ qualified candidates", "Choose between video, in-person, and phone interviews", "2 interviewers"]}, "growth": {"name": "Growth", "for": "For growing teams", "one": 895, "list": ["Promote up to 3 jobs", "60+ qualified candidates", "Choose between video, in-person, and phone interviews", "Up to 5 interviewers"]}, "pro": {"name": "Pro", "for": "For large teams", "one": 1495, "list": ["Promote up to 6 jobs", "100+ qualified candidates", "Choose between video, in-person, and phone interviews", "Unlimited interviewers"]}}, ORDER = ['starter', 'growth', 'pro'];
@@ -183,7 +207,21 @@ function pk(o, i){ return o.x[i] || o.p; }
 function mixed(o){ return Object.keys(o.x).length > 0; }
 function money(n){ return '$' + n.toLocaleString('en-US'); }
 function tail(o){ var x = Object.keys(o.x).map(function(k){ return k + '.' + o.x[k]; }); return '#e=' + o.e.join(',') + '&p=' + o.p + (x.length ? '&x=' + x.join(',') : ''); }
-function sum(o){ return o.e.reduce(function(s, i){ return s + D[pk(o, i)].one; }, 0); }
+var EARLY = [37, 38, 39, 40, 41, 42, 43, 44, 45], TIERS = [[100, 40, {"growth": 537, "pro": 897, "starter": 297}], [75, 35, {"growth": 575, "pro": 970, "starter": 320}], [50, 30, {"growth": 620, "pro": 1045, "starter": 345}], [40, 26, {"growth": 655, "pro": 1095, "starter": 365}], [25, 20, {"growth": 715, "pro": 1195, "starter": 395}], [15, 15, {"growth": 760, "pro": 1270, "starter": 420}], [10, 10, {"growth": 805, "pro": 1345, "starter": 445}], [5, 5, {"growth": 850, "pro": 1420, "starter": 470}]];
+function reg(o){ return o.e.reduce(function(s, i){ return s + D[pk(o, i)].one; }, 0); }
+/* the saving on this order, if any */
+function deal(o){ var n = o.e.length, t = null, i;
+  if (n === 1 && EARLY.indexOf(o.e[0]) >= 0) return {label: 'Early registration', off: 50, sub: false};
+  for (i = 0; i < TIERS.length; i++) if (n >= TIERS[i][0]){ t = TIERS[i]; break; }
+  if (!t) return null;
+  return {label: t[1] + '% off for ' + n + ' events', sub: true, off: o.e.reduce(function(s, j){ var k = pk(o, j); return s + D[k].one - t[2][k]; }, 0)}; }
+/* the next step up, for an order of 2 or more events: "Add 4 more events to save 10%." */
+function next(o){ var n = o.e.length, t = null, i, k;
+  if (n < 2) return '';
+  for (i = 0; i < TIERS.length; i++) if (TIERS[i][0] > n) t = TIERS[i];
+  if (!t || t[0] > E.length) return '';
+  k = t[0] - n; return 'Add ' + k + ' more event' + (k === 1 ? '' : 's') + ' to save ' + t[1] + '%.'; }
+function sum(o){ var d = deal(o); return reg(o) - (d ? d.off : 0); }
 /* one row per event: the event, its package, its price. Several events on the Package step: the package is a menu. */
 function summary(o, onpick){ var n = o.e.length, many = n > 1, ul = document.getElementById('evs'); ul.innerHTML = '';
   o.e.forEach(function(i){ var li = document.createElement('li'), k = pk(o, i); li.innerHTML = '<div class="w"><b></b><span class="c"></span><span class="t"></span></div><div class="pk"></div><em class="pr"></em>';
@@ -195,6 +233,11 @@ function summary(o, onpick){ var n = o.e.length, many = n > 1, ul = document.get
     else { d.innerHTML = '<em class="nm"></em>'; d.querySelector('.nm').textContent = D[k].name; }
     li.querySelector('.pr').textContent = money(D[k].one); ul.appendChild(li); });
   document.getElementById('evh').textContent = many ? 'Events (' + n + ')' : 'Event';
+  var dl = document.getElementById('dl'), tot = dl.querySelector('.tot'), dd = deal(o), mo = document.getElementById('nxt');
+  [].slice.call(dl.querySelectorAll('div:not(.tot)')).forEach(function(x){ dl.removeChild(x); });
+  function line(c, a, b){ var r = document.createElement('div'); r.className = c; r.innerHTML = '<dt></dt><dd></dd>'; r.firstChild.textContent = a; r.lastChild.textContent = b; dl.insertBefore(r, tot); }
+  if (dd){ if (dd.sub) line('sub', 'Subtotal', money(reg(o))); line('sav', dd.label, '\u2212' + money(dd.off)); }
+  if (mo){ mo.textContent = next(o); mo.hidden = !mo.textContent; }
   document.getElementById('total').textContent = money(sum(o)); var t2 = document.getElementById('total2'); if (t2) t2.textContent = money(sum(o));
   [].forEach.call(document.querySelectorAll('[data-go]'), function(a){ a.setAttribute('href', a.getAttribute('data-go') + tail(o)); }); }
 var o = st(), radios = [].slice.call(document.querySelectorAll('.pack input'));
@@ -205,4 +248,15 @@ function paint(at){ radios.forEach(function(r){ r.checked = !mixed(o) && r.value
 function pick(i, v){ if (v === o.p) delete o.x[i]; else o.x[i] = v; var ks = o.e.map(function(j){ return pk(o, j); });
   if (ks.every(function(k){ return k === ks[0]; })){ o.p = ks[0]; o.x = {}; } paint(i); }
 radios.forEach(function(r){ r.addEventListener('change', function(){ o.p = r.value; o.x = {}; paint(); }); }); paint();})();</script>
+<script>(function(){
+var side = document.querySelector('.g.up .side'), btn = side && side.querySelector('.s .btn'), bar = document.querySelector('.bar'), wide = matchMedia('(min-width:1101px)');
+if (!side || !btn || !bar) return;
+/* a box taller than the window follows the page down until its button is in view, then stays */
+function fit(){ side.style.top = wide.matches ? Math.min(24, innerHeight - side.offsetHeight - 24) + 'px' : ''; see(); }
+/* the bar shows only while the box's own button is off the screen */
+function see(){ var r = btn.getBoundingClientRect(); bar.classList.toggle('on', wide.matches && (r.top < 0 || r.bottom > innerHeight)); }
+addEventListener('scroll', see, {passive: true}); addEventListener('resize', fit); addEventListener('load', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe(side);
+fit();
+})();</script>
 </body></html>
