@@ -48,9 +48,9 @@ body.tablet #site{width:820px;max-width:100%;border-inline:1px solid var(--line)
   var PAGES = {'events': 'hiring-event-calendar.html', 'pricing': 'hiring-event-pricing.html', 'order': 'hiring-event-order.html', 'contact': 'contact.html', 'about': 'about-us.html', 'help': 'help.html', 'faq': 'hiring-event-faq.html', 'technology': 'technology-hiring.html', 'healthcare': 'healthcare-hiring.html',
                'entry-level': 'entry-level-hiring.html', 'diversity': 'diversity-hiring.html', 'veteran': 'veteran-hiring.html'};
   /* 13 Dec 2026, version 229: #help opens the Help Center welcome page (help.html, job seekers or employers); the employer Help Center opens at #help-center */
-  var ALIAS = {'home-new': 'home.html'};
-  ['ai-candidate-matching', 'job-distribution', 'screening-questions', 'schedule-interviews', 'interview-scheduling', 'follow-up-interviews', 'candidate-messaging', 'automated-messages',
-   'in-person-check-in', 'interview-formats', 'interview-lobby', 'interviewers-and-panel-interviews', 'ai-note-taker', 'event-performance-summary', 'analytics', 'how-it-works']
+  /* 28 Dec 2026: the 14 feature pages are gone (his "Yes, take them out"); an old link to one opens that part of How it works */
+  var ALIAS = {'home-new': 'home.html', 'ai-candidate-matching': 'how-it-works.html#match-candidates', 'ai-note-taker': 'how-it-works.html#ai-notes', 'analytics': 'how-it-works.html#track-results', 'automated-messages': 'how-it-works.html#message-candidates', 'candidate-messaging': 'how-it-works.html#message-candidates', 'event-performance-summary': 'how-it-works.html#track-results', 'follow-up-interviews': 'how-it-works.html#follow-up-interviews', 'in-person-check-in': 'how-it-works.html#check-in', 'interview-formats': 'how-it-works.html#interview-location', 'interview-lobby': 'how-it-works.html#lobby', 'interview-scheduling': 'how-it-works.html#schedule-interviews', 'interviewers-and-panel-interviews': 'how-it-works.html#interviewers', 'job-distribution': 'how-it-works.html#share-jobs', 'schedule-interviews': 'how-it-works.html#schedule-interviews', 'screening-questions': 'how-it-works.html#screening-questions'};
+  ['how-it-works']
     .forEach(function (k) { PAGES[k] = k + '.html'; });
   var site = document.getElementById('site');
   /* 28 Nov 2026: each event page opens at #<its file name>, e.g. #event-technology-fresno-ca-2026-12-03 */

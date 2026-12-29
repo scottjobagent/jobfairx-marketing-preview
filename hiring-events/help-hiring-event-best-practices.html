@@ -928,6 +928,31 @@ html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
 html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </style>
+<style>/* this guide: links inside the article in regular weight, still blue and underlined (28 Dec 2026) */
+.a-prose a{font-weight:400}
+/* the two job description examples, one under the other */
+.bp-ex{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:6px 0 16px}
+.bp-ex-card{padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;line-height:1.6}
+.bp-ex-card.bp-ex-good{border-color:rgba(0,68,179,.4);background:#F7FAFF}
+.bp-ex-label{display:block;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.bp-ex-good .bp-ex-label{color:var(--blue)}
+.a-prose .bp-ex-card p{margin:0 0 6px}.a-prose .bp-ex-card > :last-child{margin-bottom:0}
+.a-prose .bp-ex-card .bp-ex-title{font-size:18px;font-weight:600}
+.a-prose .bp-ex-card .bp-ex-meta{margin:0;color:var(--ink-2)}
+.a-prose .bp-ex-card .bp-ex-h{margin:14px 0 4px;font-weight:600}
+.a-prose .bp-ex-card ul{margin:0 0 6px;padding-left:22px}.a-prose .bp-ex-card li{margin:0 0 2px}
+@media (max-width:760px){.bp-ex-card{padding:16px}}
+/* who wrote this guide */
+.a-meta a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.bp-author{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;margin:44px 0 0;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:#fff;scroll-margin-top:96px}
+.bp-author-pic{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#E8F0FE;color:var(--blue);font-size:24px;font-weight:700;letter-spacing:.02em}
+.bp-author-label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.a-prose .bp-author p{margin:0 0 8px;font-size:16px;line-height:1.6}
+.a-prose .bp-author .bp-author-name{margin:4px 0 0;font-size:19px;font-weight:600}
+.a-prose .bp-author .bp-author-role{color:var(--ink-2)}
+.a-prose .bp-author .bp-author-link{margin:0}
+@media (max-width:760px){.bp-author{grid-template-columns:56px minmax(0,1fr);gap:14px;padding:18px}.bp-author-pic{width:56px;height:56px;font-size:19px}}
+</style>
 </head>
 <body id="top">
 
@@ -1030,79 +1055,124 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </div>
 
 <main class="hpage">
-<section class="h-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="help-center.html">Employer Help Center</a></li><li><a href="help-center.html#getting-started">Getting started</a></li><li aria-current="page">Hiring event best practices</li></ol></nav><div class="g-top"><div class="h-head a-head"><h1>Hiring event best practices</h1><p class="lead">Use these tips to fill your interview schedule, give every candidate a good experience and follow up with the ones you want to hire. The tips follow your event in order: setup, before the event, event day and after the event.</p><p class="a-meta">Employer guide · 6-minute read</p></div><img class="g-pic" src="img/stand-in/best-practices.jpg" alt="A hiring team planning together around a laptop" width="1200" height="675"></div><div class="a-grid"><nav class="a-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#setup">Set up your event</a></li><li><a href="#runup">Before the event</a></li><li><a href="#day">Event day</a></li><li><a href="#after">After the event</a></li><li><a href="#checklist">Checklist before your event</a></li><li><a href="#next">What to do next</a></li></ol></nav><div class="a-prose">
+<section class="h-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="help-center.html">Employer Help Center</a></li><li><a href="help-center.html#getting-started">Getting started</a></li><li aria-current="page">Hiring event best practices</li></ol></nav><div class="g-top"><div class="h-head a-head"><h1>Hiring event best practices</h1><p class="lead">Use these tips to fill your interview schedule, give every candidate a good experience and follow up with the ones you want to hire. The tips follow your event in order: setup, before the event, event day and after the event.</p><p class="a-meta">By <a href="#author">Scott Lobenberg</a> · Employer guide · 8-minute read</p></div><img class="g-pic" src="img/stand-in/best-practices.jpg" alt="A hiring team planning together around a laptop" width="1200" height="675"></div><div class="a-grid"><nav class="a-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#setup">Set up your event</a></li><li><a href="#runup">Before the event</a></li><li><a href="#day">Event day</a></li><li><a href="#after">After the event</a></li><li><a href="#checklist">Checklist before your event</a></li><li><a href="#next">What to do next</a></li></ol></nav><div class="a-prose">
    
   <h2 id="setup">Set up your event</h2>
 
-  <h3>Book only the interviews your team can cover</h3>
-  <p>Each time slot has a set number of interviews candidates can book. If you set four interviews at 11:00, four candidates can arrive at 11:00, and you need four interviewers ready.</p>
-  <p>If no one can cover a time slot, set it to zero. Candidates can’t book a closed time slot, so no one waits for an interview that won’t happen. See <a href="help-creating-and-editing-events.html#interview-details">Interview
+  <h3>Write a complete job description</h3>
+  <p>AI matches candidates to each job from what you post. The more complete your job post, the better the match.</p>
+  <p>Fill in every field: job type, pay, benefits, shift and weekly schedule. Then write the job description in three parts:</p>
+  <ul>
+    <li>About the job: two or three sentences on what the job is and where.</li>
+    <li>Responsibilities: five to seven tasks the person does day to day.</li>
+    <li>Requirements: the must-haves, such as education, years of experience, a license or a certification.</li>
+  </ul>
+  <p>Use short sentences and bullet points, so candidates can scan it.</p>
+  <div class="bp-ex">
+    <div class="bp-ex-card">
+      <span class="bp-ex-label">Incomplete</span>
+      <p class="bp-ex-title">Medical Assistant</p>
+      <p>We’re looking for a hard-working team player to join our growing practice. Duties include patient care and other duties as assigned. Must have good communication skills. Competitive pay.</p>
+    </div>
+    <div class="bp-ex-card bp-ex-good">
+      <span class="bp-ex-label">Complete</span>
+      <p class="bp-ex-title">Medical Assistant</p>
+      <p class="bp-ex-meta">Full-time · $19 to $23 an hour · Day shift · Monday to Friday</p>
+      <p class="bp-ex-meta">Benefits: health insurance, dental insurance, 401(k), paid time off</p>
+      <p class="bp-ex-h">About the job</p>
+      <p>Help our providers care for about 25 patients a day at our family medicine clinic in Dallas.</p>
+      <p class="bp-ex-h">Responsibilities</p>
+      <ul>
+        <li>Bring patients to exam rooms and take vital signs.</li>
+        <li>Update medical history and medications in the patient’s record.</li>
+        <li>Give injections and draw blood as directed by the provider.</li>
+        <li>Schedule follow-up visits and send referrals.</li>
+        <li>Clean and restock exam rooms between patients.</li>
+      </ul>
+      <p class="bp-ex-h">Requirements</p>
+      <ul>
+        <li>Medical assistant certification (CMA or RMA).</li>
+        <li>1 year of experience in a clinic or doctor’s office.</li>
+        <li>Current CPR certification.</li>
+        <li>High school diploma or GED.</li>
+      </ul>
+    </div>
+  </div>
+  <p>The complete one tells a candidate what the job is and whether they qualify.</p>
+  <p>To post or edit a job, see <a href="help-creating-and-editing-events.html#posting-a-job">Creating and editing events</a>.</p>
+  <h3>Open more interviews than your team can run at once</h3>
+  <p>Each time slot has a set number of interviews candidates can book. Some candidates won’t make their interview, so open more than your team can run at the same time.</p>
+  <p>If your team can run three interviews at a time, open five in each time slot. To keep every interviewer busy back to back, open six.</p>
+  <p>Candidates who arrive don’t mind a short wait to meet your team, and JobFairX lets them know you’re in another interview.</p>
+  <p>If no one can cover a time slot, set it to zero. Candidates can’t book a closed time slot. See <a href="help-creating-and-editing-events.html#interview-details">Interview
     details</a>.</p>
   <figure>
-    <a class="hx-shot" href="img/help/bp-time-slots-live.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/bp-time-slots-live.png" width="790" height="545" loading="lazy" decoding="async"
-         alt="An event’s eight time slots, each set to three interviews, with the total: 24 interviews across 8 open time slots."></a>
-    <figcaption><b>Interview details.</b> Eight time slots with three interviews each: 24 interviews in all.</figcaption>
+    <a class="hx-shot" href="img/help/bp-time-slots-closed.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/bp-time-slots-closed.png" width="790" height="527" loading="lazy" decoding="async"
+         alt="An event’s eight time slots. Seven are set to three interviews. The last is set to zero and marked Closed. The total reads 21 interviews across 7 open time slots."></a>
+    <figcaption><b>Interview details.</b> Seven time slots with three interviews each and one closed: 21 interviews in all.</figcaption>
   </figure>
   <h3>Choose your interview location and interview length</h3>
   <p>Your interview location and interview length apply to every interview at your event. To use a different interview location for one candidate, reschedule that interview. See <a href="help-interview-location.html">Choosing your interview location</a> and <a href="help-interview-slot-length.html">Choosing your interview length</a>.</p>
   <ul>
-    <li><strong>Video:</strong> the easiest for candidates. They join a JobFairX video call with nothing to download and no link to manage.</li>
-    <li><strong>Phone:</strong> you call each candidate at their scheduled time, so leave a few minutes between calls.</li>
-    <li><strong>In-person:</strong> fill in the address and the <span class="hx-ui">How to attend</span> box. Both go into every candidate’s confirmation, so clear directions help candidates arrive on time.</li>
+    <li>Video: the most convenient for candidates. They join a JobFairX video call with nothing to download and no link to manage.</li>
+    <li>Phone: you call each candidate at their scheduled time, so leave a few minutes between calls.</li>
+    <li>In-person: fill in the address and the How to attend box. Both are in each candidate’s confirmation and reminders, so clear directions help candidates arrive on time.</li>
   </ul>
   <h3>Add your interviewers early</h3>
-  <p>When you add an interviewer, they get an email with a link to your event’s lobby. Add them at least a week before the event so they have time to find the email and test their setup. See <a href="help-adding-interviewers.html">Adding interviewers</a>.</p>
-  <p>Your package sets how many interviewers you can add: <strong>2 on Starter</strong>, <strong>5 on Growth</strong> and <strong>unlimited on Pro</strong>. Your own account counts only if you add yourself as an interviewer.</p>
+  <p>Each interviewer you add gets an email with a link to your event’s lobby. They sign in with their own account and see only the events you add them to. Add them early, so they can prepare, test their audio and video, and help manage candidates. See <a href="help-adding-interviewers.html">Adding interviewers</a>.</p>
+  <p>Your package sets how many interviewers you can add: 2 on Starter, 5 on Growth and unlimited on Pro. If you’re the account owner and plan to interview candidates, add yourself. You count as one of your interviewers.</p>
   <h3>Choose how interview requests get confirmed</h3>
   <p>With auto-accept on, candidates are confirmed as soon as they pick a time slot, and it pauses on its own when every time slot is full. With it off, you review each request before you accept it. Turn it on to fill your schedule fast. Leave it off when you want to read each resume first.</p>
   <h2 id="runup">Before the event</h2>
 
-  <h3>Schedule the candidates who applied</h3>
-  <p>Candidates who aren’t available during your event’s interview hours apply instead. On your <span class="hx-ui">Candidates</span> page, open <span class="hx-ui">Applied</span> and select <span class="hx-ui">Schedule interview</span> to offer them times on any day. See <a href="help-scheduling-interviews-with-applicants.html">Scheduling interviews with applicants</a>.</p>
-  <h3>Answer interview requests quickly</h3>
-  <p>If a request sits for days, the candidate may make other plans before you accept. On your <span class="hx-ui">Interviews</span> page, check <span class="hx-ui">Pending</span> every day. See <a href="help-answering-interview-requests.html">Answering interview requests</a>.</p>
-  <h3>Offer a new time instead of declining a good candidate</h3>
-  <p>If the candidate is a good fit but the time doesn’t work, select <span class="hx-ui">Reschedule</span> and offer a new time instead. You can offer more than one time, including times outside the event’s hours or on another date. You can also change the interview location for that one interview. The request moves to <span class="hx-ui">Waiting on the candidate’s response</span> until they pick a time.</p>
+  <h3>Answer interview requests within 24 hours</h3>
+  <div class="hx-callout">
+    <p>A candidate you accept within 24 hours is more likely to show up for their interview.</p>
+  </div>
+  <p>JobFairX emails you each morning at 9 AM with the interview requests waiting for your answer. On your Interviews page, check Pending every day, and accept or decline each request. With auto-accept on, every request is confirmed at once. See <a href="help-answering-interview-requests.html">Answering interview requests</a>.</p>
   <figure>
     <a class="hx-shot" href="img/help/bp-interviews-pending-live.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/bp-interviews-pending-live.png" width="930" height="561" loading="lazy" decoding="async"
          alt="The Interviews page on its Pending tab: one request awaiting your response, with Accept, Decline and Reschedule, and one waiting on the candidate’s response."></a>
-    <figcaption><b>The Pending tab of your Interviews page.</b> Requests awaiting your response have <span class="hx-ui">Accept</span>, <span class="hx-ui">Decline</span> and <span class="hx-ui">Reschedule</span>.</figcaption>
+    <figcaption><b>The Pending tab of your Interviews page.</b> Requests awaiting your response have Accept, Decline and Reschedule.</figcaption>
   </figure>
+  <h3>Schedule interviews with candidates who applied</h3>
+  <p>Some candidates can’t make your event’s interview hours, so they apply instead. They still want to interview with your team. On your Candidates page, open Applied and select Schedule interview to offer times on any day that suits your interviewers. See <a href="help-scheduling-interviews-with-applicants.html">Scheduling interviews with applicants</a>.</p>
   <h3>Keep candidates informed automatically</h3>
   <p>Automations message candidates for you at five moments: when they request an interview, when their interview is scheduled, when their request is declined, when they couldn’t make their interview and after their interview. Turn on the ones that fit how your team works. Write each message in your own words, so candidates hear from your team, not a template. See <a href="help-setting-up-automations.html">Setting up automations</a>.</p>
   <h3>Test audio and video before event day</h3>
-  <p>Your <span class="hx-ui">Events</span> page has a <span class="hx-ui">Test your audio and video before your event</span> link. For video interviews, have every interviewer run it on the computer and network they’ll use on event day. See <a href="help-testing-video-and-audio.html">Testing video and audio</a>.</p>
+  <p>Your Events page has a Test your audio and video before your event link. For video interviews, have every interviewer run it on the computer and network they’ll use on event day. See <a href="help-testing-video-and-audio.html">Testing video and audio</a>.</p>
   <div class="hx-callout hx-warn">
     <span class="hx-label">Don’t wait until event day</span>
     <p>Company IT settings often block the camera and microphone. Test a few days early so IT has time to fix anything that’s blocked.</p>
   </div>
   <h2 id="day">Event day</h2>
-  <p class="hx-section-intro">On event day, open your <span class="hx-ui">Events</span> page and select <span class="hx-ui">Go to lobby</span>. The first two tips are for video events. Phone and in-person events have one list of candidates and no status to set. For the steps of the day, see <a href="help-running-your-event-day.html">Running your event day</a>.</p>
+  <p class="hx-section-intro">On event day, go to Events and select Go to lobby. The first two tips are for video interviews. For phone and in-person interviews, the lobby has one list of candidates and no status to set. For step-by-step instructions, see <a href="help-running-your-event-day.html">Running your event day</a>.</p>
 
   <h3>Keep your status up to date</h3>
-  <p>JobFairX calls candidates in only while your status is <span class="hx-ui">Available</span>. Select <span class="hx-ui">Start interviewing</span> when you’re ready, and switch to <span class="hx-ui">Away</span> whenever you step out, even for a minute. That way no candidate waits on a call with no one there.</p>
+  <p>JobFairX calls candidates in only while your status is Available. Select Start interviewing when you’re ready, and switch to Away whenever you step out, even for a minute. That way no candidate waits on a call with no one there.</p>
   <h3>Keep an eye on wait times</h3>
-  <p><span class="hx-ui">Interview rooms</span> lists the candidates ready to start now. <span class="hx-ui">Waiting rooms</span> lists the candidates behind them, with how long each one has waited. Rising wait times are your first sign that you’re falling behind.</p>
+  <p>Interview rooms lists the candidates ready to start now. Waiting rooms lists the candidates after them, with how long each one has waited. If a candidate will be waiting a while, send them a message. Select ⋯ beside their name, then Send a message, and let them know you’ll be with them shortly.</p>
   <figure>
-    <a class="hx-shot" href="img/help/lobby-live-available.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/lobby-live-available.png" width="1248" height="618" loading="lazy" decoding="async"
-         alt="The lobby during a live video event, with Your status set to Available. Under Interview rooms, three candidates are marked Ready, each with a Start interview button."></a>
-    <figcaption><b>The live lobby on a video event.</b> Your status at the top right is set to <span class="hx-ui">Available</span>.</figcaption>
+    <a class="hx-shot" href="img/help/bp-lobby-status.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/bp-lobby-status.png" width="1248" height="618" loading="lazy" decoding="async"
+         alt="The lobby during live video interviews. Your status, at the top right, is outlined and set to Available. Under Interview rooms, three candidates are marked Ready, each with a wait time and a Start interview button."></a>
+    <figcaption><b>The live lobby during video interviews.</b> Your status is outlined at the top right.</figcaption>
   </figure>
   <h3>Rate each candidate right after the interview</h3>
-  <p>After each interview, you’re asked if you’d recommend moving forward with the candidate: <strong>Yes</strong>, <strong>Maybe</strong> or <strong>No</strong>. Answer right away, while the interview is fresh. Ratings you skip end up under <span class="hx-ui">Needs review</span> after the event, and they’re harder to answer a week later. For video interviews with AI notes on, the AI note taker writes your notes and a summary, so you can focus on the candidate.</p>
+  <p>After each interview, you’re asked if you’d recommend moving forward with the candidate: Yes, Maybe or No. Answer right away, while the interview is fresh, so your team knows who moves forward. Ratings you skip are listed under Needs review after the event. For video interviews with AI notes on, the AI note taker writes your notes and a summary, so you can focus on the candidate.</p>
   <h2 id="after">After the event</h2>
 
   <h3>Finish any ratings you skipped</h3>
-  <p>On your <span class="hx-ui">Candidates</span> page, open <span class="hx-ui">Interviewed</span>. Set the <span class="hx-ui">Feedback</span> filter to <span class="hx-ui">No feedback</span> to see who hasn’t been rated. Rate each one the same week, so your results are complete.</p>
-  <h3>Follow up with your top candidates first</h3>
-  <p>Set the <span class="hx-ui">Feedback</span> filter to <span class="hx-ui">Yes</span> and reach out to those candidates before other employers do. The <span class="hx-ui">⋯</span> menu next to each candidate has <span class="hx-ui">Schedule follow-up interview</span> and <span class="hx-ui">Send a message</span>. See <a href="help-messaging-candidates.html">Messaging candidates</a>.</p>
+  <p>On your Candidates page, open Interviewed. Set the Feedback filter to No feedback to see who hasn’t been rated. Rate each one the same week, so your results are complete.</p>
+  <h3>Schedule follow-up interviews</h3>
+  <p>Set the Feedback filter to Yes to see the candidates you want to move forward. Select ⋯ beside a candidate, then Schedule follow-up interview, and offer one or more times. JobFairX sends your times to the candidate, then reminds the candidate and the interviewer before the interview. See <a href="help-scheduling-interviews-after-your-event.html">Scheduling interviews after your event</a>.</p>
+  <p>To send a note first, select Send a message from the same menu. See <a href="help-messaging-candidates.html">Messaging candidates</a>.</p>
   <figure>
     <a class="hx-shot" href="img/help/bp-candidates-interviewed-live.png" aria-label="Open this screenshot full size in a new tab"><img src="img/help/bp-candidates-interviewed-live.png" width="979" height="519" loading="lazy" decoding="async"
          alt="The Candidates page on its Interviewed tab: four candidates with their job, notes, interview time and feedback. Three are rated Yes and one shows Select."></a>
-    <figcaption><b>Interviewed, on your Candidates page.</b> <span class="hx-ui">Select</span> means the candidate hasn’t been rated yet.</figcaption>
+    <figcaption><b>Interviewed, on your Candidates page.</b> Select means the candidate hasn’t been rated yet.</figcaption>
   </figure>
-  <h3>Compare your events to see what works</h3>
-  <p>For one event’s results, select <span class="hx-ui">View event performance</span> under <span class="hx-ui">Past events</span>. To compare your events, open the Events table in <a href="help-analytics.html#events">Analytics</a>, which shows them side by side. Read each event’s numbers in order: requests, scheduled, completed and marked yes. If many candidates couldn’t make their interview, make sure they get a confirmation message and clear interview details. Compare events of the same type before you register for the next one.</p>
+  <h3>Review your event performance</h3>
+  <p>Go to Events, select Past events, then select View event performance. It shows how many candidates you interviewed and how your team marked each one. To see your events side by side, open the Events table in <a href="help-analytics.html#events">Analytics</a>.</p>
   <h2 id="checklist">Checklist before your event</h2>
   <p class="hx-section-intro">Go through this list a week before your event.</p>
 
@@ -1114,11 +1184,11 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Every job is added and its description is current</th>
+          <th scope="row">Every job is added, with a complete job description</th>
           <td><a href="help-creating-and-editing-events.html#posting-a-job">Interviewing For section</a></td>
         </tr>
         <tr>
-          <th scope="row">Each time slot has no more interviews than your team can cover</th>
+          <th scope="row">Each time slot has more interviews than your team can run at once</th>
           <td><a href="help-creating-and-editing-events.html#interview-details">Interview details</a></td>
         </tr>
         <tr>
@@ -1126,19 +1196,19 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
           <td><a href="help-creating-and-editing-events.html#interview-details">Interview details</a></td>
         </tr>
         <tr>
-          <th scope="row">Auto-accept is set the way you want it</th>
+          <th scope="row">You’ve decided whether to turn on auto-accept</th>
           <td><a href="help-creating-and-editing-events.html#interview-details">Interview details</a></td>
         </tr>
         <tr>
-          <th scope="row">AI notes are on or off the way you want them</th>
+          <th scope="row">You’ve decided whether to turn on AI notes</th>
           <td><a href="help-creating-and-editing-events.html#interview-details">Interview details</a></td>
         </tr>
         <tr>
-          <th scope="row">The resume requirement is set the way you want it</th>
+          <th scope="row">You’ve chosen whether candidates must include a resume</th>
           <td><a href="help-creating-and-editing-events.html#requiring-a-resume">Resume requirement</a></td>
         </tr>
         <tr>
-          <th scope="row">Every interviewer is added and has their lobby link</th>
+          <th scope="row">Every interviewer is added and has their email with the lobby link</th>
           <td><a href="help-adding-interviewers.html">Interview settings</a></td>
         </tr>
         <tr>
@@ -1146,11 +1216,11 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
           <td><a href="help-setting-up-automations.html">Automations</a></td>
         </tr>
         <tr>
-          <th scope="row">Video events: every interviewer has tested their audio and video</th>
+          <th scope="row">Video interviews: every interviewer has tested their audio and video</th>
           <td><a href="help-testing-video-and-audio.html#opening">Events</a></td>
         </tr>
         <tr>
-          <th scope="row">In-person events: your check-in sign is printed</th>
+          <th scope="row">In-person interviews: your check-in sign is printed</th>
           <td><a href="help-in-person-check-in.html#sign">Your event’s lobby</a></td>
         </tr>
         <tr>
@@ -1168,6 +1238,16 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   <div class="hx-callout hx-warn">
     <span class="hx-label">What you can change, and when</span>
     <p>You can change your time slots, interviewers and automations at any time, even while your event is live. Once a job is posted, its title and location can’t be changed. Interview length can’t be changed once a candidate has booked.</p>
+  </div>
+
+  <div class="bp-author" id="author">
+    <div class="bp-author-pic" aria-hidden="true">SL</div>
+    <div class="bp-author-text">
+      <span class="bp-author-label">About the author</span>
+      <p class="bp-author-name">Scott Lobenberg</p>
+      <p class="bp-author-role">Co-Founder &amp; CEO, JobFairX</p>
+      <p>Scott has run hiring events since 2001. He founded National Career Fairs, sold it in 2014, and held the first JobFairX events in Manhattan and Brooklyn in 2017.</p>
+    </div>
   </div>
   <div class="hx-helpful"><p class="hx-helpful-q">Was this article helpful?</p><div class="hx-helpful-btns"><button type="button">Yes</button><button type="button">No</button></div><p class="hx-helpful-thanks" hidden>Thanks for letting us know.</p></div>
 
