@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choose Your Package | JobFairX</title>
+<meta name="description" content="Choose a JobFairX hiring event package for each event in your order: Starter, Growth, or Pro. One flat rate per event, no per-candidate fees."><link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#162033;--ink-2:#55647A;--line:#BCC3CF;--soft:#E4EAF2;--band:#F3F5F8;--blue:#0044B3;--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}h1,h2,p,ul,ol{margin:0}[hidden]{display:none!important}
+a{color:var(--blue)}.wrap{max-width:1362px;margin:0 auto;padding-inline:24px}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* the top: logo, the three steps, Cancel */
+.top{border-bottom:1px solid var(--soft)}.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}.top img{display:block;height:24px;width:auto}
+.steps{display:flex;align-items:center;gap:14px;margin:0;padding:0;list-style:none;font-weight:500;color:var(--ink-2)}
+.steps li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.steps li+li::before{content:"";width:40px;height:1px;margin-right:4px;background:var(--line)}
+.steps i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.steps [aria-current]{color:var(--ink);font-weight:600}.steps [aria-current] i{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 4px #E8F0FE}
+.cancel{justify-self:end;padding:10px 0;font-weight:500;text-underline-offset:4px}
+h1{margin:44px 0 10px;font-size:52px;line-height:1.07;font-weight:500;letter-spacing:-.02em}
+.lead{margin-bottom:26px;font-size:18px;color:var(--ink-2)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:0 80px;align-items:start;padding-bottom:72px}
+h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+/* the search and the type buttons: the Upcoming hiring events page's own */
+.filter{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;background:#fff}
+.search{display:flex;align-items:center;gap:10px;flex:1 1 100%;min-height:48px;padding:0 8px 0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.search input{flex:1;min-width:0;border:0;background:none;-webkit-appearance:none;appearance:none;font:inherit;color:var(--ink);outline:none}
+.search input::placeholder{color:var(--ink-2);opacity:1}.search input::-webkit-search-cancel-button{display:none}.search:focus-within{box-shadow:0 0 0 3px rgba(37,99,235,.4)}
+.clear{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer}.clear:hover{background:#E6EEFB;color:var(--ink)}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types button{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:500 15px/1 var(--f);cursor:pointer;white-space:nowrap}
+.types button:hover{border-color:var(--blue)}.types button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+/* the events: the calendar look (Date, City, Type), one tick per event */
+.head,.row{display:grid;grid-template-columns:24px 200px minmax(0,1fr) 130px;gap:16px;align-items:center}
+.head{padding:8px 18px 10px 18px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.rows{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.row{position:relative;min-height:52px;padding:12px 18px;border:1px solid #E3E8EF;border-radius:12px;background:#fff;cursor:pointer}
+.row:hover{border-color:rgba(0,68,179,.4);background:#FBFCFF}
+.row input{position:absolute;opacity:0;width:1px;height:1px}
+.tick{display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--line);border-radius:7px;background:#fff;color:#fff}.tick svg{width:16px;height:16px;stroke-width:3}
+.row:hover .tick{border-color:var(--blue)}
+.row:has(input:checked){border-color:var(--blue);background:#F3F7FF}.row:has(input:checked) .tick{border-color:var(--blue);background:var(--blue)}
+.row:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.none{margin:20px 0 0;font-size:17px;color:var(--ink-2)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border:2px solid rgba(0,68,179,.28);border-radius:999px;background:#fff;color:var(--blue);font:500 16px/1.25 var(--f);cursor:pointer}.btn-line:hover{border-color:var(--blue);background:#F3F7FF}
+/* Your events: stays in view; the button never leaves the screen */
+.s{position:sticky;top:24px;display:flex;flex-direction:column;max-height:calc(100vh - 48px);margin-top:14px;padding:26px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.s .empty{margin-top:10px;color:var(--ink-2)}
+.picks{flex:0 1 auto;min-height:0;overflow-y:auto;margin:10px -8px 0 0;padding:0 8px 0 0;list-style:none}
+.picks li{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--soft)}.picks li:first-child{border-top:0}
+.picks div{flex:1;min-width:0}.picks b{display:block;font-weight:500}.picks span{color:var(--ink-2)}
+.picks button{padding:10px 0;border:0;background:none;color:var(--blue);font:400 16px/1.25 var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;flex:none;width:100%;min-height:48px;margin-top:20px;padding:10px 26px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:500 16px/1.25 var(--f);cursor:pointer}.btn:hover{background:#00378F}
+.btn[disabled]{background:var(--soft);color:var(--ink-2);cursor:default}
+.end{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--band);font-size:15px}
+.bar-n{display:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1280px){.g{grid-template-columns:minmax(0,1fr) 400px;gap:0 56px}.head,.row{grid-template-columns:24px 180px minmax(0,1fr) 120px}}
+
+.steps a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.steps a:hover{color:var(--blue)}
+.steps .done i{display:grid;place-items:center;width:20px;height:20px;border:0;background:#E8F0FE;color:var(--blue)}.steps .done i svg{width:12px;height:12px;stroke-width:3.4}
+a.btn{text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;font-weight:500;text-decoration:none}.back:hover{text-decoration:underline;text-underline-offset:4px}
+.back+h1{margin-top:10px}
+/* the three packages: the Pricing page's own cards, one picked at a time */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:46px}
+.pack{--px:22px;position:relative;display:block;padding:26px 22px 24px;border:1px solid var(--line);border-radius:24px;background:#fff;cursor:pointer}
+.pack:hover{border-color:rgba(0,68,179,.5)}
+.pack input{position:absolute;opacity:0;width:1px;height:1px}
+.pack .dot{position:absolute;top:24px;right:20px;width:22px;height:22px;border:2px solid #8793A6;border-radius:50%;background:#fff}
+.pack:has(input:checked){border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:#F8FAFF}.pack:has(input:checked) .dot{border:7px solid var(--blue)}
+.pack:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+/* "Popular": the band across the top of the Growth card, as on Pricing (his 28 Dec ruling: anywhere we have pricing) */
+.pack.pop{margin-top:-32px;padding-top:0;overflow:hidden}
+.pack.pop .tag{display:block;height:32px;margin:0 calc(-1*var(--px)) 26px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;line-height:32px;letter-spacing:.09em;text-transform:uppercase;text-align:center}
+.pack.pop .dot{top:56px}
+.pack h3{margin:0;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.pack .for{margin-top:6px;color:var(--ink-2)}
+.pack .price{display:flex;align-items:baseline;gap:8px;margin-top:10px;padding-bottom:18px;border-bottom:1px solid var(--soft)}.pack .price b{font-size:28px;line-height:1;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pack .price span{color:var(--ink-2)}
+.checks{display:grid;gap:11px;margin:18px 0 0;padding:0;list-style:none}.checks li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:15px}.checks svg{margin-top:1px;color:var(--blue);stroke-width:2.6}
+/* the box on the right */
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.sh h2{margin:0}.sh a{font-size:16px;font-weight:400;text-underline-offset:4px;white-space:nowrap}
+.cols,.evs li{display:grid;grid-template-columns:minmax(0,1fr) 92px 58px;gap:0 10px}
+.cols{margin:20px 0 0;padding-bottom:8px;border-bottom:1px solid var(--soft);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}.cols span:last-child{text-align:right}
+.evs{margin:0;padding:0;list-style:none}.evs li{align-items:center;padding:11px 0;border-top:1px solid var(--soft)}.evs li:first-child{border-top:0}.evs .w{min-width:0}.evs b{display:block;font-weight:500}.evs .w span{color:var(--ink-2);font-size:15px}.evs .w .t::before{content:"·";margin:0 6px}
+/* several events: each event has its own package and price */
+.evs em{font-style:normal}.evs .pr{text-align:right;font-variant-numeric:tabular-nums}
+.sel2{position:relative;display:block}.sel2 select{width:100%;height:32px;padding:0 26px 0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:400 14px/1 var(--f);-webkit-appearance:none;appearance:none;cursor:pointer}.sel2 select:hover{border-color:var(--blue)}.sel2 select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+.sel2 svg{position:absolute;right:9px;top:8px;width:16px;height:16px;pointer-events:none;color:var(--ink-2)}
+.s dl{margin:0;border-top:1px solid var(--soft);padding-top:0}.s dl .tot{margin-top:0;border-top:0;padding-top:16px!important}
+dl{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--soft)}dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-variant-numeric:tabular-nums}dt{color:var(--ink-2)}dd{margin:0;white-space:nowrap}
+.tot{margin-top:6px;padding-top:16px!important;border-top:1px solid var(--soft);align-items:baseline}.tot dt{color:var(--ink);font-weight:600;font-size:18px}.tot dd{font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.side{position:sticky;top:24px;margin-top:14px}.side .s{position:static;margin-top:0;max-height:none}
+/* Package and Checkout: the box starts beside the title, and a long list of events scrolls inside it, so the button is on the first screen */
+.g.up .side{margin-top:28px}.g.up .side .s{max-height:max(400px,calc(100vh - 126px))}
+.g.up .evs{flex:0 1 auto;min-height:72px;overflow-y:auto;margin-right:-8px;padding-right:8px}.g.up .s>*:not(.evs){flex:none}
+/* checkout: payment details */
+.pay{margin-top:14px;padding:26px;border:1px solid var(--line);border-radius:24px}
+.pay h2{display:flex;align-items:center;gap:10px}.pay h2 svg{color:var(--blue)}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 16px;margin-top:20px}
+.f{display:grid;gap:7px;grid-column:span 6;font-weight:500}.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.f input,.f select{width:100%;height:50px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.2 var(--f);-webkit-appearance:none;appearance:none}
+.f input::placeholder{color:#8793A6}.f input:focus,.f select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+.f .sel{position:relative}.f .sel svg{position:absolute;right:14px;top:15px;pointer-events:none;color:var(--ink-2)}
+/* You're registered */
+.btn.auto{display:inline-flex;width:auto;margin-top:4px;padding-inline:30px}
+@media(max-width:1280px) and (min-width:1101px){.cols,.evs li{grid-template-columns:minmax(0,1fr) 88px 56px;gap:0 8px}.sel2 select{padding:0 24px 0 10px}.sel2 svg{right:7px}.evs .w span{display:block}.evs .w .t::before{content:none}.g.tight{grid-template-columns:minmax(0,1fr) 360px;gap:0 40px}.pack{--px:18px;padding:24px 18px 22px}.pack .dot{right:16px}.pack.pop .tag{margin-bottom:24px}.pack.pop .dot{top:54px}}
+
+/* ---- tablet (761 to 1,100) and phone (760 and under): one column, and a bar pinned to the bottom holds the button */
+.bar,.bar-n{display:none}
+@media(max-width:1100px){
+h1{margin-top:32px;font-size:44px}
+.g,.g.up,.g.tight{display:block;padding-bottom:48px}
+body:has(.bar) main,body:has(.g>.s) main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.bar,.g>.s{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:10;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;max-height:none;margin:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--soft);border-radius:0;background:#fff;box-shadow:0 -6px 20px rgba(22,32,51,.07)}
+.bar .btn,.g>.s .btn{flex:0 0 auto;width:auto;min-width:240px;margin:0;text-decoration:none}
+.g>.s>h2,.g>.s>.empty,.g>.s>.picks,.g>.s>.end{display:none}
+.g>.s.open>h2{display:block;flex:1 1 100%;order:-2;padding-top:8px}
+.g>.s.open>.picks{display:block;flex:1 1 100%;order:-1;max-height:46vh;margin:0 0 6px;padding:0}
+.bar-n{display:flex;flex:1;align-items:center;gap:6px;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:500 16px/1.25 var(--f);text-align:left;cursor:pointer}
+.bar-n[disabled]{color:var(--ink-2);cursor:default}.bar-n[disabled] svg{display:none}.bar-n .n2{display:none}
+.bar-n svg{color:var(--blue);transition:transform .15s}.open>.bar-n svg{transform:rotate(180deg)}
+.tot2{flex:1;display:flex;flex-direction:column;line-height:1.2}.tot2 span{font-size:14px;color:var(--ink-2)}.tot2 b{font-size:22px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.side,.g.up .side{position:static;margin-top:28px}.g.up .side .s{max-height:none}.g.up .evs{overflow:visible;min-height:0;margin-right:0;padding-right:0}
+.side .s .btn{display:none}
+/* the package menu is a finger target here */
+.cols,.evs li{grid-template-columns:minmax(0,1fr) 110px 64px;gap:0 16px}.sel2 select{height:40px;padding:0 32px 0 14px;font-size:15px}.sel2 svg{right:11px;top:11px;width:18px;height:18px}
+}
+@media(max-width:760px){
+.wrap{padding-inline:20px}
+.top .wrap{grid-template-columns:1fr auto;height:auto;padding-block:16px 14px;row-gap:14px}
+.steps{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;font-size:14px}
+.steps li,.steps a{gap:6px}.steps li+li::before{width:16px;margin-right:2px}.steps .done i{width:18px;height:18px}
+h1{margin-top:24px;font-size:34px;line-height:1.12}.back+h1{margin-top:6px}.lead{margin-bottom:18px;font-size:16px}.back{margin-top:8px}
+.filter{padding:10px 0}
+.types{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.types::-webkit-scrollbar{display:none}
+.head{display:none}
+.row{grid-template-columns:38px auto minmax(0,1fr);gap:2px 0;padding:12px 14px}
+.row .tick{grid-row:1/3}.row .d{grid-column:2/4;font-weight:500}.row .c{grid-column:2;color:var(--ink-2)}.row .t{grid-column:3;color:var(--ink-2)}.row .t::before{content:"·";margin:0 6px}
+.bar,.g>.s{padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+.bar .btn,.g>.s .btn{min-width:0;padding:10px 20px}
+.bar-n .n1{display:none}.bar-n .n2{display:inline}
+/* the packages: one under the other; the picked one shows what it includes */
+.packs{grid-template-columns:1fr;gap:12px}
+.pack{padding:16px 16px 16px 52px;border-radius:18px}.pack .dot{top:18px;left:16px;right:auto}
+.pack h3{font-size:18px}.pack .for{margin-top:2px;font-size:15px}
+.pack .price{position:absolute;top:14px;right:16px;flex-direction:column;align-items:flex-end;gap:2px;margin:0;padding:0;border:0}.pack .price b{font-size:20px;font-weight:500}.pack .price span{font-size:13px}
+.pack .checks{display:none}.pack:has(input:checked) .checks{display:grid;margin:14px 0 0 -36px;padding-top:14px;border-top:1px solid var(--soft)}
+.packs{margin-top:14px}.pack.pop{margin-top:0}.pack.pop .tag{margin:0 -16px 14px -52px}.pack.pop .dot{top:50px}.pack.pop .price{top:46px}
+.pay,.side .s{padding:20px;border-radius:20px}
+.fields{gap:16px 12px}.f.t{grid-column:span 3}.fields label:nth-of-type(5){grid-column:span 6}
+.tot dd{font-size:24px}
+.btn.auto{display:flex;width:100%}
+/* the order on a phone: the date with its price, the city and type, then the package */
+.cols{display:block}.cols span+span{display:none}
+.evs li{display:block;position:relative;padding:14px 0}
+.evs .pr{position:absolute;top:14px;right:0}
+.evs .pk{margin-top:10px}.evs .pk:has(.nm){margin-top:2px}.evs .nm{font-size:15px;color:var(--ink-2)}.evs .nm::after{content:" package"}
+.sel2{display:inline-block}.sel2 select{width:auto;height:40px;padding:0 36px 0 16px;font-size:15px}.sel2 svg{right:12px;top:11px;width:18px;height:18px}
+}
+@media(max-width:359px){.steps{font-size:13px;gap:4px}.steps li+li::before{display:none}}
+
+/* build, 29 Dec 2026: long dates and the Pro price stay on one line at 1,101 to 1,280 */
+@media(max-width:1280px) and (min-width:1101px){.g.tight{grid-template-columns:minmax(0,1fr) 372px}.pack .price{gap:6px}.pack .price b{font-size:25px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><a href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="119" height="24"></a><ol class="steps" aria-label="Steps"><li class="done"><a data-go="hiring-event-registration.html" href="hiring-event-registration.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Select events</a></li><li aria-current="step"><i></i>Package</li><li><i></i>Checkout</li></ol><a class="cancel" href="home.html">Cancel</a></div></header>
+<main class="wrap"><div class="g tight up"><div class="a"><a class="back" data-go="hiring-event-registration.html" href="hiring-event-registration.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back to events</a>
+<h1>Choose your package</h1>
+<p class="lead" id="ld">One flat rate per event, with no per-candidate fees.</p>
+<div class="packs" role="radiogroup" aria-label="Package"><label class="pack"><input type="radio" name="p" value="starter"><span class="dot" aria-hidden="true"></span><h3>Starter</h3><p class="for">For small teams</p><p class="price"><b>$495</b><span>per event</span></p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Promote 1 job</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>20+ qualified candidates</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose between video, in-person, and phone interviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>2 interviewers</span></li></ul></label><label class="pack pop"><span class="tag">Popular</span><input type="radio" name="p" value="growth"><span class="dot" aria-hidden="true"></span><h3>Growth</h3><p class="for">For growing teams</p><p class="price"><b>$895</b><span>per event</span></p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Promote up to 3 jobs</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>60+ qualified candidates</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose between video, in-person, and phone interviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Up to 5 interviewers</span></li></ul></label><label class="pack"><input type="radio" name="p" value="pro"><span class="dot" aria-hidden="true"></span><h3>Pro</h3><p class="for">For large teams</p><p class="price"><b>$1,495</b><span>per event</span></p><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Promote up to 6 jobs</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>100+ qualified candidates</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose between video, in-person, and phone interviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited interviewers</span></li></ul></label></div></div>
+<div class="side"><section class="s" aria-labelledby="sl" aria-live="polite"><div class="sh"><h2 id="sl">Your order</h2><a data-go="hiring-event-registration.html" href="hiring-event-registration.html">Change events</a></div><div class="cols"><span id="evh">Events</span><span>Package</span><span>Price</span></div><ul class="evs" id="evs"></ul><dl id="dl"><div class="tot"><dt>Total</dt><dd id="total"></dd></div></dl><a class="btn" data-go="hiring-event-registration-checkout.html" href="hiring-event-registration-checkout.html">Continue to checkout</a></section></div></div>
+<div class="bar"><p class="tot2"><span>Total</span><b id="total2"></b></p><a class="btn" data-go="hiring-event-registration-checkout.html" href="hiring-event-registration-checkout.html">Continue to checkout</a></div></main>
+<script>(function(){
+var E = [["2026-12-01", "December 1, 2026", "Abbeville, AL", "Veteran"], ["2026-12-01", "December 1, 2026", "Chattanooga, TN", "Veteran"], ["2026-12-01", "December 1, 2026", "Honolulu, HI", "Veteran"], ["2026-12-01", "December 1, 2026", "Miami Gardens, FL", "Veteran"], ["2026-12-01", "December 1, 2026", "Pueblo, CO", "Veteran"], ["2026-12-01", "December 1, 2026", "Wichita, KS", "Veteran"], ["2026-12-01", "December 1, 2026", "Yonkers, NY", "Veteran"], ["2026-12-02", "December 2, 2026", "Arlington, TX", "Diversity"], ["2026-12-02", "December 2, 2026", "Bellevue, WA", "Diversity"], ["2026-12-02", "December 2, 2026", "Corona, CA", "Diversity"], ["2026-12-02", "December 2, 2026", "Louisville, KY", "Healthcare"], ["2026-12-02", "December 2, 2026", "Nashville, TN", "Diversity"], ["2026-12-02", "December 2, 2026", "Waterbury, CT", "Healthcare"], ["2026-12-02", "December 2, 2026", "West Valley City, UT", "Diversity"], ["2026-12-03", "December 3, 2026", "Antioch, CA", "Technology"], ["2026-12-03", "December 3, 2026", "Fort Collins, CO", "Technology"], ["2026-12-03", "December 3, 2026", "Fresno, CA", "Technology"], ["2026-12-03", "December 3, 2026", "Gainesville, FL", "Technology"], ["2026-12-03", "December 3, 2026", "Pittsburgh, PA", "Technology"], ["2026-12-03", "December 3, 2026", "Roseville, CA", "Technology"], ["2026-12-03", "December 3, 2026", "St. Louis, MO", "Technology"], ["2026-12-04", "December 4, 2026", "Alexandria, VA", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Aurora, IL", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Eastern Region, US", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Fort Myers, FL", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Lakeland, FL", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Phoenix, AZ", "Healthcare"], ["2026-12-04", "December 4, 2026", "Surprise, AZ", "Entry-Level"], ["2026-12-04", "December 4, 2026", "West Palm Beach, FL", "Entry-Level"], ["2026-12-15", "December 15, 2026", "Chicago, IL", "Healthcare"], ["2026-12-15", "December 15, 2026", "Phoenix, AZ", "Diversity"], ["2026-12-17", "December 17, 2026", "Atlanta, GA", "Diversity"], ["2026-12-17", "December 17, 2026", "Dallas, TX", "Diversity"], ["2026-12-17", "December 17, 2026", "Denver, CO", "Diversity"], ["2026-12-17", "December 17, 2026", "Los Angeles, CA", "Diversity"], ["2026-12-17", "December 17, 2026", "Miami Gardens, FL", "Diversity"], ["2026-12-18", "December 18, 2026", "Houston, TX", "Entry-Level"], ["2027-01-12", "January 12, 2027", "New York City, NY", "Healthcare"], ["2027-01-12", "January 12, 2027", "Phoenix, AZ", "Healthcare"], ["2027-01-13", "January 13, 2027", "Dallas, TX", "Healthcare"], ["2027-01-13", "January 13, 2027", "Miami Gardens, FL", "Healthcare"], ["2027-01-13", "January 13, 2027", "Seattle, WA", "Healthcare"], ["2027-01-14", "January 14, 2027", "Atlanta, GA", "Healthcare"], ["2027-01-14", "January 14, 2027", "Chicago, IL", "Healthcare"], ["2027-01-26", "January 26, 2027", "New York City, NY", "Diversity"], ["2027-01-28", "January 28, 2027", "Miami, FL", "Diversity"]], D = {"starter": {"name": "Starter", "for": "For small teams", "one": 495, "list": ["Promote 1 job", "20+ qualified candidates", "Choose between video, in-person, and phone interviews", "2 interviewers"]}, "growth": {"name": "Growth", "for": "For growing teams", "one": 895, "list": ["Promote up to 3 jobs", "60+ qualified candidates", "Choose between video, in-person, and phone interviews", "Up to 5 interviewers"]}, "pro": {"name": "Pro", "for": "For large teams", "one": 1495, "list": ["Promote up to 6 jobs", "100+ qualified candidates", "Choose between video, in-person, and phone interviews", "Unlimited interviewers"]}}, ORDER = ['starter', 'growth', 'pro'];
+function st(){ var o = {e: [37, 39], p: 'growth', x: {}}; location.hash.slice(1).split('&').forEach(function(kv){ var a = kv.split('=');
+  if (a[0] === 'e' && a[1]) o.e = a[1].split(',').map(Number).filter(function(n){ return n >= 0 && n < E.length; });
+  if (a[0] === 'p' && D[a[1]]) o.p = a[1];
+  if (a[0] === 'x' && a[1]) a[1].split(',').forEach(function(t){ var b = t.split('.'); if (D[b[1]]) o.x[+b[0]] = b[1]; }); });
+  if (!o.e.length) o.e = [37, 39];
+  Object.keys(o.x).forEach(function(k){ if (o.e.indexOf(+k) < 0 || o.x[k] === o.p) delete o.x[k]; }); return o; }
+function pk(o, i){ return o.x[i] || o.p; }
+function mixed(o){ return Object.keys(o.x).length > 0; }
+function money(n){ return '$' + n.toLocaleString('en-US'); }
+function tail(o){ var x = Object.keys(o.x).map(function(k){ return k + '.' + o.x[k]; }); return '#e=' + o.e.join(',') + '&p=' + o.p + (x.length ? '&x=' + x.join(',') : ''); }
+function sum(o){ return o.e.reduce(function(s, i){ return s + D[pk(o, i)].one; }, 0); }
+/* one row per event: the event, its package, its price. Several events on the Package step: the package is a menu. */
+function summary(o, onpick){ var n = o.e.length, many = n > 1, ul = document.getElementById('evs'); ul.innerHTML = '';
+  o.e.forEach(function(i){ var li = document.createElement('li'), k = pk(o, i); li.innerHTML = '<div class="w"><b></b><span class="c"></span><span class="t"></span></div><div class="pk"></div><em class="pr"></em>';
+    li.querySelector('b').textContent = E[i][1]; li.querySelector('.c').textContent = E[i][2]; li.querySelector('.t').textContent = E[i][3];
+    var d = li.querySelector('.pk');
+    if (many && onpick){ d.innerHTML = '<span class="sel2"><select></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>'; var s = d.querySelector('select');
+      ORDER.forEach(function(v){ var op = document.createElement('option'); op.value = v; op.textContent = D[v].name; s.appendChild(op); });
+      s.value = k; s.setAttribute('aria-label', 'Package for ' + E[i][2] + ', ' + E[i][1]); s.addEventListener('change', function(){ onpick(i, s.value); }); }
+    else { d.innerHTML = '<em class="nm"></em>'; d.querySelector('.nm').textContent = D[k].name; }
+    li.querySelector('.pr').textContent = money(D[k].one); ul.appendChild(li); });
+  document.getElementById('evh').textContent = many ? 'Events (' + n + ')' : 'Event';
+  document.getElementById('total').textContent = money(sum(o)); var t2 = document.getElementById('total2'); if (t2) t2.textContent = money(sum(o));
+  [].forEach.call(document.querySelectorAll('[data-go]'), function(a){ a.setAttribute('href', a.getAttribute('data-go') + tail(o)); }); }
+var o = st(), radios = [].slice.call(document.querySelectorAll('.pack input'));
+/* a card sets the package for every event; an event's own menu changes that one event */
+function paint(at){ radios.forEach(function(r){ r.checked = !mixed(o) && r.value === o.p; }); history.replaceState(null, '', tail(o)); summary(o, pick);
+  if (o.e.length > 1) document.getElementById('ld').textContent = 'Choose one package for all your events. You can change the package for any event in your order.';
+  if (at != null){ var s = document.querySelectorAll('#evs select')[o.e.indexOf(at)]; if (s) s.focus(); } }
+function pick(i, v){ if (v === o.p) delete o.x[i]; else o.x[i] = v; var ks = o.e.map(function(j){ return pk(o, j); });
+  if (ks.every(function(k){ return k === ks[0]; })){ o.p = ks[0]; o.x = {}; } paint(i); }
+radios.forEach(function(r){ r.addEventListener('change', function(){ o.p = r.value; o.x = {}; paint(); }); }); paint();})();</script>
+</body></html>
