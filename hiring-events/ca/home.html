@@ -1399,6 +1399,14 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 .faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
 @media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:20px}}
 </style>
+<style>
+/* Popular band on top of the Growth card (28 Dec 2026) */
+html body .packs .pack.pop{margin-top:-32px;overflow:hidden;display:flex;flex-direction:column}
+html body .packs .pack.pop .card-body{flex:1}
+html body .packs .pack.pop .tag{position:static;margin:0;padding:0 12px;height:32px;line-height:32px;border-radius:0;background:var(--blue);color:var(--on-blue);text-align:center;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+html body .cards.packs{padding-top:32px}
+@media (max-width:760px){html body .packs .pack.pop{margin-top:0}html body .cards.packs{padding-top:0}}
+</style>
 </head>
 <body id="top">
 
@@ -1597,8 +1605,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
           </ul>
           <a class="btn btn-line" href="hiring-event-calendar.html">Register for an event</a>
         </div></article>
-        <article class="card pack pop"><div class="card-body">
-          <p class="tag">Most popular</p>
+        <article class="card pack pop"><p class="tag">Popular</p><div class="card-body">
           <h3>Growth</h3><p class="pk-for">For growing teams</p>
           <p class="price"><b>$895<small class="usd">USD</small></b><span>per event</span></p>
           <ul class="checks">
