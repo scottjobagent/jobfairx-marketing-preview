@@ -919,6 +919,10 @@ html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
 html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </style>
+<style>
+/* help articles: bold only on what the reader selects; links regular weight, still blue and underlined (28 Dec 2026) */
+html body .a-prose a{font-weight:400}
+</style>
 </head>
 <body id="top">
 
@@ -1029,7 +1033,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   <ol>
     <li>Go to <span class="hx-ui">Events</span>.</li>
     <li>Beside your event, select the pencil. On a new event, select <span class="hx-ui">Complete setup</span> to post your first job.</li>
-    <li><span class="hx-ui">Edit your Jobs &amp; Settings</span> opens in a new tab.</li>
+    <li>Edit your Jobs &amp; Settings opens in a new tab.</li>
   </ol>
   <div class="hx-table-scroll">
     <table>
@@ -1039,7 +1043,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
       </thead>
       <tbody>
         <tr><th scope="row">Event details</th><td>The event’s name, date and times.</td></tr>
-        <tr><th scope="row">Automations</th><td>One automation for this event. The rest are on the <span class="hx-ui">Automations</span> page.</td></tr>
+        <tr><th scope="row">Automations</th><td>One automation for this event. The rest are on the Automations page.</td></tr>
         <tr><th scope="row">Interviewing For</th><td>The jobs you’re interviewing for.</td></tr>
         <tr><th scope="row">Resume requirement</th><td>Whether candidates must include a resume.</td></tr>
         <tr><th scope="row">Interview details</th><td>Your interview location, interview length, time slots, auto-accept and AI notes.</td></tr>
@@ -1058,12 +1062,12 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   </figure>
 
   <h2 id="posting-a-job">Posting a job</h2>
-  <p>The line under <span class="hx-ui">Interviewing For</span> shows your package and how many jobs you’ve added, for example <span class="hx-ui">Pro package · 1 of 6 jobs added</span>.</p>
+  <p>The line under Interviewing For shows your package and how many jobs you’ve added, for example Pro package · 1 of 6 jobs added.</p>
   <ol>
-    <li>Under <span class="hx-ui">Interviewing For</span>, select <span class="hx-ui">Create a new job</span>.</li>
+    <li>Under Interviewing For, select <span class="hx-ui">Create a new job</span>.</li>
     <li>Choose <span class="hx-ui">Use a previous job as a template</span> or <span class="hx-ui">Create a brand new post</span>.</li>
     <li>Enter the job title and the job’s location, then select <span class="hx-ui">Continue</span>.</li>
-    <li>Follow the steps to finish the job post. The job then shows under <span class="hx-ui">Interviewing For</span> with its pay, job type and description.</li>
+    <li>Follow the steps to finish the job post. The job then shows under Interviewing For with its pay, job type and description.</li>
   </ol>
   <div class="hx-callout hx-warn">
     <span class="hx-label">Warning</span>
@@ -1072,36 +1076,36 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 
   <h2 id="editing-a-job">Editing a job</h2>
   <ol>
-    <li>Under <span class="hx-ui">Interviewing For</span>, select <span class="hx-ui">Edit</span> beside the job. <span class="hx-ui">Edit job</span> opens in a new tab.</li>
+    <li>Under Interviewing For, select <span class="hx-ui">Edit</span> beside the job. Edit job opens in a new tab.</li>
     <li>Change <span class="hx-ui">Job type</span>, <span class="hx-ui">Pay</span>, <span class="hx-ui">Benefits</span>, <span class="hx-ui">Standard Shift</span>, <span class="hx-ui">Weekly Schedule</span> or <span class="hx-ui">Job description</span>.</li>
     <li>Select <span class="hx-ui">Save</span>.</li>
   </ol>
 
   <h2 id="requiring-a-resume">Requiring a resume</h2>
-  <p>Under <span class="hx-ui">Resume requirement</span>, <span class="hx-ui">Require candidate to include resume?</span> has three choices: <span class="hx-ui">Mandatory</span>, <span class="hx-ui">Optional</span> and <span class="hx-ui">Off</span>.</p>
+  <p>Under Resume requirement, Require candidate to include resume? has three choices: Mandatory, Optional and Off.</p>
 
   <h2 id="interview-details">Changing your interview details</h2>
-  <p><span class="hx-ui">Interview details</span> sets how your interviews run. Its summary reads like <span class="hx-ui">JobFairX video call | 30-minute interviews | 24 interviews across 8 time slots | Auto-accept off | AI notes on</span>.</p>
+  <p>Interview details sets how your interviews run. Its summary reads like JobFairX video call | 30-minute interviews | 24 interviews across 8 time slots | Auto-accept off | AI notes on.</p>
   <ol>
-    <li>Select the pencil beside <span class="hx-ui">Interview details</span>.</li>
+    <li>Select the pencil beside Interview details.</li>
     <li>Choose how you want to interview candidates: <span class="hx-ui">Video</span>, <span class="hx-ui">In-Person</span> or <span class="hx-ui">Phone</span>. See <a href="help-interview-location.html">Choosing your interview location</a>.</li>
     <li>Choose your interview length, <span class="hx-ui">15 min</span> or <span class="hx-ui">30 min</span>. See <a href="help-interview-slot-length.html">Choosing your interview length</a>.</li>
-    <li>Under <span class="hx-ui">How many interviews can your team run in each time slot?</span>, set a number for each time slot, or use <span class="hx-ui">Set every time slot to</span> for all of them. A time slot set to zero shows <span class="hx-ui">Closed</span>, and candidates can’t book it.</li>
-    <li>Turn <span class="hx-ui">Auto accept interviews</span> on or off. When it’s on, candidates are confirmed as soon as they select a time slot. When it’s off, each request waits for your answer on your <span class="hx-ui">Interviews</span> page.</li>
+    <li>Under How many interviews can your team run in each time slot?, set a number for each time slot, or use <span class="hx-ui">Set every time slot to</span> for all of them. A time slot set to zero shows Closed, and candidates can’t book it.</li>
+    <li>Turn <span class="hx-ui">Auto accept interviews</span> on or off. When it’s on, candidates are confirmed as soon as they select a time slot. When it’s off, each request waits for your answer on your Interviews page.</li>
     <li>Turn <span class="hx-ui">AI notes</span> on or off. See <a href="help-ai-interview-notes.html">AI note taker</a>.</li>
-    <li>Select <span class="hx-ui">Update</span>. Nothing saves until you do, and <span class="hx-ui">Cancel</span> drops your changes.</li>
+    <li>Select <span class="hx-ui">Update</span>. Nothing saves until you do, and Cancel drops your changes.</li>
   </ol>
 
   <h2 id="screening">Adding screening questions</h2>
   <p>Candidates answer your screening questions before they finish applying, and JobFairX filters them on your requirements.</p>
   <ol>
-    <li>Select the pencil beside <span class="hx-ui">Screening</span>.</li>
+    <li>Select the pencil beside Screening.</li>
     <li>Beside each job, add, edit or remove its questions.</li>
   </ol>
-  <p>The summary shows how many of the event’s jobs have screening, for example <span class="hx-ui">Screening has been added to 1 of 1 jobs within this event.</span></p>
+  <p>The summary shows how many of the event’s jobs have screening, for example Screening has been added to 1 of 1 jobs within this event.</p>
 
   <h2 id="interviewers">Adding your interviewers</h2>
-  <p><span class="hx-ui">Interview settings</span> holds your interviewers, panel interviews and who receives updates. See <a href="help-adding-interviewers.html">Adding interviewers</a> and <a href="help-panel-interviews.html">Panel interviews</a>.</p>
+  <p>Interview settings holds your interviewers, panel interviews and who receives updates. See <a href="help-adding-interviewers.html">Adding interviewers</a> and <a href="help-panel-interviews.html">Panel interviews</a>.</p>
 
   <h2 id="questions">Questions</h2>
 
@@ -1112,7 +1116,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   <p>It depends on your package: 1 job on Starter, up to 3 on Growth and up to 6 on Pro.</p>
 
   <h3>Can I edit an event that has ended?</h3>
-  <p>No. An event under <span class="hx-ui">Past events</span> has no pencil. To see its results, select <span class="hx-ui">View event performance</span>.</p>
+  <p>No. An event under Past events has no pencil. To see its results, select View event performance.</p>
 
   <div class="hx-helpful"><p class="hx-helpful-q">Was this article helpful?</p><div class="hx-helpful-btns"><button type="button">Yes</button><button type="button">No</button></div><p class="hx-helpful-thanks" hidden>Thanks for letting us know.</p></div>
 
