@@ -924,7 +924,18 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 /* help articles: bold only on what the reader selects; links regular weight, still blue and underlined (28 Dec 2026) */
 html body .a-prose a{font-weight:400}
 </style>
-<!-- help articles: FAQs + three-dot menu, 29 Dec 2026 --></head>
+<!-- help articles: FAQs + three-dot menu, 29 Dec 2026 --><style id="writer-row">/* 29 Dec 2026 (build/author_page_dec29.py): the writer row under an article's first lines */
+.a-meta.a-by{display:flex;align-items:center;gap:12px;margin-top:20px}
+.a-by .by-pic{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#E8F0FE}
+.a-by .by-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.a-by .by-tx{min-width:0}
+.a-by .by-seg{white-space:nowrap}
+.a-meta a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.bp-author-pic{overflow:hidden}
+.bp-author-pic img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.a-by .by-seg{display:block}.a-by .by-dot{display:none}.a-meta.a-by{align-items:flex-start}.a-by .by-pic{margin-top:2px}}
+</style>
+</head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1026,7 +1037,7 @@ html body .a-prose a{font-weight:400}
 </div>
 
 <main class="hpage">
-<section class="h-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="help-center.html">Employer Help Centre</a></li><li><a href="help-center.html#getting-started">Getting started</a></li><li aria-current="page">Navigating the JobFairX hiring platform</li></ol></nav><div class="h-head a-head"><h1>Navigating the JobFairX hiring platform</h1><p class="lead">JobFairX has six pages, listed in the left menu. This article explains what each page is for, and where to find your events, candidates and interviews.</p><p class="a-meta">Getting started · Applies to: employer accounts · About a 3-minute read</p></div><div class="a-grid"><nav class="a-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#left-menu">The left menu</a></li><li><a href="#events">Events</a></li><li><a href="#candidates">Candidates</a></li><li><a href="#interviews">Interviews</a></li><li><a href="#messages">Messages</a></li><li><a href="#automations">Automations</a></li><li><a href="#analytics">Analytics</a></li><li><a href="#watch">Watch: navigating JobFairX</a></li><li><a href="#questions">FAQs</a></li><li><a href="#next">What to do next</a></li></ol></nav><div class="a-prose">
+<section class="h-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="help-center.html">Employer Help Centre</a></li><li><a href="help-center.html#getting-started">Getting started</a></li><li aria-current="page">Navigating the JobFairX hiring platform</li></ol></nav><div class="h-head a-head"><h1>Navigating the JobFairX hiring platform</h1><p class="lead">JobFairX has six pages, listed in the left menu. This article explains what each page is for, and where to find your events, candidates and interviews.</p><p class="a-meta a-by"><span class="by-pic"><img src="../img/team/scott-lobenberg.jpg" alt="" width="480" height="480"></span><span class="by-tx"><span class="by-seg">Written by <a href="scott-lobenberg.html">Scott Lobenberg</a></span><span class="by-dot"> · </span><span class="by-seg">Last updated December 29, 2026</span><span class="by-dot"> · </span><span class="by-seg">About a 3-minute read</span></span></p></div><div class="a-grid"><nav class="a-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#left-menu">The left menu</a></li><li><a href="#events">Events</a></li><li><a href="#candidates">Candidates</a></li><li><a href="#interviews">Interviews</a></li><li><a href="#messages">Messages</a></li><li><a href="#automations">Automations</a></li><li><a href="#analytics">Analytics</a></li><li><a href="#watch">Watch: navigating JobFairX</a></li><li><a href="#questions">FAQs</a></li><li><a href="#next">What to do next</a></li></ol></nav><div class="a-prose">
    
 
   <h2 id="left-menu">The left menu</h2>
