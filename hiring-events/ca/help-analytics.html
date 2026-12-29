@@ -920,6 +920,10 @@ html body .jfx-foot .jf-cols5 .jf-where .jf-country{margin-top:14px}
 html body header.top .menu.ev6 .m-item.ev-all b{color:#2E3646;font-weight:400}
 html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 </style>
+<style>
+/* help articles: bold only on what the reader selects; links regular weight, still blue and underlined (28 Dec 2026) */
+html body .a-prose a{font-weight:400}
+</style>
 </head>
 <body id="top">
 
@@ -1028,9 +1032,9 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   <h2 id="opening">Opening Analytics</h2>
   <ol>
     <li>In the left menu, select <span class="hx-ui">Analytics</span>.</li>
-    <li>Under <span class="hx-ui">Events</span>, choose which events to include. It starts on <span class="hx-ui">All events</span>.</li>
-    <li>Select <span class="hx-ui">Date range</span>. Under <span class="hx-ui">Set date range to</span>, choose <span class="hx-ui">Last 7 days</span>, <span class="hx-ui">Last 30 days</span>, <span class="hx-ui">Last 90 days</span>, <span class="hx-ui">Month to date</span>, <span class="hx-ui">This year</span>, <span class="hx-ui">All time</span> or <span class="hx-ui">Custom</span>.</li>
-    <li>For <span class="hx-ui">Custom</span>, enter a <span class="hx-ui">Start date</span> and an <span class="hx-ui">End date</span>.</li>
+    <li>Under Events, choose which events to include. It starts on All events.</li>
+    <li>Select <span class="hx-ui">Date range</span>. Under Set date range to, choose <span class="hx-ui">Last 7 days</span>, <span class="hx-ui">Last 30 days</span>, <span class="hx-ui">Last 90 days</span>, <span class="hx-ui">Month to date</span>, <span class="hx-ui">This year</span>, <span class="hx-ui">All time</span> or <span class="hx-ui">Custom</span>.</li>
+    <li>For Custom, enter a <span class="hx-ui">Start date</span> and an <span class="hx-ui">End date</span>.</li>
     <li>Select <span class="hx-ui">Apply</span>.</li>
   </ol>
   <p>The numbers, the chart and the table all follow the events and dates you chose.</p>
@@ -1046,7 +1050,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
         <tr><th scope="row">Interviews scheduled</th><td>Interviews booked in the dates you chose.</td></tr>
         <tr><th scope="row">Attendance rate</th><td>The share of scheduled interviews that took place.</td></tr>
         <tr><th scope="row">Couldn’t make it</th><td>Scheduled interviews the candidate couldn’t make.</td></tr>
-        <tr><th scope="row">Marked yes</th><td>Interviews your team gave <span class="hx-ui">Yes</span> feedback.</td></tr>
+        <tr><th scope="row">Marked yes</th><td>Interviews your team gave Yes feedback.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1062,14 +1066,14 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   <h2 id="chart">Interviews over time</h2>
   <p>The chart compares two measures over the dates you chose.</p>
   <ul>
-    <li>Choose each measure from its list. There are ten, from <span class="hx-ui">Interview requests</span> to <span class="hx-ui">Marked yes</span>.</li>
+    <li>Choose each measure from its list. There are ten, from Interview requests to Marked yes.</li>
     <li>Choose <span class="hx-ui">None (remove metric)</span> for the second measure to show only one.</li>
     <li>Select <span class="hx-ui">Event day</span> or <span class="hx-ui">Day</span> to change how the chart groups your interviews.</li>
   </ul>
   <p>A rescheduled interview counts on the date it took place.</p>
 
   <h2 id="events">Comparing your events</h2>
-  <p>The <span class="hx-ui">Events</span> table under the chart lists each event with its date and its numbers.</p>
+  <p>The Events table under the chart lists each event with its date and its numbers.</p>
   <div class="hx-table-scroll">
     <table>
       <caption>The numbers for each event in the Events table.</caption>
@@ -1085,7 +1089,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
         <tr><th scope="row">Couldn’t make it</th><td>Scheduled interviews the candidate couldn’t make.</td></tr>
         <tr><th scope="row">Declined</th><td>Scheduled interviews the candidate declined.</td></tr>
         <tr><th scope="row">Checked in, never interviewed</th><td>Candidates who checked in and were not interviewed.</td></tr>
-        <tr><th scope="row">Marked yes</th><td>Interviews your team gave <span class="hx-ui">Yes</span> feedback.</td></tr>
+        <tr><th scope="row">Marked yes</th><td>Interviews your team gave Yes feedback.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1097,13 +1101,13 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
   <h2 id="questions">Questions</h2>
 
   <h3>Why don’t an event’s numbers add up?</h3>
-  <p><span class="hx-ui">Rejected</span> counts requests you declined, so it is not part of <span class="hx-ui">Scheduled</span>. <span class="hx-ui">Rescheduled</span> is already inside <span class="hx-ui">Scheduled</span>.</p>
+  <p>Rejected counts requests you declined, so it is not part of Scheduled. Rescheduled is already inside Scheduled.</p>
 
   <h3>Where do I see the candidates behind a number?</h3>
-  <p>On <span class="hx-ui">Event performance</span>, which lists each candidate with their feedback and notes. See <a href="help-event-performance-summary.html">Event performance summary</a>.</p>
+  <p>On Event performance, which lists each candidate with their feedback and notes. See <a href="help-event-performance-summary.html">Event performance summary</a>.</p>
 
   <h3>How do I use Analytics to plan my next event?</h3>
-  <p>Compare two events of the same type in the <span class="hx-ui">Events</span> table before you register again. Check <span class="hx-ui">Attendance rate</span> after you change something, such as an automation.</p>
+  <p>Compare two events of the same type in the Events table before you register again. Check Attendance rate after you change something, such as an automation.</p>
 
   <div class="hx-helpful"><p class="hx-helpful-q">Was this article helpful?</p><div class="hx-helpful-btns"><button type="button">Yes</button><button type="button">No</button></div><p class="hx-helpful-thanks" hidden>Thanks for letting us know.</p></div>
 
