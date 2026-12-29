@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-CA"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Select Your Events | JobFairX</title>
+<meta name="description" content="Register for JobFairX hiring events: search by city or province, select one or more upcoming events, then choose a package and check out.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#162033;--ink-2:#55647A;--line:#BCC3CF;--soft:#E4EAF2;--band:#F3F5F8;--blue:#0044B3;--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}h1,h2,p,ul,ol{margin:0}[hidden]{display:none!important}
+a{color:var(--blue)}.wrap{max-width:1362px;margin:0 auto;padding-inline:24px}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* the top: logo, the three steps, Cancel */
+.top{border-bottom:1px solid var(--soft)}.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}.top img{display:block;height:24px;width:auto}
+.steps{display:flex;align-items:center;gap:14px;margin:0;padding:0;list-style:none;font-weight:500;color:var(--ink-2)}
+.steps li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.steps li+li::before{content:"";width:40px;height:1px;margin-right:4px;background:var(--line)}
+.steps i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.steps [aria-current]{color:var(--ink);font-weight:600}.steps [aria-current] i{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 4px #E8F0FE}
+.cancel{justify-self:end;padding:10px 0;font-weight:500;text-underline-offset:4px}
+h1{margin:44px 0 10px;font-size:52px;line-height:1.07;font-weight:500;letter-spacing:-.02em}
+.lead{margin-bottom:26px;font-size:18px;color:var(--ink-2)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:0 80px;align-items:start;padding-bottom:72px}
+h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+/* the search and the type buttons: the Upcoming hiring events page's own */
+.filter{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;background:#fff}
+.search{display:flex;align-items:center;gap:10px;flex:1 1 100%;min-height:48px;padding:0 8px 0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.search input{flex:1;min-width:0;border:0;background:none;-webkit-appearance:none;appearance:none;font:inherit;color:var(--ink);outline:none}
+.search input::placeholder{color:var(--ink-2);opacity:1}.search input::-webkit-search-cancel-button{display:none}.search:focus-within{box-shadow:0 0 0 3px rgba(37,99,235,.4)}
+.clear{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer}.clear:hover{background:#E6EEFB;color:var(--ink)}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types button{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:500 15px/1 var(--f);cursor:pointer;white-space:nowrap}
+.types button:hover{border-color:var(--blue)}.types button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+/* the events: the calendar look (Date, City, Type), one tick per event */
+.head,.row{display:grid;grid-template-columns:24px 200px minmax(0,1fr) 130px;gap:16px;align-items:center}
+.head{padding:8px 18px 10px 18px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.rows{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.row{position:relative;min-height:52px;padding:12px 18px;border:1px solid #E3E8EF;border-radius:12px;background:#fff;cursor:pointer}
+.row:hover{border-color:rgba(0,68,179,.4);background:#FBFCFF}
+.row input{position:absolute;opacity:0;width:1px;height:1px}
+.tick{display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--line);border-radius:7px;background:#fff;color:#fff}.tick svg{width:16px;height:16px;stroke-width:3}
+.row:hover .tick{border-color:var(--blue)}
+.row:has(input:checked){border-color:var(--blue);background:#F3F7FF}.row:has(input:checked) .tick{border-color:var(--blue);background:var(--blue)}
+.row:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.none{margin:20px 0 0;font-size:17px;color:var(--ink-2)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border:2px solid rgba(0,68,179,.28);border-radius:999px;background:#fff;color:var(--blue);font:500 16px/1.25 var(--f);cursor:pointer}.btn-line:hover{border-color:var(--blue);background:#F3F7FF}
+/* Your events: stays in view; the button never leaves the screen */
+.s{position:sticky;top:24px;display:flex;flex-direction:column;max-height:calc(100vh - 48px);margin-top:14px;padding:26px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.s .empty{margin-top:10px;color:var(--ink-2)}
+.picks{flex:0 1 auto;min-height:0;overflow-y:auto;margin:10px -8px 0 0;padding:0 8px 0 0;list-style:none}
+.picks li{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--soft)}.picks li:first-child{border-top:0}
+.picks div{flex:1;min-width:0}.picks b{display:block;font-weight:500}.picks span{color:var(--ink-2)}
+.picks button{padding:10px 0;border:0;background:none;color:var(--blue);font:400 16px/1.25 var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;flex:none;width:100%;min-height:48px;margin-top:20px;padding:10px 26px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:500 16px/1.25 var(--f);cursor:pointer}.btn:hover{background:#00378F}
+.btn[disabled]{background:var(--soft);color:var(--ink-2);cursor:default}
+.end{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--band);font-size:15px}
+.bar-n{display:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1280px){.g{grid-template-columns:minmax(0,1fr) 400px;gap:0 56px}.head,.row{grid-template-columns:24px 180px minmax(0,1fr) 120px}}
+
+/* ---- tablet (761 to 1,100) and phone (760 and under): one column, and a bar pinned to the bottom holds the button */
+.bar,.bar-n{display:none}
+@media(max-width:1100px){
+h1{margin-top:32px;font-size:44px}
+.g,.g.up,.g.tight{display:block;padding-bottom:48px}
+body:has(.bar) main,body:has(.g>.s) main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.bar,.g>.s{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:10;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;max-height:none;margin:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--soft);border-radius:0;background:#fff;box-shadow:0 -6px 20px rgba(22,32,51,.07)}
+.bar .btn,.g>.s .btn{flex:0 0 auto;width:auto;min-width:240px;margin:0;text-decoration:none}
+.g>.s>h2,.g>.s>.empty,.g>.s>.picks,.g>.s>.end{display:none}
+.g>.s.open>h2{display:block;flex:1 1 100%;order:-2;padding-top:8px}
+.g>.s.open>.picks{display:block;flex:1 1 100%;order:-1;max-height:46vh;margin:0 0 6px;padding:0}
+.bar-n{display:flex;flex:1;align-items:center;gap:6px;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:500 16px/1.25 var(--f);text-align:left;cursor:pointer}
+.bar-n[disabled]{color:var(--ink-2);cursor:default}.bar-n[disabled] svg{display:none}.bar-n .n2{display:none}
+.bar-n svg{color:var(--blue);transition:transform .15s}.open>.bar-n svg{transform:rotate(180deg)}
+.tot2{flex:1;display:flex;flex-direction:column;line-height:1.2}.tot2 span{font-size:14px;color:var(--ink-2)}.tot2 b{font-size:22px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.side,.g.up .side{position:static;margin-top:28px}.g.up .side .s{max-height:none}.g.up .evs{overflow:visible;min-height:0;margin-right:0;padding-right:0}
+.side .s .btn{display:none}
+/* the package menu is a finger target here */
+.cols,.evs li{grid-template-columns:minmax(0,1fr) 110px 64px;gap:0 16px}.sel2 select{height:40px;padding:0 32px 0 14px;font-size:15px}.sel2 svg{right:11px;top:11px;width:18px;height:18px}
+}
+@media(max-width:760px){
+.wrap{padding-inline:20px}
+.top .wrap{grid-template-columns:1fr auto;height:auto;padding-block:16px 14px;row-gap:14px}
+.steps{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;font-size:14px}
+.steps li,.steps a{gap:6px}.steps li+li::before{width:16px;margin-right:2px}.steps .done i{width:18px;height:18px}
+h1{margin-top:24px;font-size:34px;line-height:1.12}.back+h1{margin-top:6px}.lead{margin-bottom:18px;font-size:16px}.back{margin-top:8px}
+.filter{padding:10px 0}
+.types{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.types::-webkit-scrollbar{display:none}
+.head{display:none}
+.row{grid-template-columns:38px auto minmax(0,1fr);gap:2px 0;padding:12px 14px}
+.row .tick{grid-row:1/3}.row .d{grid-column:2/4;font-weight:500}.row .c{grid-column:2;color:var(--ink-2)}.row .t{grid-column:3;color:var(--ink-2)}.row .t::before{content:"·";margin:0 6px}
+.bar,.g>.s{padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+.bar .btn,.g>.s .btn{min-width:0;padding:10px 20px}
+.bar-n .n1{display:none}.bar-n .n2{display:inline}
+/* the packages: one under the other; the picked one shows what it includes */
+.packs{grid-template-columns:1fr;gap:12px}
+.pack{padding:16px 16px 16px 52px;border-radius:18px}.pack .dot{top:18px;left:16px;right:auto}
+.pack h3{font-size:18px}.pack .for{margin-top:2px;font-size:15px}
+.pack .price{position:absolute;top:14px;right:16px;flex-direction:column;align-items:flex-end;gap:2px;margin:0;padding:0;border:0}.pack .price b{font-size:20px;font-weight:500}.pack .price span{font-size:13px}
+.pack .checks{display:none}.pack:has(input:checked) .checks{display:grid;margin:14px 0 0 -36px;padding-top:14px;border-top:1px solid var(--soft)}
+.packs{margin-top:14px}.pack.pop{margin-top:0}.pack.pop .tag{margin:0 -16px 14px -52px}.pack.pop .dot{top:50px}.pack.pop .price{top:46px}
+.pay,.side .s{padding:20px;border-radius:20px}
+.fields{gap:16px 12px}.f.t{grid-column:span 3}.fields label:nth-of-type(5){grid-column:span 6}
+.tot dd{font-size:24px}
+.btn.auto{display:flex;width:100%}
+/* the order on a phone: the date with its price, the city and type, then the package */
+.cols{display:block}.cols span+span{display:none}
+.evs li{display:block;position:relative;padding:14px 0}
+.evs .pr{position:absolute;top:14px;right:0}
+.evs .pk{margin-top:10px}.evs .pk:has(.nm){margin-top:2px}.evs .nm{font-size:15px;color:var(--ink-2)}.evs .nm::after{content:" package"}
+.sel2{display:inline-block}.sel2 select{width:auto;height:40px;padding:0 36px 0 16px;font-size:15px}.sel2 svg{right:12px;top:11px;width:18px;height:18px}
+}
+@media(max-width:359px){.steps{font-size:13px;gap:4px}.steps li+li::before{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="home.html" aria-label="JobFairX home"><img src="../img/jobfairx-logo.png" alt="JobFairX" width="119" height="24"></a>
+<ol class="steps" aria-label="Steps"><li aria-current="step"><i></i>Select events</li><li><i></i>Package</li><li><i></i>Checkout</li></ol>
+<a class="cancel" href="home.html">Cancel</a></div></header>
+<main class="wrap">
+<h1>Select your events</h1>
+<p class="lead">You can register for more than one event at a time.</p>
+<div class="g"><div class="a">
+<div class="filter">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="q" autocomplete="off" enterkeyhint="search" placeholder="Search by city or province" aria-label="Search by city or province"><button type="button" class="clear" aria-label="Clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+<div class="types" role="group" aria-label="Type"><button type="button" aria-pressed="true" data-type="all">All types</button><button type="button" aria-pressed="false" data-type="healthcare">Healthcare</button><button type="button" aria-pressed="false" data-type="entry-level">Entry-Level</button><button type="button" aria-pressed="false" data-type="veteran">Veteran</button><button type="button" aria-pressed="false" data-type="technology">Technology</button><button type="button" aria-pressed="false" data-type="diversity">Diversity</button></div>
+</div>
+<div class="head" aria-hidden="true"><span></span><span>Date</span><span>City</span><span>Type</span></div>
+<ol class="rows"><li><label class="row" data-type="diversity" data-city="airdrie, ab"><input type="checkbox" value="0"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Airdrie, AB</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="healthcare" data-city="burlington, on"><input type="checkbox" value="1"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Burlington, ON</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="calgary, ab"><input type="checkbox" value="2"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Calgary, AB</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="cambridge, on"><input type="checkbox" value="3"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Cambridge, ON</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="diversity" data-city="halifax, ns"><input type="checkbox" value="4"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Halifax, NS</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="maple ridge, bc"><input type="checkbox" value="5"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Maple Ridge, BC</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="moncton, nb"><input type="checkbox" value="6"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Moncton, NB</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="nepean, on"><input type="checkbox" value="7"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 2, 2026</span><span class="c">Nepean, ON</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="technology" data-city="abbotsford, bc"><input type="checkbox" value="8"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Abbotsford, BC</span><span class="t">Technology</span></label></li><li><label class="row" data-type="technology" data-city="barrie, on"><input type="checkbox" value="9"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Barrie, ON</span><span class="t">Technology</span></label></li><li><label class="row" data-type="technology" data-city="burnaby, bc"><input type="checkbox" value="10"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Burnaby, BC</span><span class="t">Technology</span></label></li><li><label class="row" data-type="technology" data-city="coquitlam, bc"><input type="checkbox" value="11"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Coquitlam, BC</span><span class="t">Technology</span></label></li><li><label class="row" data-type="technology" data-city="kanata, on"><input type="checkbox" value="12"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Kanata, ON</span><span class="t">Technology</span></label></li><li><label class="row" data-type="technology" data-city="mississauga, on"><input type="checkbox" value="13"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Mississauga, ON</span><span class="t">Technology</span></label></li><li><label class="row" data-type="technology" data-city="oakville, on"><input type="checkbox" value="14"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 3, 2026</span><span class="c">Oakville, ON</span><span class="t">Technology</span></label></li><li><label class="row" data-type="entry-level" data-city="dartmouth, ns"><input type="checkbox" value="15"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Dartmouth, NS</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="entry-level" data-city="delta, bc"><input type="checkbox" value="16"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Delta, BC</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="entry-level" data-city="gatineau, qc"><input type="checkbox" value="17"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Gatineau, QC</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="entry-level" data-city="lethbridge, ab"><input type="checkbox" value="18"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Lethbridge, AB</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="entry-level" data-city="prince george, bc"><input type="checkbox" value="19"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Prince George, BC</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="entry-level" data-city="sydney, ns"><input type="checkbox" value="20"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Sydney, NS</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="entry-level" data-city="toronto, on"><input type="checkbox" value="21"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 4, 2026</span><span class="c">Toronto, ON</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="veteran" data-city="dartmouth, ns"><input type="checkbox" value="22"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Dartmouth, NS</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="veteran" data-city="delta, bc"><input type="checkbox" value="23"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Delta, BC</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="veteran" data-city="gatineau, qc"><input type="checkbox" value="24"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Gatineau, QC</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="veteran" data-city="lethbridge, ab"><input type="checkbox" value="25"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Lethbridge, AB</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="veteran" data-city="prince george, bc"><input type="checkbox" value="26"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Prince George, BC</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="veteran" data-city="sydney, ns"><input type="checkbox" value="27"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Sydney, NS</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="veteran" data-city="toronto, on"><input type="checkbox" value="28"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 7, 2026</span><span class="c">Toronto, ON</span><span class="t">Veteran</span></label></li><li><label class="row" data-type="healthcare" data-city="dartmouth, ns"><input type="checkbox" value="29"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 15, 2026</span><span class="c">Dartmouth, NS</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="diversity" data-city="ajax, on"><input type="checkbox" value="30"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 17, 2026</span><span class="c">Ajax, ON</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="brampton, on"><input type="checkbox" value="31"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 17, 2026</span><span class="c">Brampton, ON</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="brantford, on"><input type="checkbox" value="32"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 17, 2026</span><span class="c">Brantford, ON</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="chilliwack, bc"><input type="checkbox" value="33"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 17, 2026</span><span class="c">Chilliwack, BC</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="edmonton, ab"><input type="checkbox" value="34"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 17, 2026</span><span class="c">Edmonton, AB</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="fredericton, nb"><input type="checkbox" value="35"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 17, 2026</span><span class="c">Fredericton, NB</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="entry-level" data-city="airdrie, ab"><input type="checkbox" value="36"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">December 18, 2026</span><span class="c">Airdrie, AB</span><span class="t">Entry-Level</span></label></li><li><label class="row" data-type="healthcare" data-city="airdrie, ab"><input type="checkbox" value="37"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">Airdrie, AB</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="ajax, on"><input type="checkbox" value="38"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">Ajax, ON</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="brantford, on"><input type="checkbox" value="39"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">Brantford, ON</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="delta, bc"><input type="checkbox" value="40"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">Delta, BC</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="halifax, ns"><input type="checkbox" value="41"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">Halifax, NS</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="kelowna, bc"><input type="checkbox" value="42"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">Kelowna, BC</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="healthcare" data-city="london, on"><input type="checkbox" value="43"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 18, 2027</span><span class="c">London, ON</span><span class="t">Healthcare</span></label></li><li><label class="row" data-type="diversity" data-city="barrie, on"><input type="checkbox" value="44"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 26, 2027</span><span class="c">Barrie, ON</span><span class="t">Diversity</span></label></li><li><label class="row" data-type="diversity" data-city="greater sudbury, on"><input type="checkbox" value="45"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="d">January 28, 2027</span><span class="c">Greater Sudbury, ON</span><span class="t">Diversity</span></label></li></ol>
+<p class="none" hidden>No upcoming <b></b>hiring events in “<span></span>”.</p>
+<div class="more"><button type="button" class="btn-line">Load more events</button></div>
+</div>
+<section class="s" aria-labelledby="sl" aria-live="polite"><h2 id="sl">Your events</h2>
+<p class="empty">No events selected yet.</p>
+<ul class="picks" hidden></ul>
+<button type="button" class="bar-n" aria-expanded="false"><span class="n1"></span><span class="n2"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<button class="btn" id="go" type="button" disabled>Continue to packages</button>
+<p class="end" id="end" hidden>The Package step opens here. It isn’t part of this design.</p></section>
+</div></main>
+<script>
+(function(){
+  var E = [["2026-12-02", "December 2, 2026", "Airdrie, AB", "Diversity"], ["2026-12-02", "December 2, 2026", "Burlington, ON", "Healthcare"], ["2026-12-02", "December 2, 2026", "Calgary, AB", "Healthcare"], ["2026-12-02", "December 2, 2026", "Cambridge, ON", "Healthcare"], ["2026-12-02", "December 2, 2026", "Halifax, NS", "Diversity"], ["2026-12-02", "December 2, 2026", "Maple Ridge, BC", "Diversity"], ["2026-12-02", "December 2, 2026", "Moncton, NB", "Diversity"], ["2026-12-02", "December 2, 2026", "Nepean, ON", "Diversity"], ["2026-12-03", "December 3, 2026", "Abbotsford, BC", "Technology"], ["2026-12-03", "December 3, 2026", "Barrie, ON", "Technology"], ["2026-12-03", "December 3, 2026", "Burnaby, BC", "Technology"], ["2026-12-03", "December 3, 2026", "Coquitlam, BC", "Technology"], ["2026-12-03", "December 3, 2026", "Kanata, ON", "Technology"], ["2026-12-03", "December 3, 2026", "Mississauga, ON", "Technology"], ["2026-12-03", "December 3, 2026", "Oakville, ON", "Technology"], ["2026-12-04", "December 4, 2026", "Dartmouth, NS", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Delta, BC", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Gatineau, QC", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Lethbridge, AB", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Prince George, BC", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Sydney, NS", "Entry-Level"], ["2026-12-04", "December 4, 2026", "Toronto, ON", "Entry-Level"], ["2026-12-07", "December 7, 2026", "Dartmouth, NS", "Veteran"], ["2026-12-07", "December 7, 2026", "Delta, BC", "Veteran"], ["2026-12-07", "December 7, 2026", "Gatineau, QC", "Veteran"], ["2026-12-07", "December 7, 2026", "Lethbridge, AB", "Veteran"], ["2026-12-07", "December 7, 2026", "Prince George, BC", "Veteran"], ["2026-12-07", "December 7, 2026", "Sydney, NS", "Veteran"], ["2026-12-07", "December 7, 2026", "Toronto, ON", "Veteran"], ["2026-12-15", "December 15, 2026", "Dartmouth, NS", "Healthcare"], ["2026-12-17", "December 17, 2026", "Ajax, ON", "Diversity"], ["2026-12-17", "December 17, 2026", "Brampton, ON", "Diversity"], ["2026-12-17", "December 17, 2026", "Brantford, ON", "Diversity"], ["2026-12-17", "December 17, 2026", "Chilliwack, BC", "Diversity"], ["2026-12-17", "December 17, 2026", "Edmonton, AB", "Diversity"], ["2026-12-17", "December 17, 2026", "Fredericton, NB", "Diversity"], ["2026-12-18", "December 18, 2026", "Airdrie, AB", "Entry-Level"], ["2027-01-18", "January 18, 2027", "Airdrie, AB", "Healthcare"], ["2027-01-18", "January 18, 2027", "Ajax, ON", "Healthcare"], ["2027-01-18", "January 18, 2027", "Brantford, ON", "Healthcare"], ["2027-01-18", "January 18, 2027", "Delta, BC", "Healthcare"], ["2027-01-18", "January 18, 2027", "Halifax, NS", "Healthcare"], ["2027-01-18", "January 18, 2027", "Kelowna, BC", "Healthcare"], ["2027-01-18", "January 18, 2027", "London, ON", "Healthcare"], ["2027-01-26", "January 26, 2027", "Barrie, ON", "Diversity"], ["2027-01-28", "January 28, 2027", "Greater Sudbury, ON", "Diversity"]];
+  var rows = [].slice.call(document.querySelectorAll('.row')), q = document.getElementById('q'), clear = document.querySelector('.clear'), head = document.querySelector('.head');
+  var none = document.querySelector('.none'), more = document.querySelector('.more'), STEP = 20, shown = STEP, type = 'all';
+  var picks = document.querySelector('.picks'), empty = document.querySelector('.empty'), go = document.getElementById('go'), end = document.getElementById('end'), title = document.getElementById('sl');
+  function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  var NAMES = {}; 'ab:alberta,bc:british columbia,mb:manitoba,nb:new brunswick,nl:newfoundland and labrador,ns:nova scotia,nt:northwest territories,nu:nunavut,on:ontario,pe:prince edward island,qc:quebec,sk:saskatchewan,yt:yukon'.split(',').forEach(function(x){ NAMES[x.split(':')[0]] = x.split(':')[1]; });
+  function found(r, term){
+    if (!term) return true;
+    var c = norm(r.dataset.city), k = c.slice(c.lastIndexOf(' ') + 1), full = NAMES[k] || '', town = c.slice(0, c.lastIndexOf(' '));
+    return (' ' + c).indexOf(' ' + term) >= 0 || full.indexOf(term) === 0 || (full && (' ' + town + ' ' + full).indexOf(' ' + term) >= 0 && (' ' + town + ' ').indexOf(' ' + term.split(' ')[0]) >= 0);
+  }
+  function apply(){
+    var term = norm(q.value);
+    var match = rows.filter(function(r){ return (type === 'all' || r.dataset.type === type) && found(r, term); });
+    rows.forEach(function(r){ r.parentNode.hidden = true; });
+    match.slice(0, shown).forEach(function(r){ r.parentNode.hidden = false; });
+    more.hidden = match.length <= shown; none.hidden = match.length > 0; head.hidden = match.length === 0; clear.hidden = !q.value;
+    none.querySelector('b').textContent = type === 'all' ? '' : type + ' ';
+    none.querySelector('span').textContent = q.value.trim();
+  }
+  function draw(){
+    var on = rows.filter(function(r){ return r.querySelector('input').checked; });
+    picks.innerHTML = ''; empty.hidden = on.length > 0; picks.hidden = on.length === 0; end.hidden = true;
+    on.forEach(function(r){
+      var e = E[+r.querySelector('input').value], li = document.createElement('li');
+      li.innerHTML = '<div><b></b><span></span></div><button type="button">Remove</button>';
+      li.querySelector('b').textContent = e[1]; li.querySelector('span').textContent = e[2] + ' \u00b7 ' + e[3];
+      li.querySelector('button').setAttribute('aria-label', 'Remove ' + e[2] + ', ' + e[1]);
+      li.querySelector('button').addEventListener('click', function(){ r.querySelector('input').checked = false; draw(); });
+      picks.appendChild(li);
+    });
+    title.textContent = on.length ? 'Your events (' + on.length + ')' : 'Your events';
+    go.disabled = on.length === 0;
+    var n = document.querySelector('.bar-n'), box = n.parentNode; n.disabled = !on.length; if (!on.length){ box.classList.remove('open'); n.setAttribute('aria-expanded', 'false'); }
+    n.querySelector('.n1').textContent = !on.length ? 'No events selected yet.' : on.length === 1 ? '1 event selected' : on.length + ' events selected';
+    n.querySelector('.n2').textContent = !on.length ? 'None selected' : on.length + ' selected';
+  }
+  q.addEventListener('input', function(){ shown = STEP; apply(); });
+  clear.addEventListener('click', function(){ q.value = ''; shown = STEP; apply(); q.focus(); });
+  [].forEach.call(document.querySelectorAll('.types button'), function(b){ b.addEventListener('click', function(){
+    type = b.dataset.type; shown = STEP; [].forEach.call(document.querySelectorAll('.types button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); apply(); }); });
+  more.querySelector('button').addEventListener('click', function(){ shown += STEP; apply(); });
+  rows.forEach(function(r){ r.querySelector('input').addEventListener('change', draw); });
+  go.addEventListener('click', function(){ if (go.disabled) return; var ids = rows.filter(function(r){ return r.querySelector('input').checked; }).map(function(r){ return r.querySelector('input').value; }); var p = (location.hash.match(/p=(\w+)/) || [])[1], x = (location.hash.match(/x=([\w.,]+)/) || [])[1]; location.href = 'hiring-event-registration-package.html#e=' + ids.join(',') + (p ? '&p=' + p : '') + (x ? '&x=' + x : ''); });
+  ((location.hash.match(/e=([\d,]+)/) || [])[1] || '').split(',').forEach(function(i){ if (i !== '' && rows[+i]) rows[+i].querySelector('input').checked = true; });
+  document.querySelector('.bar-n').addEventListener('click', function(){ var box = this.parentNode, o = box.classList.toggle('open'); this.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  var t0 = (location.hash.match(/t=([\w-]+)/) || [])[1], tb = t0 && document.querySelector('.types button[data-type="' + t0 + '"]'); if (tb) tb.click();
+  apply(); draw();
+})();
+</script>
+</body></html>
