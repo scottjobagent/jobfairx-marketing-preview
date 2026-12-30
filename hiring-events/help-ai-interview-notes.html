@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sale="on">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -35,7 +35,7 @@ ul{padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 .wrap{max-width:calc(var(--col) + 48px);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
 .ico{width:20px;height:20px;flex:none}
-section[id]{scroll-margin-top:84px}
+section[id]{scroll-margin-top:calc(84px + var(--sb))}
 
 /* buttons and links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:999px;border:2px solid transparent;
@@ -60,7 +60,7 @@ section[id]{scroll-margin-top:84px}
 .sec-head .lead{margin-top:12px}
 
 /* top bar */
-.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.top{position:sticky;top:calc(env(safe-area-inset-top, 0px) + var(--sb));z-index:40;background:var(--bg);border-bottom:1px solid var(--line-soft)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:41;background:var(--bg)}
 .bar{display:flex;align-items:center;gap:28px;min-height:72px}
 .logo{display:flex;align-items:center;flex:none}
@@ -102,7 +102,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu-resources .m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 
 /* phone menu */
-.pmenu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) + 73px);bottom:0;z-index:39;background:var(--bg);overflow:auto;
+.pmenu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) + 73px + var(--sb));bottom:0;z-index:39;background:var(--bg);overflow:auto;
   padding:8px var(--gut-r) calc(32px + env(safe-area-inset-bottom, 0px)) var(--gut)}
 .pm-sec{border-bottom:1px solid var(--line-soft)}
 .pm-sec>button,.pm-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;border:0;background:none;padding:0;
@@ -556,14 +556,14 @@ nav.crumbs + *{margin-top:40px!important;padding-top:0!important}
 .a-meta{margin-top:14px;font-size:15px;color:var(--ink-2)}
 .a-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start;padding-bottom:112px}
 .a-grid>*{min-width:0}
-.a-toc{position:sticky;top:96px;padding:20px;border:1px solid var(--line);border-radius:18px}
+.a-toc{position:sticky;top:calc(96px + var(--sb));padding:20px;border:1px solid var(--line);border-radius:18px}
 .a-toc p{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .a-toc ol{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .a-toc a{color:var(--ink);font-size:15px;text-decoration:none}
 .a-toc a:hover{color:var(--blue)}
 .a-prose{max-width:760px;font-size:17px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
 .a-prose video,.a-prose iframe{display:block;width:100%;max-width:100%;height:auto;margin:18px 0 8px;border-radius:16px;background:#0B1220}
-.a-prose h2{margin:44px 0 12px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em;scroll-margin-top:96px}
+.a-prose h2{margin:44px 0 12px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em;scroll-margin-top:calc(96px + var(--sb))}
 .a-prose h2:first-child{margin-top:0}
 .a-prose h3{margin:28px 0 8px;font-size:20px;font-weight:600}
 .a-prose p{margin:0 0 14px}
@@ -605,7 +605,7 @@ nav.crumbs + *{margin-top:40px!important;padding-top:0!important}
 document.addEventListener('pointerover',ready,{passive:true});document.addEventListener('touchstart',ready,{passive:true});document.addEventListener('focusin',ready);})();</script>
 <style>/* 2 Dec 2026, version 114: the event box beside an article opened from an event page (build/article_event_box_dec2.py) */
 .a-grid.has-ev{grid-template-columns:220px minmax(0,1fr) 288px;gap:48px}
-.ev-side{position:sticky;top:96px;align-self:start}
+.ev-side{position:sticky;top:calc(96px + var(--sb));align-self:start}
 .ev-card{padding:24px 24px 22px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 30px 60px -40px rgba(0,36,91,.5)}
 .ev-card .ev-k{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .ev-card .ev-t{margin:0 0 16px;font-size:22px;line-height:1.2;font-weight:700;color:var(--ink)}
@@ -923,7 +923,24 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 /* help articles: bold only on what the reader selects; links regular weight, still blue and underlined (28 Dec 2026) */
 html body .a-prose a{font-weight:400}
 </style>
-<!-- help articles: FAQs + three-dot menu, 29 Dec 2026 --></head>
+<!-- help articles: FAQs + three-dot menu, 29 Dec 2026 --><script id="sale-switch-dec30">/* THE SALE SWITCH (30 Dec 2026). data-sale="on" on the html tag shows the January sale; "off" shows the regular page. On the real site, set it when the page is built: on before January 6, off after January 31. In this prototype the No sale button on the left edge (or ?sale=off in the address) turns it off. */(function(){if(/sale-off/.test(window.name||'')||/[?&]sale=off\b/.test(location.search||''))document.documentElement.setAttribute('data-sale','off')})();</script>
+<style id="sale-bar-dec30">
+/* New Year's sale: one thin bar at the very top, always in view. --sb is its height, and 0 when the sale is off. */
+:root{--sb:0px}
+html[data-sale="on"]{--sb:44px}
+@media (max-width:760px){html[data-sale="on"]{--sb:40px}}
+.salebar{display:none}
+html[data-sale="on"] .salebar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:45;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:var(--sb);padding:0 24px;background:#00245B;color:#fff;font-size:15px;line-height:1.3;text-align:center;text-decoration:none;white-space:nowrap}
+.salebar b{font-weight:600}
+.salebar .sb-go{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-weight:600}
+.salebar .sb-go u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.salebar .sb-go svg{width:15px;height:15px;flex:none}
+.salebar:hover .sb-go u{text-decoration-thickness:2px}
+.salebar:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+@media (max-width:760px){html[data-sale="on"] .salebar{padding:0 8px;font-size:clamp(12.5px,3.7vw,14px)}.salebar .sb-long,.salebar .sb-go u{display:none}.salebar .sb-go{margin-left:6px}}
+@media print{html[data-sale="on"] .salebar{display:none}}
+</style>
+</head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -939,6 +956,7 @@ html body .a-prose a{font-weight:400}
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/></symbol>
 </svg>
 
+<a class="salebar" href="hiring-event-pricing.html"><span><b>New Year’s sale:</b> Get up to 10 free hiring events<span class="sb-long"> when you buy 5 or more.</span></span><span class="sb-go"><u>See pricing</u><svg aria-hidden="true"><use href="#i-right"/></svg></span></a>
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="148" height="30"></a>
@@ -1237,7 +1255,7 @@ html body .a-prose a{font-weight:400}
   [].forEach.call(document.querySelectorAll('a[href^="help-"]'), function(a){ var h = a.getAttribute('href'); if (/^help-[a-z0-9-]+\.html(#.*)?$/.test(h) && h !== 'help-center.html' && h.indexOf('help-center.html#') !== 0) a.setAttribute('href', h.replace(/\.html/, '.html?event=' + id)); });
 })();
 </script>
-<script id="helpful-dec13">document.addEventListener("click",function(e){var b=e.target.closest(".hx-helpful-btns button");if(!b)return;var w=b.closest(".hx-helpful");w.querySelector(".hx-helpful-btns").hidden=true;w.querySelector(".hx-helpful-q").hidden=true;w.querySelector(".hx-helpful-thanks").hidden=false;});</script><script id="toc-here-js">/* 14 Dec 2026, version 256: marks the part being read in On this page (computers only). */(function(){var toc=document.querySelector(".a-toc");if(!toc)return;var parts=[];[].forEach.call(toc.querySelectorAll('a[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute("href").slice(1));if(el)parts.push([a,el]);});if(!parts.length)return;var wide=window.matchMedia("(min-width:1021px)"),cur=null,hold=0,tick=0;function set(a){if(a===cur)return;if(cur){cur.classList.remove("here");cur.removeAttribute("aria-current");}cur=a;if(a){a.classList.add("here");a.setAttribute("aria-current","location");}}function update(){tick=0;if(!wide.matches){set(null);return;}if(Date.now()<hold)return;var pick=parts[0][0];for(var i=0;i<parts.length;i++){if(parts[i][1].getBoundingClientRect().top<=130)pick=parts[i][0];}set(pick);}function later(){if(!tick)tick=window.requestAnimationFrame(update);}window.addEventListener("scroll",later,{passive:true});window.addEventListener("resize",later);window.addEventListener("scrollend",function(){hold=0;later();});toc.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||!wide.matches)return;for(var i=0;i<parts.length;i++){if(parts[i][0]===a){set(a);hold=Date.now()+1200;window.setTimeout(later,1250);}}});update();})();</script><style id="privacy-choices-css">
+<script id="helpful-dec13">document.addEventListener("click",function(e){var b=e.target.closest(".hx-helpful-btns button");if(!b)return;var w=b.closest(".hx-helpful");w.querySelector(".hx-helpful-btns").hidden=true;w.querySelector(".hx-helpful-q").hidden=true;w.querySelector(".hx-helpful-thanks").hidden=false;});</script><script id="toc-here-js">/* 14 Dec 2026, version 256: marks the part being read in On this page (computers only). */(function(){var toc=document.querySelector(".a-toc");if(!toc)return;var parts=[];[].forEach.call(toc.querySelectorAll('a[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute("href").slice(1));if(el)parts.push([a,el]);});if(!parts.length)return;var wide=window.matchMedia("(min-width:1021px)"),cur=null,hold=0,tick=0;function set(a){if(a===cur)return;if(cur){cur.classList.remove("here");cur.removeAttribute("aria-current");}cur=a;if(a){a.classList.add("here");a.setAttribute("aria-current","location");}}function update(){tick=0;if(!wide.matches){set(null);return;}if(Date.now()<hold)return;var pick=parts[0][0];for(var i=0;i<parts.length;i++){if(parts[i][1].getBoundingClientRect().top<=130+(document.querySelector('.salebar')||{offsetHeight:0}).offsetHeight)pick=parts[i][0];}set(pick);}function later(){if(!tick)tick=window.requestAnimationFrame(update);}window.addEventListener("scroll",later,{passive:true});window.addEventListener("resize",later);window.addEventListener("scrollend",function(){hold=0;later();});toc.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||!wide.matches)return;for(var i=0;i<parts.length;i++){if(parts[i][0]===a){set(a);hold=Date.now()+1200;window.setTimeout(later,1250);}}});update();})();</script><style id="privacy-choices-css">
 /* 17 Dec 2026, version 276, website audit (build/audit_fixes_dec17.py): Your Privacy Choices, the live site's pop-up in this design's style */
 html body .legal-links .pc-open{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:var(--ink-2);text-align:left;cursor:pointer}
 .legal-links .pc-open:hover{text-decoration:underline;text-underline-offset:3px}
