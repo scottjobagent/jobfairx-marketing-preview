@@ -1209,6 +1209,7 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
 /* phone and tablet (900 px and under): only the package chosen shows. The Popular band rule kept Growth on screen under Starter and Pro. */
 @media (max-width:900px){html body .packs .pack.pop:not(.on){display:none}}
 </style>
+<style id="same-height-dec30">/* 30 Dec 2026: the cards keep one height for every number of events (build/pricing_same_height_dec30.py). Where one number would need two lines, every number gets two. */body .psave.tip{background:none;padding-left:0;padding-right:0}@media (min-width:901px) and (max-width:1090px){body .packs .p-box .price{flex-wrap:wrap;row-gap:4px}body .packs .p-box .price span{flex:0 0 100%}body .packs .p-box .price s{line-height:1}}@media (min-width:901px) and (max-width:1060px){body .packs .fe{display:block}}@media (max-width:430px){html:not([data-sale="on"]) body .packs .pack .p-sum{flex-direction:column;align-items:flex-start;gap:6px}}@media (max-width:350px){body .packs .fe{display:block}}</style>
 </head>
 <body id="top">
 
@@ -1339,8 +1340,8 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
 function m0(n){return '$'+n.toLocaleString('en-US')}function m(n){return m0(n)+' USD'}
 function set(n){seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.n===n))});
 document.querySelectorAll('[data-pk]').forEach(function(c){var d=D[c.dataset.pk],r=d.rows[n],q=function(x){return c.querySelector('[data-k='+x+']')},b=q('btn');
-if(n<5){q('per').innerHTML=m0(d.one)+'<small class="usd">USD</small>';q('was').hidden=true;q('sum').hidden=n===1;q('total').textContent='Total '+m(d.one*n);q('save').textContent='';b.textContent='Buy now';b.setAttribute('href','hiring-event-order.html#'+c.dataset.pk+'-1')}
-else{var F=SALE?FREE[n]||0:0;q('per').innerHTML=m0(F?real(r.total,n+F):r.per)+'<small class="usd">USD</small>';q('was').hidden=false;q('sum').hidden=false;q('total').textContent='Total '+m(r.total)+(F?' for '+(n+F)+' events':'');q('save').textContent='You save '+m(F?(n+F)*d.one-r.total:r.save);
+if(n<5){q('per').innerHTML=m0(d.one)+'<small class="usd">USD</small>';q('was').hidden=true;q('sum').hidden=false;q('total').innerHTML='Total '+m(d.one*n)+(SALE?' <span class="fe">for '+(n===1?'1 event':n+' events')+'</span>':'');q('save').textContent=SALE?'Buy 5, get 1 free':'Buy 5 and save 5%';q('save').classList.add('tip');b.textContent='Buy now';b.setAttribute('href','hiring-event-order.html#'+c.dataset.pk+'-1')}
+else{var F=SALE?FREE[n]||0:0;q('per').innerHTML=m0(F?real(r.total,n+F):r.per)+'<small class="usd">USD</small>';q('was').hidden=false;q('sum').hidden=false;q('save').classList.remove('tip');q('total').innerHTML='Total '+m(r.total)+(F?' <span class="fe">for '+(n+F)+' events</span>':'');q('save').textContent='You save '+m(F?(n+F)*d.one-r.total:r.save);
 b.textContent='Buy now';b.setAttribute('href','hiring-event-order.html#'+c.dataset.pk+'-'+n)}})}
 seg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(+b.dataset.n)});
 seg.addEventListener('keydown',function(e){var bs=[].slice.call(seg.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
