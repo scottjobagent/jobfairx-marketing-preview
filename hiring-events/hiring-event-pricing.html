@@ -35,7 +35,7 @@ ul{padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 .wrap{max-width:calc(var(--col) + 48px);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
 .ico{width:20px;height:20px;flex:none}
-section[id]{scroll-margin-top:84px}
+section[id]{scroll-margin-top:calc(84px + var(--sb))}
 
 /* buttons and links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:999px;border:2px solid transparent;
@@ -60,7 +60,7 @@ section[id]{scroll-margin-top:84px}
 .sec-head .lead{margin-top:12px}
 
 /* top bar */
-.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.top{position:sticky;top:calc(env(safe-area-inset-top, 0px) + var(--sb));z-index:40;background:var(--bg);border-bottom:1px solid var(--line-soft)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:41;background:var(--bg)}
 .bar{display:flex;align-items:center;gap:28px;min-height:72px}
 .logo{display:flex;align-items:center;flex:none}
@@ -102,7 +102,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu-resources .m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 
 /* phone menu */
-.pmenu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) + 73px);bottom:0;z-index:39;background:var(--bg);overflow:auto;
+.pmenu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) + 73px + var(--sb));bottom:0;z-index:39;background:var(--bg);overflow:auto;
   padding:8px var(--gut-r) calc(32px + env(safe-area-inset-bottom, 0px)) var(--gut)}
 .pm-sec{border-bottom:1px solid var(--line-soft)}
 .pm-sec>button,.pm-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;border:0;background:none;padding:0;
@@ -565,7 +565,7 @@ nav.crumbs + *{margin-top:40px!important;padding-top:0!important}
   --cp-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06);
 }
 [hidden]{display:none!important}
-#contact-form{scroll-margin-top:88px}
+#contact-form{scroll-margin-top:calc(88px + var(--sb))}
 
 .cp{position:relative}
 .cp-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:46px;padding:8px 16px;
@@ -1133,7 +1133,7 @@ html body .pmenu .pm-list a.pm-all{color:var(--ink);font-weight:400}
 #contact-us .cp-opt[aria-selected="true"] .cp-check{visibility:visible}
 #contact-us .cp-empty{padding:10px 12px;font-size:14px;color:var(--cp-muted)}
 #contact-us .cp.is-error .cp3-row select:invalid,#contact-us .cp.is-error .cp3-row select.is-empty{border-color:var(--cp-red)}
-#contact-us .ct-card{padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--bg);box-shadow:0 34px 70px -48px rgba(0,36,91,.45);scroll-margin-top:96px}
+#contact-us .ct-card{padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--bg);box-shadow:0 34px 70px -48px rgba(0,36,91,.45);scroll-margin-top:calc(96px + var(--sb))}
 #contact-us .ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
 #contact-us .fld{display:flex;flex-direction:column;gap:7px;min-width:0}
 #contact-us .fld.full{grid-column:1 / -1}
@@ -1209,6 +1209,22 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
 @media (max-width:900px){html body .packs .pack.pop:not(.on){display:none}}
 </style>
 <style id="same-height-dec30">/* 30 Dec 2026: the cards keep one height for every number of events (build/pricing_same_height_dec30.py). Where one number would need two lines, every number gets two. */body .psave.tip{background:none;padding-left:0;padding-right:0}@media (min-width:901px) and (max-width:985px){body .packs .p-box .price{flex-wrap:wrap;row-gap:4px}body .packs .p-box .price span{flex:0 0 100%}body .packs .p-box .price s{line-height:1}}@media (min-width:901px) and (max-width:945px){body .packs .fe{display:block}}@media (max-width:350px){html:not([data-sale="on"]) body .packs .pack .p-sum{flex-direction:column;align-items:flex-start;gap:6px}}</style>
+<style id="sale-bar-dec30">
+/* New Year's sale: one thin bar at the very top, always in view. --sb is its height, and 0 when the sale is off. */
+:root{--sb:0px}
+html[data-sale="on"]{--sb:44px}
+@media (max-width:760px){html[data-sale="on"]{--sb:40px}}
+.salebar{display:none}
+html[data-sale="on"] .salebar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:45;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:var(--sb);padding:0 24px;background:#00245B;color:#fff;font-size:15px;line-height:1.3;text-align:center;text-decoration:none;white-space:nowrap}
+.salebar b{font-weight:600}
+.salebar .sb-go{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-weight:600}
+.salebar .sb-go u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.salebar .sb-go svg{width:15px;height:15px;flex:none}
+.salebar:hover .sb-go u{text-decoration-thickness:2px}
+.salebar:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+@media (max-width:760px){html[data-sale="on"] .salebar{padding:0 8px;font-size:clamp(12.5px,3.7vw,14px)}.salebar .sb-long,.salebar .sb-go u{display:none}.salebar .sb-go{margin-left:6px}}
+@media print{html[data-sale="on"] .salebar{display:none}}
+</style>
 </head>
 <body id="top">
 
@@ -1225,6 +1241,7 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/></symbol>
 </svg>
 
+<div class="salebar"><span><b>New Year’s sale:</b> Get up to 10 free hiring events<span class="sb-long"> when you buy 5 or more.</span></span></div>
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="home.html" aria-label="JobFairX home"><img src="img/jobfairx-logo.png" alt="JobFairX" width="148" height="30"></a>
@@ -1269,7 +1286,7 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
       </div>
       <div>
         <p class="r-h m-head"><span class="m-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></svg></span>Support</p><div class="m-body">
-        <a class="m-item m-ico" href="help.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-5.5A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Help Center</b><span>Help for employers and job seekers</span></a>
+        <a class="m-item m-ico" href="help-center.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-5.5A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Help Center</b><span>Help for employers</span></a>
         <a class="m-item m-ico" href="hiring-event-faq.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4.3a8 8 0 1 1 15.1-4.2z"/><path d="M10 9.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2"/><path d="M12.2 16.3h.01"/></svg><b>Hiring event FAQs</b><span>Answers to the questions employers ask first</span></a>
         <a class="m-item m-ico" href="contact.html"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><b>Contact us</b><span>We reply within one business day</span></a></div>
       </div>
@@ -1297,7 +1314,7 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
       <a href="help-hiring-event-best-practices.html">Hiring event best practices</a>
       <a href="help-running-your-event-day.html">Running your event day</a>
       <h6 class="pm-band pm-c2"><span class="pm-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></svg></span><span class="pm-bt"><span class="pm-tt">Support</span></span></h6>
-      <a href="help.html">Help Center</a>
+      <a href="help-center.html">Help Center</a>
       <a href="hiring-event-faq.html">Hiring event FAQs</a>
       <a href="contact.html">Contact us</a>
     </div>
@@ -1318,7 +1335,7 @@ html[data-sale="on"] body .p-sum .psave{display:inline-block;margin-top:8px}
   
   <div class="pp-pick" role="radiogroup" aria-label="Package"><button type="button" role="radio" aria-checked="false" data-p="starter"><i aria-hidden="true"></i><span class="pp-n"><b>Starter</b><small>For small teams</small></span><span class="pp-p"><span><s hidden></s><b></b></span><small>per event</small></span></button><button type="button" role="radio" aria-checked="false" data-p="growth"><i aria-hidden="true"></i><span class="pp-n"><b>Growth</b><em>Popular</em><small>For growing teams</small></span><span class="pp-p"><span><s hidden></s><b></b></span><small>per event</small></span></button><button type="button" role="radio" aria-checked="false" data-p="pro"><i aria-hidden="true"></i><span class="pp-n"><b>Pro</b><small>For large teams</small></span><span class="pp-p"><span><s hidden></s><b></b></span><small>per event</small></span></button></div>
   <div class="cards packs"><article class="card pack" data-pk="starter"><div class="card-body"><h3>Starter</h3><p class="pk-for">For small teams</p><div class="p-box"><p class="price"><b data-k="per">$495</b><span>per event</span><s data-k="was" hidden>$495</s></p><p class="p-sum" data-k="sum" hidden><span data-k="total"></span><span class="psave" data-k="save"></span></p></div><ul class="checks"><li><svg class="ico"><use href="#i-check"/></svg>Promote 1 job</li><li><svg class="ico"><use href="#i-check"/></svg>20+ qualified candidates</li><li><svg class="ico"><use href="#i-check"/></svg>Choose between video, in-person, and phone interviews</li><li><svg class="ico"><use href="#i-check"/></svg>2 interviewers</li></ul><a class="btn btn-line" href="hiring-event-order.html#starter-1" data-k="btn">Buy now</a></div></article><article class="card pack pop" data-pk="growth"><p class="tag">Popular</p><div class="card-body"><h3>Growth</h3><p class="pk-for">For growing teams</p><div class="p-box"><p class="price"><b data-k="per">$895</b><span>per event</span><s data-k="was" hidden>$895</s></p><p class="p-sum" data-k="sum" hidden><span data-k="total"></span><span class="psave" data-k="save"></span></p></div><ul class="checks"><li><svg class="ico"><use href="#i-check"/></svg>Promote up to 3 jobs</li><li><svg class="ico"><use href="#i-check"/></svg>60+ qualified candidates</li><li><svg class="ico"><use href="#i-check"/></svg>Choose between video, in-person, and phone interviews</li><li><svg class="ico"><use href="#i-check"/></svg>Up to 5 interviewers</li></ul><a class="btn" href="hiring-event-order.html#growth-1" data-k="btn">Buy now</a></div></article><article class="card pack" data-pk="pro"><div class="card-body"><h3>Pro</h3><p class="pk-for">For large teams</p><div class="p-box"><p class="price"><b data-k="per">$1,495</b><span>per event</span><s data-k="was" hidden>$1,495</s></p><p class="p-sum" data-k="sum" hidden><span data-k="total"></span><span class="psave" data-k="save"></span></p></div><ul class="checks"><li><svg class="ico"><use href="#i-check"/></svg>Promote up to 6 jobs</li><li><svg class="ico"><use href="#i-check"/></svg>100+ qualified candidates</li><li><svg class="ico"><use href="#i-check"/></svg>Choose between video, in-person, and phone interviews</li><li><svg class="ico"><use href="#i-check"/></svg>Unlimited interviewers</li></ul><a class="btn btn-line" href="hiring-event-order.html#pro-1" data-k="btn">Buy now</a></div></article></div>
-  <div class="promo-proof" data-sale-only><div class="pp-nums"><h2>Trusted by <span class="grad">top employers</span></h2><dl class="stats"><div><dt>4,500+</dt><dd>Employers</dd></div><div><dt>500,000+</dt><dd>Interviews conducted</dd></div><div><dt>349</dt><dd>Cities nationwide</dd></div><div><dt>3M+</dt><dd>Registered candidates</dd></div></dl></div><article class="card res pp-res"><div class="card-body"><p class="res-type">Veteran hiring event</p><div class="res-nums"><div><b>51</b><span>Interviews conducted</span></div><div><b>14</b><span>Candidates marked yes</span></div></div><blockquote>"We've used JobFairX for three veterans events now. The candidates came prepared and were all qualified for the roles we were hiring for. We hired 14 engineers across those three events."</blockquote><p class="res-who"><b>Recruiter</b><span>Tesla</span></p></div></article></div>
+  <div class="promo-proof" data-sale-only><div class="pp-nums"><h2>Trusted by <span class="grad">top employers</span></h2><dl class="stats"><div><dt>4,500+</dt><dd>Employers</dd></div><div><dt>500,000+</dt><dd>Interviews conducted</dd></div><div><dt>349</dt><dd>Cities nationwide</dd></div><div><dt>3M+</dt><dd>Registered candidates</dd></div></dl></div><article class="card res pp-res"><div class="card-body"><p class="res-type">Veteran hiring event</p><div class="res-nums"><div><b>51</b><span>Interviews conducted</span></div><div><b>14</b><span>Candidates marked yes</span></div></div><blockquote>"We've used JobFairX for three veteran events now. The candidates came prepared and were all qualified for the roles we were hiring for. We hired 14 engineers across those three events."</blockquote><p class="res-who"><b>Recruiter</b><span>Tesla</span></p></div></article></div>
   <div class="incl">
         <h3>All packages include</h3>
         <div class="incl-groups"><div class="incl-g"><p class="incl-h">Fill your interview schedule</p><ul class="checks"><li><svg class="ico"><use href="#i-check"/></svg>AI matching that puts your open roles in front of qualified candidates</li><li><svg class="ico"><use href="#i-check"/></svg>Access to resumes and contact info for every matched candidate</li><li><svg class="ico"><use href="#i-check"/></svg>Your jobs shared on 100+ job boards, so more candidates request interviews</li><li><svg class="ico"><use href="#i-check"/></svg>Screening questions and a required resume, so only qualified candidates reach you</li><li><svg class="ico"><use href="#i-check"/></svg>Auto-accept interview requests or review each one individually</li></ul></div><div class="incl-g"><p class="incl-h">Run your event day</p><ul class="checks"><li><svg class="ico"><use href="#i-check"/></svg>In-person, video, or phone interviews, 15 or 30 minutes each</li><li><svg class="ico"><use href="#i-check"/></svg>Unlimited interviews with each candidate before, during, and after the event</li><li><svg class="ico"><use href="#i-check"/></svg>Panel interviews, with more than one interviewer in the same interview</li><li><svg class="ico"><use href="#i-check"/></svg>Check-in tools that show who has arrived and how long each candidate has waited</li><li><svg class="ico"><use href="#i-check"/></svg>AI note taker for JobFairX video interviews</li></ul></div><div class="incl-g"><p class="incl-h">Follow up and measure</p><ul class="checks"><li><svg class="ico"><use href="#i-check"/></svg>Event performance summary with interview stats, yes, maybe, and no results, and downloadable data</li><li><svg class="ico"><use href="#i-check"/></svg>Analytics across all your events: interviews, attendance and candidates marked yes</li><li><svg class="ico"><use href="#i-check"/></svg>Schedule follow-up interviews and message candidates after the event</li><li><svg class="ico"><use href="#i-check"/></svg>Automated messages that follow up with candidates at every step</li><li><svg class="ico"><use href="#i-check"/></svg>Dedicated support from a real person before, during, and after your event</li></ul></div></div>
@@ -1468,7 +1485,7 @@ pack(h?h[1]:'growth');set(h&&(h[2]==='1'||D.pro.rows[h[2]])?+h[2]:SALE?5:1)})();
     }
     input.addEventListener('focus', function () {
       touched = true;
-      if (phone()) { var y = root.getBoundingClientRect().top + window.pageYOffset - 120; window.scrollTo({top: y, behavior: 'smooth'}); }
+      if (phone()) { var y = root.getBoundingClientRect().top + window.pageYOffset - 120 - (document.querySelector('.salebar')||{offsetHeight:0}).offsetHeight; window.scrollTo({top: y, behavior: 'smooth'}); }
     });
     input.addEventListener('input', list);
     input.addEventListener('keydown', function (e) {
@@ -1742,7 +1759,7 @@ window.openContactSales=open})();</script>
 <footer class="jfx-foot">
   <div class="wrap jf-frame jf-map jf-groups jf-cols5">
     <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-product">Product<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-product"><li><a href="home.html">Hiring event platform</a></li><li><a href="hiring-event-calendar.html">Hiring event calendar</a></li><li><a href="hiring-event-pricing.html">Hiring event pricing</a></li></ul></div></div>
-    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-features">How it works<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-features"><li><a href="how-it-works.html#match-candidates">AI candidate matching</a></li><li><a href="how-it-works.html#schedule-interviews">Interview scheduling</a></li><li><a href="how-it-works.html#lobby">Interview lobby</a></li><li><a href="how-it-works.html#ai-notes">AI note taker</a></li><li><a href="how-it-works.html#track-results">Analytics</a></li></ul></div></div>
+    <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-features">How it works<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-features"><li><a href="how-it-works.html#match-candidates">AI candidate matching</a></li><li><a href="how-it-works.html#share-jobs">Job distribution</a></li><li><a href="how-it-works.html#schedule-interviews">Interview scheduling</a></li><li><a href="how-it-works.html#interview-location">Interview location</a></li><li><a href="how-it-works.html#ai-notes">AI note taker</a></li></ul></div></div>
     <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-events">Hiring events<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-events"><li><a href="healthcare-hiring.html">Healthcare</a></li><li><a href="entry-level-hiring.html">Entry-Level</a></li><li><a href="veteran-hiring.html">Veteran</a></li><li><a href="technology-hiring.html">Technology</a></li><li><a href="diversity-hiring.html">Diversity</a></li></ul></div></div>
     <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-resources">Resources<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-resources"><li><a href="help-center.html">Help Center</a></li><li><a href="hiring-event-faq.html">Hiring event FAQs</a></li></ul></div><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-company">Company<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-company"><li><a href="about-us.html">About us</a></li><li><a href="contact.html">Contact us</a></li></ul></div></div>
     <div class="jf-stack"><div class="jf-col"><h3><button type="button" class="jf-acc" aria-controls="jf-g-seekers">Job seekers<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><ul id="jf-g-seekers"><li><a href="https://jobfairx.com/job-fairs-near-me" target="_blank" rel="noopener">Job fairs near me</a></li><li><a href="https://jobfairx.com/job-fair-calendar" target="_blank" rel="noopener">Job fair calendar</a></li><li><a href="https://jobfairx.com/jobs" target="_blank" rel="noopener">Search jobs</a></li><li><a href="https://jobfairx.com/job-seeker-faqs" target="_blank" rel="noopener">FAQs</a></li><li><a href="help.html">Help Center</a></li></ul></div><div class="jf-where"><div class="jf-country" role="group" aria-label="Country"><a class="on" href="home.html" aria-current="true" data-country="us"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#B22234"/><path d="M0,0h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.46h60v3.23H0zm0,6.47h60V42H0z" fill="#fff"/><rect width="24" height="22.62" fill="#3C3B6E"/><g fill="#fff"><circle cx="4" cy="3.77" r="1.2"/><circle cx="8" cy="3.77" r="1.2"/><circle cx="12" cy="3.77" r="1.2"/><circle cx="16" cy="3.77" r="1.2"/><circle cx="20" cy="3.77" r="1.2"/><circle cx="6" cy="7.08" r="1.2"/><circle cx="10" cy="7.08" r="1.2"/><circle cx="14" cy="7.08" r="1.2"/><circle cx="18" cy="7.08" r="1.2"/><circle cx="4" cy="10.39" r="1.2"/><circle cx="8" cy="10.39" r="1.2"/><circle cx="12" cy="10.39" r="1.2"/><circle cx="16" cy="10.39" r="1.2"/><circle cx="20" cy="10.39" r="1.2"/><circle cx="6" cy="13.7" r="1.2"/><circle cx="10" cy="13.7" r="1.2"/><circle cx="14" cy="13.7" r="1.2"/><circle cx="18" cy="13.7" r="1.2"/><circle cx="4" cy="17.01" r="1.2"/><circle cx="8" cy="17.01" r="1.2"/><circle cx="12" cy="17.01" r="1.2"/><circle cx="16" cy="17.01" r="1.2"/><circle cx="20" cy="17.01" r="1.2"/></g></svg>US</a><a href="ca/home.html" data-country="ca"><svg class="flag" xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><rect width="60" height="42" fill="#fff"/><rect width="15" height="42" fill="#FF0000"/><rect x="45" width="15" height="42" fill="#FF0000"/><path d="M30 8l-2 4-4.5-.5 3 3.5-1 4.5L30 17l4.5 2.5-1-4.5 3-3.5-4.5.5z" fill="#FF0000"/><path d="M30 8l1.5 3h-3z" fill="#FF0000"/></svg>Canada</a></div><script>/* 2 Dec 2026: Canada opens this page on the Canada site; an event page opens the Canada calendar (build/country_switch.py) */(function(){var c=document.querySelector('.jf-country a[data-country="ca"]'),u=document.querySelector('.jf-country a[data-country="us"]');if(!c||!u)return;var f=location.pathname.split('/').pop();if(!/\.html$/.test(f)||f==='index.html')f='home.html';u.href=f;c.href='ca/'+(/^event-(technology|healthcare|entry-level|diversity|veteran)-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.html$/.test(f)?'hiring-event-calendar.html':f);})();</script></div></div>
@@ -1876,7 +1893,7 @@ html body header.top .bar-right .btn-reg{gap:0}
 .pmenu .pm-cta .pm-signin{display:none}
 @media (max-width:760px){.pmenu .pm-cta .pm-signin{display:inline-flex}}
 </style>
-<style>details[id^="q-"]{scroll-margin-top:110px}</style>
+<style>details[id^="q-"]{scroll-margin-top:calc(110px + var(--sb))}</style>
 <script id="faq-open-dec17">(function(){function go(){var d=location.hash.indexOf('#q-')===0&&document.getElementById(location.hash.slice(1));if(d){document.querySelectorAll('details[open][id^="q-"]').forEach(function(x){if(x!==d)x.open=false});d.open=true;d.scrollIntoView({block:'start',behavior:'instant'})}}go();addEventListener('hashchange',go)})();</script>
 <style id="audit-band-dec17">@media (max-width:760px){.closing .btn{padding-inline:16px!important;white-space:nowrap;gap:8px}}</style>
 <style id="audit-corners-dec17">@media (max-width:760px){

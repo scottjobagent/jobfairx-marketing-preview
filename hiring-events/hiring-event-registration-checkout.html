@@ -258,4 +258,10 @@ addEventListener('scroll', see, {passive: true}); addEventListener('resize', fit
 if (window.ResizeObserver) new ResizeObserver(fit).observe(side);
 fit();
 })();</script>
+<script id="country-dec31">/* Country decides the next two boxes: State and ZIP code, or Province and Postal code. */(function(){
+var s = document.querySelector('.pay .sel select'); if (!s) return;
+var f = s.closest('.fields').querySelectorAll('label.f.t'), zip = f[2].querySelector('input');
+function set(){ var ca = s.value === 'Canada'; f[1].firstChild.nodeValue = ca ? 'Province' : 'State'; f[2].firstChild.nodeValue = ca ? 'Postal code' : 'ZIP code'; zip.inputMode = ca ? 'text' : 'numeric'; }
+s.addEventListener('change', set); window.addEventListener('pageshow', set); set();
+})();</script>
 </body></html>
