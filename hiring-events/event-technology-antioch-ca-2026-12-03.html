@@ -1690,141 +1690,6 @@ input.cp-input::placeholder{color:var(--cp-faint);opacity:1}
 .e-card .e-demo:hover{text-decoration:underline;text-underline-offset:4px}
 .e-card .e-demo .ico{width:18px;height:18px}
 </style>
-<style id="stack-cards-dec23">
-/* 23 Dec 2026, version 295: the four steps as stacking cards (build/stack_cards_dec23.py) */
-.sk{list-style:none;margin:8px 0 0;padding:0 0 24px;display:grid;gap:32px}
-.sk-card{position:sticky;top:calc(104px + var(--i)*14px + var(--sb));display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;padding:24px 56px 24px 24px;background:#fff;border:1px solid var(--line-soft);border-radius:28px;box-shadow:0 30px 60px -40px rgba(0,36,91,.45)}
-.sk-pic.shot{height:400px;border-radius:20px}
-.sk-pic.shot img{left:36px;right:36px;top:36px;width:calc(100% - 72px)}
-.sk-card:nth-child(2) .sk-pic.shot{background-color:#0E7490}.sk-card:nth-child(3) .sk-pic.shot{background-color:#15803D}.sk-card:nth-child(4) .sk-pic.shot{background-color:#00245B}
-.sk-pic.shot img[src$="how-format.png"]{aspect-ratio:1400/714;object-fit:cover;object-position:top}
-.sk-tx{display:grid;justify-items:start;gap:10px}
-.sk-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;font-weight:700;margin-bottom:6px}
-.sk-t{margin:0;font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-.sk-tx p{margin:0;font-size:17px;line-height:1.6;color:var(--ink-2)}
-.sk-sec .t-reg{margin-top:40px}
-@media (max-width:1100px){.sk-card{grid-template-columns:1fr 1fr;gap:32px;padding:20px 32px 20px 20px}.sk-pic.shot{height:300px}.sk-pic.shot img{left:24px;right:24px;top:24px;width:calc(100% - 48px)}.sk-t{font-size:24px}}
-@media (max-width:760px){.sk{gap:20px;padding:0}.sk-card{position:static;grid-template-columns:1fr;gap:20px;padding:16px 16px 24px;border-radius:24px}.sk-pic.shot{height:220px;border-radius:16px}.sk-pic.shot img{left:20px;right:20px;top:20px;width:calc(100% - 40px)}.sk-tx{padding:0 8px}.sk-t{font-size:22px}.sk-tx p{font-size:16px}.sk-sec .t-reg{margin-top:28px}}
-@media (prefers-reduced-motion:reduce){.sk-card{position:static}}
-</style>
-<style id="stack-cards-dec27">
-/* 27 Dec 2026: taller stacking cards, a name strip on each covered card, a slight shrink (build/stack_cards_dec27.py). Computers and tablets; phones keep the plain list. */
-@media (min-width:761px){
-.sk-sec .sk{gap:48px;--sk-step:44px}
-.sk-sec .sk-card{top:calc(104px + var(--i)*var(--sk-step) + var(--sb));overflow:hidden;transform-origin:50% 0;will-change:transform;
-  box-shadow:0 30px 60px -40px rgba(0,36,91,.45),0 -14px 34px -22px rgba(0,36,91,.38)}
-.sk-sec .sk-pic.shot{display:flex;align-items:center;justify-content:center}
-html body .sk-pic.shot img{position:static;flex:none;width:calc(100% - 48px);height:auto;max-height:calc(100% - 48px);object-fit:cover;object-position:top;border-radius:12px}
-html body .sk-pic.shot img[src*="-lobby"],html body .sk-pic.shot img[src*="-results"]{aspect-ratio:1400/924}
-.sk-card{--sk-c:#0044B3}.sk-card:nth-child(2){--sk-c:#0E7490}.sk-card:nth-child(3){--sk-c:#15803D}.sk-card:nth-child(4){--sk-c:#00245B}
-.sk-bar{position:absolute;left:0;right:0;top:0;height:calc(var(--sk-step) + 36px);padding:0 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
-  background:var(--sk-c);color:#fff;opacity:0;pointer-events:none;z-index:2}
-.sk-bar>span{display:flex;align-items:center;height:var(--sk-step);min-width:0;white-space:nowrap}
-.sk-bt{font-size:16px;line-height:1.2;font-weight:600;letter-spacing:-.005em}
-.sk-bl{font-size:14px;font-weight:500;opacity:.92}
-}
-@media (min-width:1101px){
-.sk-sec .sk{gap:64px;--sk-h:clamp(460px,calc(100vh - 240px - var(--sb)),560px);--sk-step:48px}
-.sk-sec .sk-card{height:var(--sk-h)}
-.sk-sec .sk-pic.shot{height:calc(var(--sk-h) - 48px)}
-html body .sk-pic.shot img{width:calc(100% - 72px);max-height:calc(100% - 72px)}
-.sk-bar{padding:0 28px}
-.sk-bt{font-size:17px}
-.sk-bl{font-size:15px}
-}
-@media (max-width:760px){.sk-bar{display:none}}
-@media (prefers-reduced-motion:reduce){.sk-bar{display:none}.sk-sec .sk-card{transform:none!important}}
-</style>
-<style id="type-cards-dec28">
-/* 28 Dec 2026: five cards in How it works' order, words at the top left, no numbers (build/type_cards_dec28.py) */
-.sk-card.sk-w{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:28px 32px 26px}
-.sk-wh{display:flex;align-items:center;gap:16px;flex:none}
-.sk-wh .step-label{display:block;margin-bottom:2px}
-.sk-w3{flex:1;min-height:0;container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;align-content:center;column-gap:24px;row-gap:14px}
-.sk-wt{position:relative;height:200px;border-radius:18px;overflow:hidden;background:var(--navy)}
-.sk-wt>img.sk-ph{display:block;width:100%;height:100%;object-fit:cover}
-.sk-wv>img.sk-ph{object-position:50% 20%}
-.sk-wp>img.sk-ph{object-position:40% 40%}
-.sk-wt .sk-me{position:absolute;right:14px;bottom:14px;width:76px;height:76px;border-radius:14px;object-fit:cover;border:3px solid #fff}
-.sk-call{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,calc(100% - 40px));background:#fff;border-radius:16px;padding:14px 16px;color:var(--ink)}
-.sk-call-r{display:flex;align-items:center;gap:12px}
-.sk-call-r img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
-.sk-call-r b{display:block;font-size:16px;line-height:1.25;font-weight:600}
-.sk-call-r span{display:block;font-size:14.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap}
-.sk-call-g{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:999px;background:#1B7F4F;color:#fff;font-size:15px;font-weight:600}
-.sk-call-g svg{width:17px;height:17px}
-.sk-wc b{display:block;font-size:19px;line-height:1.3;font-weight:600;color:var(--ink)}
-.sk-wc span{display:block;margin-top:2px;font-size:16px;line-height:1.5;color:var(--ink-2)}
-@media (min-width:1101px){.sk-wt{height:min(calc(var(--sk-h) - 226px),calc((100cqw - 48px) / 3.36))}}
-@media (max-width:760px){.sk-card.sk-w{padding:16px 16px 22px;gap:16px}.sk-w3{column-gap:10px;row-gap:8px}.sk-wt{height:120px;border-radius:12px}.sk-wt .sk-me,.sk-call-g,.sk-call-r div{display:none}.sk-call{width:auto;padding:8px;border-radius:50%}.sk-wc b{font-size:15px}.sk-wc span{font-size:13px;line-height:1.4}}
-.sk-card:nth-child(5) .sk-pic.shot{background-color:#2563EB}
-.sk-card:nth-child(5){--sk-c:#2563EB}
-@media (min-width:1101px){.sk-sec .sk{--sk-step:40px}}
-/* the two How it works pictures are always shown whole, never trimmed */
-@media (min-width:761px){html body .sk-pic.shot.sk-pw img{width:auto;max-width:calc(100% - 48px);object-fit:contain;aspect-ratio:auto}}
-@media (min-width:1101px){html body .sk-pic.shot.sk-pw img{max-width:calc(100% - 72px)}}
-@media (min-width:1101px){
-  .sk-sec .sk{--sk-h:clamp(480px,calc(100vh - 200px - var(--sb)),600px)}
-  .sk-sec .sk-card:not(.sk-w){grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:24px 24px 24px 32px}
-  .sk-sec .sk-card:not(.sk-w) .sk-tx{order:1;align-self:start;padding-top:4px}
-  .sk-sec .sk-card:not(.sk-w) .sk-pic{order:2}
-  .sk-sec .sk-tx .step-label{margin-bottom:-8px}
-}
-.sk-sec .sk-card:not(.sk-w) .sk-tx{order:1}
-.sk-sec .sk-card:not(.sk-w) .sk-pic{order:2}
-@media (min-width:761px) and (max-width:1100px){
-  /* tablet: every card the same height, so a card always covers the one under it */
-  .sk-sec .sk{--sk-h:460px}
-  .sk-sec .sk-card{height:var(--sk-h)}
-  .sk-sec .sk-card:not(.sk-w){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:20px 20px 20px 28px}
-  .sk-sec .sk-card:not(.sk-w) .sk-tx{align-self:start;padding-top:6px}
-  .sk-sec .sk-tx .step-label{margin-bottom:-8px}
-  .sk-sec .sk-pic.shot{height:calc(var(--sk-h) - 40px)}
-  .sk-card.sk-w{padding:26px 28px 22px;gap:18px}
-  .sk-w3{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;column-gap:16px;row-gap:12px}
-  .sk-wt{height:auto;min-height:0}
-  .sk-wp>img.sk-ph{object-position:31% 40%}
-  .sk-call{width:calc(100% - 24px);padding:12px 10px;text-align:center}
-  .sk-call-r{flex-direction:column;gap:6px}
-  .sk-call-r img{width:44px;height:44px}
-  .sk-call-r b{font-size:15px}.sk-call-r span{font-size:14px}
-  .sk-call-g{margin-top:10px;padding:8px 6px;font-size:14px;gap:6px}
-  .sk-wc b{font-size:17px}.sk-wc span{font-size:15px;line-height:1.45}
-}
-@media (max-width:760px){
-  /* phone: card 1 becomes three rows, a small picture with its words beside it */
-  .sk-card.sk-w{padding:20px 16px 22px;gap:16px}
-  .sk-wh{padding:0 8px}
-  .sk-w3{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto;column-gap:14px;row-gap:14px;align-items:center;padding:0 8px}
-  .sk-w3>.sk-wt:nth-child(1){grid-area:1/1}.sk-w3>.sk-wt:nth-child(2){grid-area:2/1}.sk-w3>.sk-wt:nth-child(3){grid-area:3/1}
-  .sk-w3>.sk-wc:nth-child(4){grid-area:1/2}.sk-w3>.sk-wc:nth-child(5){grid-area:2/2}.sk-w3>.sk-wc:nth-child(6){grid-area:3/2}
-  .sk-wt{height:88px;border-radius:12px}
-  .sk-wt .sk-me{display:block;width:30px;height:30px;right:6px;bottom:6px;border-width:2px;border-radius:8px}
-  .sk-call{display:flex;align-items:center;gap:8px;width:auto;padding:6px;border-radius:999px}
-  .sk-call-r img{width:34px;height:34px}
-  .sk-call-r div{display:none}
-  .sk-call-g{display:flex;margin:0;padding:0;width:34px;height:34px;font-size:0;gap:0}
-  .sk-wc b{font-size:17px}.sk-wc span{font-size:15px;line-height:1.45}
-  .sk-sec .sk-tx .step-label{margin-bottom:-6px}
-  .sk-card.sk-w{padding-top:16px}
-  .sk-wh .step-label{margin-bottom:4px}
-  /* phone: every picture is shown whole inside its colored block */
-  .sk-sec .sk-pic.shot{height:auto;padding:20px}
-  html body .sk-sec .sk-pic.shot img{position:static;display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:10px}
-  html body .sk-sec .sk-pic.shot img[src*="-lobby"],html body .sk-sec .sk-pic.shot img[src*="-results"]{aspect-ratio:1400/924;object-fit:cover;object-position:top}
-}
-</style>
-<style id="event-cards-dec28">
-/* 28 Dec 2026 (build/event_cards_dec28.py): the type pages' five cards on an event page */
-.ev-sk .sk{padding-bottom:0}
-.ev-sk .t-reg{display:none}
-@media (min-width:761px) and (max-width:900px){
-  /* no pinned bar at this width: the cards pin near the top of the screen, and the button shows under them */
-  .ev-sk .sk{padding-bottom:24px}
-  .ev-sk .t-reg{display:block;text-align:center}
-  .sk-sec.ev-sk .sk-card{top:calc(24px + var(--i)*var(--sk-step) + var(--sb))}
-}
-</style>
 <style id="flow-fill-dec28">
 /* 28 Dec 2026 drawing: one 5 s round; at 3.0 s the button turns to "Interview scheduled" and all four faces land 0.1 s apart; held to 4.94 s */
 @media (prefers-reduced-motion:no-preference){
@@ -1893,6 +1758,105 @@ html[data-sale="on"] .salebar{position:sticky;top:env(safe-area-inset-top, 0px);
 .salebar:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 @media (max-width:760px){html[data-sale="on"] .salebar{padding:0 8px;font-size:clamp(12.5px,3.7vw,14px)}.salebar .sb-long,.salebar .sb-go u{display:none}.salebar .sb-go{margin-left:6px}}
 @media print{html[data-sale="on"] .salebar{display:none}}
+</style>
+<style id="full-page-steps-jan1">
+/* 1 Jan 2027 (build/full_page_steps_jan1.py): five full-width steps. On computers and tablets a step locks under the menu and the next one slides over it, when a whole step fits the window. Phones and very short windows just scroll. */
+.sk-sec{container-type:inline-size;--st-top:calc(73px + var(--sb));--st-h:calc(100lvh - var(--st-top));--st-see:calc(100svh - var(--st-top));--st-pic:480px}
+.sk-sec .sk{list-style:none;margin:40px calc(50% - 50cqw) 0;padding:0}
+.sk-sec .sk-card{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,clamp(310px,33cqw,440px)) minmax(0,1fr);gap:clamp(36px,4.8cqw,72px);align-content:center;align-items:start;padding:64px max(24px,calc(50cqw - var(--col)/2)) 68px;overflow:hidden;background:var(--st-c);color:#fff}
+.sk-sec .sk-card+.sk-card{margin-top:-1px}
+.sk-sec .sk-card:nth-child(1){--st-c:#2563EB}.sk-sec .sk-card:nth-child(2){--st-c:#1354CF}.sk-sec .sk-card:nth-child(3){--st-c:#0044B3}.sk-sec .sk-card:nth-child(4){--st-c:#003487}.sk-sec .sk-card:nth-child(5){--st-c:#00245B}
+.sk-sec .sk-card .step-label{display:block;margin:0;font-size:17px;color:#E8F0FE}
+.sk-sec .sk-card .sk-t{margin:10px 0 0;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.sk-sec .sk-card .sk-tx p{margin:20px 0 0;font-size:20px;line-height:1.55;color:#E8F0FE}
+.sk-sec .sk-nb{white-space:nowrap}
+.sk-sec .sk-pic{display:flex;align-items:flex-start;justify-content:flex-end;min-width:0}
+.sk-sec .sk-pic picture{display:contents}
+.sk-sec .sk-pic img{display:block;width:auto;height:auto;max-width:100%;max-height:var(--st-pic);border-radius:18px;box-shadow:0 36px 70px -34px rgba(0,12,40,.75)}
+.sk-sec .sk-card:nth-child(4) .sk-pic img{max-width:min(100%,700px)}
+/* the first step: three pictures, with their words under each */
+.sk-sec .sk-card.sk-w{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:32px}
+.sk-sec .sk-w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:28px;row-gap:16px}
+.sk-sec .sk-wt{position:relative;height:min(calc(var(--st-pic) - 176px),370px);border-radius:18px;overflow:hidden;background:#00245B}
+.sk-sec .sk-ph{display:block;width:100%;height:100%;object-fit:cover}
+.sk-sec .sk-wv .sk-ph{object-position:50% 20%}
+.sk-sec .sk-wp .sk-ph{object-position:40% 40%}
+.sk-sec .sk-me{position:absolute;right:14px;bottom:14px;width:76px;height:76px;border-radius:14px;object-fit:cover;border:3px solid #fff}
+.sk-sec .sk-call{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(300px,calc(100% - 40px));padding:14px 16px;border-radius:16px;background:#fff;color:var(--ink)}
+.sk-sec .sk-call-r{display:flex;align-items:center;gap:12px}
+.sk-sec .sk-call-r img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover}
+.sk-sec .sk-call-r b{display:block;font-size:16px;line-height:1.25;font-weight:600}
+.sk-sec .sk-call-r span{display:block;font-size:14.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap}
+.sk-sec .sk-call-g{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:999px;background:#1B7F4F;color:#fff;font-size:15px;font-weight:600}
+.sk-sec .sk-call-g svg{width:17px;height:17px}
+.sk-sec .sk-wc b{display:block;font-size:20px;line-height:1.3;font-weight:600;color:#fff}
+.sk-sec .sk-wc span{display:block;margin-top:2px;font-size:17px;line-height:1.5;color:#E8F0FE;text-wrap:balance}
+.sk-sec .t-reg{margin-top:56px}
+/* tablets */
+@media (min-width:761px) and (max-width:1100px){
+.sk-sec .sk-card .sk-t{font-size:34px}
+.sk-sec .sk-card .sk-tx p{margin-top:16px;font-size:18px}
+.sk-sec .sk-w3{column-gap:20px}
+.sk-sec .sk-wc span{font-size:16px}
+.sk-sec .sk-call{width:calc(100% - 24px);padding:12px 10px}
+.sk-sec .sk-call-r{flex-direction:column;gap:6px;text-align:center}
+.sk-sec .sk-call-r img{width:44px;height:44px}
+}
+/* locking: computers, and tablets on their side */
+@media (min-width:1101px) and (min-height:580px),(min-width:761px) and (max-width:1100px) and (min-height:600px){
+.sk-sec{--st-pic:min(calc(var(--st-see) - 108px),600px)}
+.sk-sec .sk-card{position:sticky;top:var(--st-top);height:var(--st-h);padding-top:0;padding-bottom:calc(100lvh - 100svh);box-shadow:0 -28px 56px -30px rgba(0,16,48,.5)}
+.sk-sec .sk-card:first-child{box-shadow:none}
+.sk-sec .sk-card+.sk-card{margin-top:100px}
+}
+/* tablets held upright: words on top, pictures across the page */
+@media (min-width:761px) and (max-width:1100px) and (min-height:860px){
+.sk-sec{--st-pic:min(calc(var(--st-see) - 340px),760px)}
+.sk-sec .sk-card:not(.sk-w){grid-template-columns:minmax(0,1fr);gap:36px}
+.sk-sec .sk-card .sk-t{font-size:40px}
+.sk-sec .sk-card .sk-tx p{max-width:700px;font-size:20px;text-wrap:balance}
+.sk-sec .sk-pic{justify-content:flex-start}
+.sk-sec .sk-card:nth-child(4) .sk-pic img{max-width:100%}
+.sk-sec .sk-card.sk-w{height:auto;padding-top:64px;padding-bottom:69px;gap:36px}
+.sk-sec .sk-card.sk-w+.sk-card{margin-top:-1px}
+.sk-sec .sk-w3{column-gap:22px;row-gap:18px}
+.sk-sec .sk-wt{height:auto;aspect-ratio:1}
+.sk-sec .sk-wp .sk-ph{object-position:36% 50%}
+.sk-sec .sk-wc b{font-size:22px}
+.sk-sec .sk-wc span{margin-top:4px;font-size:18px}
+}
+/* phones: one step after another, with phone-size pictures */
+@media (max-width:760px){
+.sk-sec .sk{margin-top:28px}
+.sk-sec .sk-card{padding:40px 24px 44px}
+.sk-sec .sk-card:not(.sk-w){grid-template-columns:minmax(0,1fr);gap:26px}
+.sk-sec .sk-card .step-label{font-size:15px}
+.sk-sec .sk-card .sk-t{margin-top:6px;font-size:28px;line-height:1.2}
+.sk-sec .sk-card .sk-tx p{margin-top:12px;font-size:17px}
+.sk-sec .sk-pic{justify-content:flex-start}
+.sk-sec .sk-pic img,.sk-sec .sk-card:nth-child(4) .sk-pic img{width:100%;max-width:420px;max-height:none;border-radius:16px}
+.sk-sec .sk-card.sk-w{gap:20px}
+.sk-sec .sk-w3{grid-template-columns:112px minmax(0,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;align-items:center;column-gap:16px;row-gap:14px}
+.sk-sec .sk-wt{height:104px;border-radius:12px}
+.sk-sec .sk-me{width:30px;height:30px;right:6px;bottom:6px;border-width:2px;border-radius:8px}
+.sk-sec .sk-call{display:flex;align-items:center;gap:8px;width:auto;padding:6px;border-radius:999px}
+.sk-sec .sk-call-r img{width:34px;height:34px}
+.sk-sec .sk-call-r div{display:none}
+.sk-sec .sk-call-g{width:34px;height:34px;margin:0;padding:0;gap:0;font-size:0}
+.sk-sec .sk-wc b{font-size:17px}
+.sk-sec .sk-wc span{font-size:16px;line-height:1.45}
+.sk-sec .t-reg{margin-top:36px}
+}
+@media (prefers-reduced-motion:reduce){.sk-sec .sk-card{position:static}}
+</style>
+<style id="full-page-steps-jan1-event">
+/* 1 Jan 2027 (build/full_page_steps_jan1.py): the same steps on an event page */
+.ev-sk{--st-top:calc(71px + var(--sb))}
+.ev-sk .t-reg{display:none}
+@media (min-width:761px) and (max-width:900px){
+.ev-sk{--st-top:var(--sb)}
+.ev-sk .t-reg{display:block;text-align:center}
+}
 </style>
 </head>
 <body id="top">
@@ -2029,7 +1993,7 @@ html[data-sale="on"] .salebar{position:sticky;top:env(safe-area-inset-top, 0px);
 
   <section class="sec sk-sec ev-sk" id="interviews" aria-labelledby="t-interviews">
     <div class="wrap"><div class="sec-head"><h2 class="h-big" id="t-interviews">Hiring events built around interviews</h2></div>
-      <ol class="sk"><li class="sk-card sk-w" style="--i:0"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Set your interview location</span><span class="sk-bl">Before the event</span></div><div class="sk-wh"><div><span class="step-label">Before the event</span><h3 class="sk-t">Set your interview location</h3></div></div><div class="sk-w3"><div class="sk-wt sk-wv"><img class="sk-ph" src="img/candidate-1.jpg" alt="A candidate on a JobFairX video call"><img class="sk-me" src="img/candidate-3.jpg" alt="The interviewer"></div><div class="sk-wt sk-wp"><img class="sk-ph" src="img/stand-in/event-day-in-person.jpg" alt="An interviewer and a candidate talking across a table"></div><div class="sk-wt" role="img" aria-label="A phone interview: the candidate’s name and number with a Call candidate button"><div class="sk-call"><div class="sk-call-r"><img src="img/faces/face-2.jpg" alt=""><div><b>Tamara Williams</b><span>(925) 555-0183</span></div></div><div class="sk-call-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.900.7 2.800a1.500 1.500 0 0 1-.4 1.600L8.200 10a14 14 0 0 0 5.800 5.800l1.300-1.200a1.500 1.500 0 0 1 1.600-.4c.9.3 1.800.6 2.800.7a1.500 1.500 0 0 1 1.300 1.500z"/></svg>Call candidate</div></div></div><div class="sk-wc"><b>Video</b><span>On JobFairX, or through your own meeting link.</span></div><div class="sk-wc"><b>In person</b><span>Meet candidates at your location.</span></div><div class="sk-wc"><b>Phone</b><span>Call each candidate at the scheduled time.</span></div></div></li><li class="sk-card" style="--i:1"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Interview only qualified candidates</span><span class="sk-bl">Before the event</span></div><div class="sk-tx"><span class="step-label">Before the event</span><h3 class="sk-t">Interview only qualified candidates</h3><p>Add your must-have questions to each job. Only candidates who meet your requirements can request an interview, and your interviewers see each candidate’s answers before the interview.</p></div><div class="shot sk-pic sk-pw"><img src="img/how-technology-musthaves.png" alt="Your must-haves for a job, and three interview requests that each show Meets requirements"></div></li><li class="sk-card" style="--i:2"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Schedule interviews</span><span class="sk-bl">Before the event</span></div><div class="sk-tx"><span class="step-label">Before the event</span><h3 class="sk-t">Schedule interviews</h3><p>Fill your schedule by accepting interview requests individually or turning on auto-accept. Candidates who can’t attend the event can still apply, and you can schedule interviews with each one outside event hours.</p></div><div class="shot sk-pic"><img src="img/evc-technology-pt-lobby.png" alt="Candidates awaiting your response in the lobby: each candidate&#x27;s job and requested time, with Accept and Decline"></div></li><li class="sk-card" style="--i:3"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Run interviews from your lobby</span><span class="sk-bl">Event day</span></div><div class="sk-tx"><span class="step-label">Event day</span><h3 class="sk-t">Run interviews from your lobby</h3><p>Your whole team sees the same lobby, whether you interview in person, by video, or by phone. Everyone knows which candidates are waiting, so no one is overlooked. Interviewers submit feedback as each interview ends.</p></div><div class="shot sk-pic sk-pw"><img src="img/evc-technology-antioch-ca-waiting.png" alt="The event lobby: three candidates waiting to interview, each with a Start interview button"></div></li><li class="sk-card" style="--i:4"><div class="sk-bar" aria-hidden="true"><span class="sk-bt">Track event performance</span><span class="sk-bl">After the event</span></div><div class="sk-tx"><span class="step-label">After the event</span><h3 class="sk-t">Track event performance</h3><p>See scheduled interviews, attendance, and the number of candidates your team marked yes for every event. Compare your events to see which ones bring you qualified candidates, and plan your next one.</p></div><div class="shot sk-pic"><img src="img/evc-technology-antioch-ca-results.png" alt="Analytics for one event: interviews scheduled, attendance rate, couldn’t make it, and marked yes, then interviews by time on the event day"></div></li></ol>
+      <ol class="sk"><li class="sk-card sk-w"><div class="sk-wh"><span class="step-label">Before the event</span><h3 class="sk-t">Set your interview location</h3></div><div class="sk-w3"><div class="sk-wt sk-wv"><img class="sk-ph" src="img/candidate-1.jpg" alt="A candidate on a JobFairX video call"><img class="sk-me" src="img/candidate-3.jpg" alt="The interviewer"></div><div class="sk-wt sk-wp"><img class="sk-ph" src="img/stand-in/event-day-in-person.jpg" alt="An interviewer and a candidate talking across a table"></div><div class="sk-wt" role="img" aria-label="A phone interview: the candidate’s name and number with a Call candidate button"><div class="sk-call"><div class="sk-call-r"><img src="img/faces/face-2.jpg" alt=""><div><b>Tamara Williams</b><span>(925) 555-0183</span></div></div><div class="sk-call-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.900.7 2.800a1.500 1.500 0 0 1-.4 1.600L8.200 10a14 14 0 0 0 5.800 5.800l1.300-1.200a1.500 1.500 0 0 1 1.600-.4c.9.3 1.800.6 2.800.7a1.500 1.500 0 0 1 1.300 1.500z"/></svg>Call candidate</div></div></div><div class="sk-wc"><b>Video</b><span>On JobFairX, or through your own meeting link.</span></div><div class="sk-wc"><b>In person</b><span>Meet candidates at your location.</span></div><div class="sk-wc"><b>Phone</b><span>Call each candidate at the scheduled time.</span></div></div></li><li class="sk-card"><div class="sk-tx"><span class="step-label">Before the event</span><h3 class="sk-t">Interview only qualified candidates</h3><p>Add your must-have questions to each job. Only candidates who meet your requirements can request an interview, and your interviewers see each candidate’s answers before the interview.</p></div><div class="sk-pic"><picture><source media="(max-width:760px)" srcset="img/how-technology-musthaves-phone.png" width="1026" height="1105"><img src="img/how-technology-musthaves.png" width="1504" height="1232" alt="Your must-haves for a job, and three interview requests that each show Meets requirements"></picture></div></li><li class="sk-card"><div class="sk-tx"><span class="step-label">Before the event</span><h3 class="sk-t">Schedule interviews</h3><p>Fill your schedule by accepting interview requests individually or turning on <span class="sk-nb">auto-accept</span>. Candidates who can’t attend the event can still apply, and you can schedule interviews with each one outside event hours.</p></div><div class="sk-pic"><picture><source media="(max-width:760px)" srcset="img/steps-requests-phone.png" width="1026" height="783"><img src="img/evc-technology-pt-lobby.png" width="1318" height="733" alt="Interview requests waiting for your answer: each candidate and the time they requested, with a button to accept"></picture></div></li><li class="sk-card"><div class="sk-tx"><span class="step-label">Event day</span><h3 class="sk-t">Run interviews from your lobby</h3><p>Your whole team sees the same lobby, whether you interview in person, by video, or by phone. Everyone knows which candidates are waiting, so no one is overlooked. Interviewers submit feedback as each interview ends.</p></div><div class="sk-pic"><picture><source media="(max-width:760px)" srcset="img/evc-technology-antioch-ca-waiting-phone.png" width="1026" height="777"><img src="img/evc-technology-antioch-ca-waiting.png" width="1504" height="919" alt="The event lobby: three candidates waiting to interview, each with a Start interview button"></picture></div></li><li class="sk-card"><div class="sk-tx"><span class="step-label">After the event</span><h3 class="sk-t">Track event performance</h3><p>See scheduled interviews, attendance, and the number of candidates your team marked yes for every event. Compare your events to see which ones bring you qualified candidates, and plan your next one.</p></div><div class="sk-pic"><picture><source media="(max-width:760px)" srcset="img/evc-technology-antioch-ca-results-phone.png" width="1026" height="1334"><img src="img/evc-technology-antioch-ca-results.png" width="1373" height="786" alt="Analytics for one event: interviews scheduled, attendance rate, couldn’t make it, and marked yes, then interviews by time on the event day"></picture></div></li></ol>
       <p class="t-reg"><a class="btn btn-line" href="hiring-event-registration-package.html#e=14">Reserve my spot <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></p>
     </div>
   </section>
@@ -2784,28 +2748,5 @@ if(first){first.focus();return}f.hidden=true;d.hidden=false;c.scrollIntoView({bl
 d.querySelector('button').addEventListener('click',function(){f.reset();cp.querySelectorAll('.cp-x').forEach(function(x){x.click()});
 f.querySelectorAll('.fld').forEach(function(w){w.classList.remove('is-error');var p=w.querySelector('.fld-err');if(p&&!p.classList.contains('cp-error'))p.hidden=true});
 cp.classList.remove('is-error');cp.querySelector('.cp-error').hidden=true;d.hidden=true;f.hidden=false})})();</script>
-<script id="stack-cards-dec27-js">
-/* 27 Dec 2026: shows a covered card's name strip and shrinks covered cards a little, while scrolling (build/stack_cards_dec27.py). */
-(function(){
-  var list=document.querySelector('.sk'); if(!list) return;
-  var cards=[].slice.call(list.querySelectorAll('.sk-card')), bars=cards.map(function(c){return c.querySelector('.sk-bar')});
-  var wide=window.matchMedia('(min-width:761px)'), calm=window.matchMedia('(prefers-reduced-motion:reduce)'), busy=false;
-  function clamp(v){return v<0?0:v>1?1:v}
-  function draw(){
-    busy=false;
-    if(!wide.matches||calm.matches){cards.forEach(function(c,i){c.style.transform='';if(bars[i])bars[i].style.opacity=''});return}
-    var h=cards[0].offsetHeight, top=cards.map(function(c){return c.getBoundingClientRect().top});
-    var pin=cards.map(function(c){return parseFloat(getComputedStyle(c).top)||0}), step=pin[1]-pin[0];
-    var cover=cards.map(function(c,j){return clamp(1-(top[j]-pin[j])/h)});
-    cards.forEach(function(c,i){
-      var depth=0; for(var j=i+1;j<cards.length;j++) depth+=cover[j];
-      c.style.transform=depth>0.001?'scale('+(1-0.03*depth).toFixed(4)+')':'';
-      if(bars[i]) bars[i].style.opacity=i<cards.length-1?clamp((step+60-(top[i+1]-top[i]))/36).toFixed(3):'0';
-    });
-  }
-  function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
-  window.addEventListener('scroll',ask,{passive:true}); window.addEventListener('resize',ask); draw();
-})();
-</script>
 </body>
 </html>
